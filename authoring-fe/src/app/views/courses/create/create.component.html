@@ -1,0 +1,18 @@
+<div class="animated fadeIn">
+  <form #userForm="ngForm" (ngSubmit)="createUser(userForm)">
+    <div class="row">
+      <div class="col-md-6 col-sm-12">
+        <div class="card">
+          <div class="card-header">
+            Create a new course
+          </div>
+          <div class="card-body">
+            <input type="text" class="form-control mb-2" placeholder="Course code" name="code" ngModel>
+            <input type="text" class="form-control mb-2" placeholder="Course title" name="title" ngModel>
+            <button class="btn btn-success btn-block" type="submit">Submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

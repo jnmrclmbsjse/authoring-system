@@ -1,0 +1,70 @@
+version: "3.7"
+services:
+  mariadb:
+    build:
+      context: ./services/mariadb
+    volumes:
+      - database:/var/lib/mysql:rw
+    environment:
+      MYSQL_DATABASE: authoring
+      MYSQL_USER: root
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "4001:3306"
+    networks:
+      default:
+        ipv4_address: 10.80.0.2
+
+  nginx:
+    build:
+      context: ./services/nginx
+    volumes:
+      - ./services/nginx/logs:/var/log/nginx
+      - ./services/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./authoring-be:/home/app:Z
+    env_file:
+      - ./authoring-be/.env
+    ports:
+     - "4002:80"
+    networks:
+      default:
+        ipv4_address: 10.80.0.3
+    links: 
+      - php-fpm
+
+  php-fpm:
+    build:
+      context: ./services/php-fpm
+    volumes:
+      - ./authoring-be:/home/app:Z
+      - ./services/php-fpm/php.ini:/usr/local/etc/php/php.ini:ro
+      - ./services/php-fpm/php-fpm.conf:/usr/local/etc/php-fpm.conf:ro
+      - ./services/php-fpm/www.conf:/usr/local/etc/php-fpm.d/www.conf:ro
+    env_file:
+      - ./authoring-be/.env
+    networks:
+      default:
+        ipv4_address: 10.80.0.4
+
+  angular:
+    build:
+      context: ./services/node
+    volumes:
+      - ./authoring-fe:/opt/app
+    ports:
+      - "4003:4200"
+    networks:
+      default:
+        ipv4_address: 10.80.0.5
+
+volumes:
+  database:
+    driver: local
+
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.80.0.0/16

@@ -1,0 +1,51 @@
+<?php
+declare(strict_types=1);
+
+use Slim\App;
+use App\Application\Actions\Roles\RolesListAction;
+use App\Application\Actions\Users\UsersListAction;
+use Psr\Http\Message\ResponseInterface as Response;
+
+use App\Application\Actions\Token\TokenDecodeAction;
+use App\Application\Actions\Token\TokenEncodeAction;
+use App\Application\Actions\Users\UsersCreateAction;
+use App\Application\Actions\Users\UsersDetailsAction;
+use App\Application\Actions\Courses\CoursesListAction;
+use Psr\Http\Message\ServerRequestInterface as Request;
+use App\Application\Actions\Courses\CoursesAssignAction;
+use App\Application\Actions\Courses\CoursesCreateAction;
+use App\Application\Actions\Users\UsersAuthenticateAction;
+use Slim\Interfaces\RouteCollectorProxyInterface as Group;
+
+return function (App $app) {
+    $app->get('/', function (Request $request, Response $response) {
+        $response->getBody()->write(json_encode($_SERVER));
+        return $response;
+    });
+    
+    $app->group('/api', function (Group $group) {
+        $group->post('/auth', UsersAuthenticateAction::class);
+
+        $group->group('/users', function (Group $group) {
+            $group->post('', UsersCreateAction::class);
+            $group->get('', UsersListAction::class);
+            $group->get('/{id}', UsersDetailsAction::class);
+            $group->post('/{id}/courses', CoursesAssignAction::class);
+        });
+    
+        $group->group('/token', function (Group $group) {
+            $group->post('', TokenEncodeAction::class);
+            $group->get('', TokenDecodeAction::class);
+        });
+
+        $group->group('/roles', function (Group $group) {
+            $group->get('', RolesListAction::class);
+        });
+
+        $group->group('/courses', function (Group $group) {
+            $group->get('', CoursesListAction::class);
+            $group->post('', CoursesCreateAction::class);
+        });
+    });
+    
+};
