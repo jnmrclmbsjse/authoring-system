@@ -125,7 +125,7 @@ class UsersRepository
             $details = $account;
 
             if ($account['role'] === 'Teachers') {
-                $sql = "SELECT tblTeachers.fldTeacherFirstname AS firstname, tblTeachers.fldTeacherLastname AS lastname, tblTeachers.fldTeacherMobile AS mobile, tblTeachersCourses.fldTeacherCourseId AS courseId FROM tblTeachers LEFT JOIN tblTeachersCourses ON tblTeachersCourses.tblTeachers_fldTeacherId = tblTeachers.fldTeacherId WHERE tblTeachers.tblUsers_fldUserId = ?;";
+                $sql = "SELECT tblTeachers.fldTeacherFirstname AS firstname, tblTeachers.fldTeacherLastname AS lastname, tblTeachers.fldTeacherMobile AS mobile, tblTeachersCourses.fldTeacherCourseId AS courseId, tblCourses.fldCourseTitle AS courseTitle FROM tblTeachers LEFT JOIN tblTeachersCourses ON tblTeachersCourses.tblTeachers_fldTeacherId = tblTeachers.fldTeacherId LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId WHERE tblTeachers.tblUsers_fldUserId = ?;";
             }
 
             if ($account['role'] === 'Students') {

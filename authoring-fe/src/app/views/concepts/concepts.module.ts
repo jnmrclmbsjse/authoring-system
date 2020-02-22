@@ -27,6 +27,9 @@ import { ConceptsRoutingModule } from '@views/concepts/concepts-routing.module';
 
 // Components
 import { ConceptsCanvasComponent } from '@views/concepts/canvas/canvas.component';
+import { GraphsService } from '@app/helpers/graph.service';
+import { ConceptsIndexComponent } from './index/index.component';
+import { ConceptsShowComponent } from './show/show.component';
 
 @NgModule({
   imports: [
@@ -38,10 +41,15 @@ import { ConceptsCanvasComponent } from '@views/concepts/canvas/canvas.component
     CollapseModule.forRoot(),
     PaginationModule.forRoot(),
     PopoverModule.forRoot(),
-    TooltipModule.forRoot()
+    TooltipModule.forRoot(),
+  ],
+  providers: [
+      GraphsService
   ],
   declarations: [
-    ConceptsCanvasComponent
+    ConceptsCanvasComponent,
+    ConceptsIndexComponent,
+    ConceptsShowComponent
   ]
 })
 export class ConceptsModule { }

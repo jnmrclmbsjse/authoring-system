@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
-import { UsersRepository } from '@app/repository/users';
+import { UsersRepository } from '@repository/users';
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { switchMap } from 'rxjs/operators';
 import { of } from 'rxjs';
-import { CoursesRepository } from '@app/repository/courses';
+import { CoursesRepository } from '@repository/courses';
 
 @Component({
     templateUrl: 'show.component.html'

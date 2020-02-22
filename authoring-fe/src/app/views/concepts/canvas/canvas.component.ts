@@ -1,34 +1,68 @@
-import { Component, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
-// import { mxgraph } from 'mxgraph';
-
-// declare var require: any;
-
-// const mx: typeof mxgraph = require('mxgraph')({
-// 	mxBasePath: 'mxgraph'
-// });
+import { Component, AfterViewInit, ViewChild, ElementRef, OnInit } from '@angular/core';
+import { GraphsService } from "@helpers/graph.service";
+import { MxHierarchicalLayout, MXUTILITIES, MxCodec } from '@helpers/mxgraph.class';
+import { LocalStorageHelper } from '@helpers/localstorage';
+import { TokenRepository } from '@repository/token';
+import { UsersRepository } from '@repository/users';
+import { ConceptsRepository } from '@app/repository/concepts';
 
 @Component({
   templateUrl: 'canvas.component.html'
 })
 export class ConceptsCanvasComponent implements AfterViewInit {
-    @ViewChild('graphContainer') graphContainer: ElementRef;
+    @ViewChild('diagram') diagram: ElementRef;
+    @ViewChild('toolbar') toolbar: ElementRef;
+    private token = null;
+    private graph = null;
+    private userId;
 
-    ngAfterViewInit() {
-      const graph = new mxGraph(this.graphContainer.nativeElement);
+    constructor(
+        private graphService: GraphsService,
+        private storage: LocalStorageHelper,
+        private userRepository: UsersRepository,
+        private tokenRepository: TokenRepository,
+        private conceptRepository: ConceptsRepository
+    ) { 
+        this.token = this.storage.retrieve('a-ext-token');
+    }
 
-      try {
-        const parent = graph.getDefaultParent();
-        graph.getModel().beginUpdate();
+    async ngAfterViewInit() {
+        this.graph = this.graphService.initGraph(this.diagram, this.toolbar);
+        const { id } = await this.tokenRepository.decode(this.token);
+        this.userId = id;
+        const { info } = await this.userRepository.getUserDetails(this.userId);
+        const { courseTitle } = info;
 
-        const vertex1 = graph.insertVertex(parent, '1', 'Vertex 1', 0, 0, 200, 80);
-        const vertex2 = graph.insertVertex(parent, '2', 'Vertex 2', 0, 0, 200, 80);
+        try {
+            const parent = this.graph.getDefaultParent();
+            this.graph.getModel().beginUpdate();
+            const scale = this.graph.view.scale;
+            const container = this.graph.container;
+            const width = 200;
+            const height = 40;
+            const x = (container.scrollLeft + container.clientWidth / 2) / scale - width / 2;
+            const y = (container.scrollTop + container.clientHeight / 2) / scale - height / 2;
+            const vertex1 = this.graph.insertVertex(parent, '1', courseTitle, x, 50, width, height);
+            vertex1.setConnectable(true);
+        } finally {
+            this.graph.getModel().endUpdate();
+        };
+    }
 
-        // graph.insertEdge(parent, '', '', vertex1, vertex2);
-        // console.log(graph.getView());
+    async onClickSaveConcept() {
+        const encoder = new MxCodec(null);
+        const node = encoder.encode(this.graph.getModel());
+        // console.log(node);
+        const xmlString = MXUTILITIES.mxUtils.getXml(node); // fetch xml (string or document/node)
 
-      } finally {
-        graph.getModel().endUpdate();
-        new mxHierarchicalLayout(graph).execute(graph.getDefaultParent());
-      }
+        let metadata = xmlString.replace(/Mx/g, 'mx');
+        const body = {
+            title: "My Concept",
+            metadata,
+            userId: this.userId
+        };
+
+        const conceptId = await this.conceptRepository.createConcept(body);
+        console.log(conceptId);
     }
 }

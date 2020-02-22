@@ -17,8 +17,9 @@
       "esnext",
       "dom"
     ],
+    "baseUrl": ".",
     "paths": {
-      "@app/*": ["./src/app*"],
+      "@app/*": ["./src/app/*"],
       "@containers/*": ["./src/app/containers/*"],
       "@helpers/*": ["./src/app/helpers/*"],
       "@infrastructure/*": ["./src/app/infrastructure/*"],

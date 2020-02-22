@@ -12,10 +12,13 @@ use App\Application\Actions\Users\UsersCreateAction;
 use App\Application\Actions\Users\UsersDetailsAction;
 use App\Application\Actions\Courses\CoursesListAction;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use App\Application\Actions\Concepts\ConceptsListAction;
 use App\Application\Actions\Courses\CoursesAssignAction;
 use App\Application\Actions\Courses\CoursesCreateAction;
+use App\Application\Actions\Concepts\ConceptsCreateAction;
 use App\Application\Actions\Users\UsersAuthenticateAction;
 use Slim\Interfaces\RouteCollectorProxyInterface as Group;
+use App\Application\Actions\Concepts\ConceptsDetailsAction;
 
 return function (App $app) {
     $app->get('/', function (Request $request, Response $response) {
@@ -45,6 +48,12 @@ return function (App $app) {
         $group->group('/courses', function (Group $group) {
             $group->get('', CoursesListAction::class);
             $group->post('', CoursesCreateAction::class);
+        });
+
+        $group->group('/concepts', function (Group $group) {
+            $group->get('', ConceptsListAction::class);
+            $group->get('/{id}', ConceptsDetailsAction::class);
+            $group->post('', ConceptsCreateAction::class);
         });
     });
     

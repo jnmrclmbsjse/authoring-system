@@ -11,12 +11,12 @@ export const navItems: INavData[] = [
     name: 'Course Management'
   },
   {
-    name: 'Concept Map',
+    name: 'Concept maps',
     url: '/concepts',
     icon: 'icon-puzzle',
     children: [
       {
-        name: 'Manage concepts',
+        name: 'Manage concept maps',
         url: '/concepts',
         icon: 'icon-puzzle'
       },

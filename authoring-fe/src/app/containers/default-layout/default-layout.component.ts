@@ -2,8 +2,8 @@ import {Component, OnInit } from '@angular/core';
 import { navItems as navAdmin } from '@app/navs/_nav.admin';
 import { navItems as navTeacher } from '@app/navs/_nav.teacher';
 import { navItems as navStudent } from '@app/navs/_nav.student';
-import { LocalStorageHelper } from '@app/helpers/localstorage';
-import { TokenRepository } from '@app/repository/token';
+import { LocalStorageHelper } from '@helpers/localstorage';
+import { TokenRepository } from '@repository/token';
 
 @Component({
   selector: 'app-dashboard',
@@ -11,6 +11,7 @@ import { TokenRepository } from '@app/repository/token';
 })
 export class DefaultLayoutComponent implements OnInit {
   public sidebarMinimized = false;
+      "@views/*": ["./src/app/views/*"]
   public navItems = [];
   public token = null;
 

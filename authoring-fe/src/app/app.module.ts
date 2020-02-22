@@ -51,6 +51,7 @@ import { TokenRepository } from '@repository/token';
 import { LocalStorageHelper } from '@helpers/localstorage';
 import { RolesRepository } from '@repository/roles';
 import { CoursesRepository } from './repository/courses';
+import { ConceptsRepository } from './repository/concepts';
 
 @NgModule({
   imports: [
@@ -84,6 +85,7 @@ import { CoursesRepository } from './repository/courses';
   TokenRepository,
   RolesRepository,
   CoursesRepository,
+  ConceptsRepository,
   LocalStorageHelper],
   bootstrap: [ AppComponent ]
 })
