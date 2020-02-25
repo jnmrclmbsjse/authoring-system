@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 
 import { UsersRepository } from '@repository/users';
 import { TokenRepository } from '@repository/token';
-import { LocalStorageHelper } from '@helpers/localstorage';
+import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 
 @Component({
   selector: 'app-dashboard',

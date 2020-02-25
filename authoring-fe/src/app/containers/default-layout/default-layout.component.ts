@@ -2,7 +2,7 @@ import {Component, OnInit } from '@angular/core';
 import { navItems as navAdmin } from '@app/navs/_nav.admin';
 import { navItems as navTeacher } from '@app/navs/_nav.teacher';
 import { navItems as navStudent } from '@app/navs/_nav.student';
-import { LocalStorageHelper } from '@helpers/localstorage';
+import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 import { TokenRepository } from '@repository/token';
 
 @Component({

@@ -26,10 +26,11 @@ import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { ConceptsRoutingModule } from '@views/concepts/concepts-routing.module';
 
 // Components
-import { ConceptsCanvasComponent } from '@views/concepts/canvas/canvas.component';
+import { ConceptsCreateComponent } from '@app/views/concepts/create/create.component';
 import { GraphsService } from '@app/helpers/graph.service';
 import { ConceptsIndexComponent } from './index/index.component';
 import { ConceptsShowComponent } from './show/show.component';
+import { ConceptsBaseComponent } from './base.component';
 
 @NgModule({
   imports: [
@@ -47,9 +48,10 @@ import { ConceptsShowComponent } from './show/show.component';
       GraphsService
   ],
   declarations: [
-    ConceptsCanvasComponent,
+    ConceptsCreateComponent,
     ConceptsIndexComponent,
-    ConceptsShowComponent
+    ConceptsShowComponent,
+    ConceptsBaseComponent,
   ]
 })
 export class ConceptsModule { }

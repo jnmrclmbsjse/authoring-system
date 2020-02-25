@@ -3,7 +3,7 @@ import { Observable } from 'rxjs/internal/Observable';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { MxCell, MxGraph, MxEventObject, MXUTILITIES, MxGraphSelectionModel, MxPanningHandler, MxPoint, MxGraphHandler, MxToolbar, MxGeometry, MxRubberband, MxUndoManager, MxKeyHandler, MxConnectionHandler, MxHierarchicalLayout, MxCodec } from '@helpers/mxgraph.class';
 
-import { parseString } from 'xml2js';
+import * as uuid from 'uuid';
 
 
 @Injectable({
@@ -19,6 +19,7 @@ export class GraphsService {
   private selectedCells$: Observable < MxCell[] > ;
   private selectedCells: MxCell[];
 
+  private toolbar = null;
   constructor() {
     this.graphs$ = this.graphsSubject.asObservable();
     // this.stamp = Date.now();
@@ -48,7 +49,7 @@ export class GraphsService {
     graph = new MxGraph(graphContainer.nativeElement);
     graph.setPanning(true);
     graph.panningHandler.useLeftButtonForPanning = true;
-    let toolbar = new MxToolbar(toolbarContainer.nativeElement);
+    this.toolbar = new MxToolbar(toolbarContainer.nativeElement);
     // toolbar.enabled = false;
 
     // newGraph = this.overrideFunctions(newGraph);
@@ -58,8 +59,8 @@ export class GraphsService {
     graph.setConnectable(true);
     graph.setCellsResizable(false);
     graph.setMultigraph(false);
-    graph = this.addVertex(graph, toolbar, 'assets/img/icons/rectangle.png', 200, 40, '');
-
+    graph = this.addVertex(graph, 'assets/img/icons/rectangle.png', 200, 40, '');
+    graph = this.addStyles(graph);
     graph.selectionModel.addListener(MXUTILITIES.mxEvent.CHANGE, (mxGraphSelectionModel: MxGraphSelectionModel, evt: MxEventObject) => {
       this.emitSelectedCell(mxGraphSelectionModel.cells as MxCell[]);
     });
@@ -125,6 +126,28 @@ export class GraphsService {
     return graph;
   }
 
+  private addStyles(graph) {
+    const imageStyle = new Object();
+    imageStyle[MXUTILITIES.mxConstants.STYLE_SHAPE] = MXUTILITIES.mxConstants.SHAPE_IMAGE;
+    imageStyle[MXUTILITIES.mxConstants.STYLE_PERIMETER] = MXUTILITIES.mxPerimeter.RectanglePerimeter;
+    imageStyle[MXUTILITIES.mxConstants.STYLE_IMAGE] = 'assets/img/icons/file.png';
+    imageStyle[MXUTILITIES.mxConstants.STYLE_FONTCOLOR] = 'rgba(0,0,0,0)';
+    graph.getStylesheet().putCellStyle('image', imageStyle);
+
+    const identifierStyle = new Object();
+    identifierStyle[MXUTILITIES.mxConstants.STYLE_FONTCOLOR] = 'rgba(0,0,0,0)';
+    graph.getStylesheet().putCellStyle('identifier', identifierStyle);
+
+    const quizStyle = new Object();
+    quizStyle[MXUTILITIES.mxConstants.STYLE_SHAPE] = MXUTILITIES.mxConstants.SHAPE_IMAGE;
+    quizStyle[MXUTILITIES.mxConstants.STYLE_PERIMETER] = MXUTILITIES.mxPerimeter.RectanglePerimeter;
+    quizStyle[MXUTILITIES.mxConstants.STYLE_IMAGE] = 'assets/img/icons/quiz.png';
+    quizStyle[MXUTILITIES.mxConstants.STYLE_FONTCOLOR] = 'rgba(0,0,0,0)';
+    graph.getStylesheet().putCellStyle('quiz', quizStyle);
+
+    return graph;
+  }
+
   /**
    * Emits the selected cells from the graph
    * @memberOf GraphsService
@@ -136,8 +159,10 @@ export class GraphsService {
     this.selectedCellsSubject.next(this.selectedCells);
   }
 
-  private addVertex(graph, toolbar, icon, w, h, style) {
+  public addVertex(graph, icon, w, h, style, type = 'node') {
+    let toolbar = this.toolbar;
     const vertex = new MxCell(null, new MxGeometry(0, 0, w, h), style);
+    vertex.setAttribute('type', type);
     vertex.setVertex(true);
 
     const img = this.addToolbarItem(graph, toolbar, vertex, icon);
@@ -152,17 +177,47 @@ export class GraphsService {
     return graph;
   }
 
-  private addToolbarItem(graph, toolbar, prototype, image) {
+  public addCustomVertex(graph, icon, w, h, style, type = 'node') {
+    let toolbar = this.toolbar;
+    var xml = MXUTILITIES.mxUtils.createXmlDocument();
+    var node = xml.createElement(type.toUpperCase());
+    node.setAttribute('type', type);
+    const vertex = new MxCell(node, new MxGeometry(0, 0, w, h), style);
+    vertex.setVertex(true);
+
+    const img = this.addToolbarItem(graph, toolbar, vertex, icon, true);
+    img.enabled = true;
+
+    graph.getSelectionModel().addListener(MXUTILITIES.mxEvent.CHANGE, function () {
+      const tmp = graph.isSelectionEmpty();
+      MXUTILITIES.mxUtils.setOpacity(img, (tmp) ? 100 : 20);
+      img.enabled = tmp;
+    });
+
+    return graph;
+  }
+
+  private addToolbarItem(graph, toolbar, prototype, image, isCustom = false) {
     // Function that is executed when the image is dropped on
     // the graph. The cell argument points to the cell under
     // the mousepointer if there is one.
     const funct = function (graph, evt, cell, x, y) {
       graph.stopEditing(false);
-
       const vertex = graph.getModel().cloneCell(prototype);
+      if (isCustom) {
+        const type = prototype.getAttribute("type");
+        const label = graph.insertVertex(vertex, null, type, 0.5, 1, 0, 0, 'identifier', true);
+        label.setConnectable(false);
+        if (type === "quiz" || type === "final") {
+
+        } else {
+          
+        }
+      }
+
       vertex.geometry.x = x;
       vertex.geometry.y = y;
-
+      vertex.setId(uuid.v4());
       graph.addCell(vertex);
       graph.setSelectionCell(vertex);
     }

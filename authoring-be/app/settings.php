@@ -8,6 +8,7 @@ return function (ContainerBuilder $containerBuilder) {
     // Global Settings Object
     $containerBuilder->addDefinitions([
         'settings' => [
+            'uploadDirectory' => './photos',
             'displayErrorDetails' => (bool)getenv('displayErrorDetails') || true, // Should be set to false in production
             'logger' => [
                 'name' => getenv('name'),

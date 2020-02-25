@@ -1,9 +1,10 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
-import { ConceptsCanvasComponent } from '@views/concepts/canvas/canvas.component';
+import { ConceptsCreateComponent } from '@views/concepts/create/create.component';
 import { ConceptsIndexComponent } from './index/index.component';
 import { ConceptsShowComponent } from './show/show.component';
+import { ConceptsBaseComponent } from './base.component';
 
 const routes: Routes = [
   {
@@ -21,17 +22,27 @@ const routes: Routes = [
       },
       {
         path: 'c',
-        component: ConceptsCanvasComponent,
+        component: ConceptsCreateComponent,
         data: {
           title: 'Create concept map'
         }
       },
       {
         path: ':id',
-        component: ConceptsShowComponent,
+        component: ConceptsBaseComponent,
         data: {
           title: 'Concept map'
-        }
+        },
+        children: [
+          {
+            path: '',
+            component: ConceptsShowComponent,
+          },
+          {
+            path: 'contents',
+            loadChildren: () => import ('@views/concepts/contents/contents.module').then(m => m.ContentsModule)
+          }
+        ]
       }
     ]
   }

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TokenRepository } from '@app/repository/token';
-import { LocalStorageHelper } from '@app/helpers/localstorage';
+import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 import { ConceptsRepository } from '@app/repository/concepts';
 
 @Component({

@@ -6,15 +6,19 @@ use App\Application\Actions\Roles\RolesListAction;
 use App\Application\Actions\Users\UsersListAction;
 use Psr\Http\Message\ResponseInterface as Response;
 
+use App\Application\Actions\Files\FilesUploadAction;
+use App\Application\Actions\Nodes\NodesCreateAction;
 use App\Application\Actions\Token\TokenDecodeAction;
 use App\Application\Actions\Token\TokenEncodeAction;
 use App\Application\Actions\Users\UsersCreateAction;
+use App\Application\Actions\Nodes\NodesDetailsAction;
 use App\Application\Actions\Users\UsersDetailsAction;
 use App\Application\Actions\Courses\CoursesListAction;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use App\Application\Actions\Concepts\ConceptsListAction;
 use App\Application\Actions\Courses\CoursesAssignAction;
 use App\Application\Actions\Courses\CoursesCreateAction;
+use App\Application\Actions\Quizzes\QuizzesCreateAction;
 use App\Application\Actions\Concepts\ConceptsCreateAction;
 use App\Application\Actions\Users\UsersAuthenticateAction;
 use Slim\Interfaces\RouteCollectorProxyInterface as Group;
@@ -54,6 +58,20 @@ return function (App $app) {
             $group->get('', ConceptsListAction::class);
             $group->get('/{id}', ConceptsDetailsAction::class);
             $group->post('', ConceptsCreateAction::class);
+        });
+
+        $group->group('/nodes', function (Group $group) {
+            $group->get('/{id}', NodesDetailsAction::class);
+            $group->post('', NodesCreateAction::class);
+        });
+
+        $group->group('/files', function (Group $group) {
+            // $group->get('', CoursesListAction::class);
+            $group->post('', FilesUploadAction::class);
+        });
+
+        $group->group('/contents', function (Group $group) {
+            $group->post('/{id}/quizzes', QuizzesCreateAction::class);
         });
     });
     

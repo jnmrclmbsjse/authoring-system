@@ -3,13 +3,14 @@ declare(strict_types=1);
 
 use Monolog\Logger;
 use DI\ContainerBuilder;
+use ParagonIE\EasyDB\EasyDB;
 use Psr\Log\LoggerInterface;
 use ParagonIE\EasyDB\Factory;
-use ParagonIE\EasyDB\EasyDB;
 use Monolog\Handler\StreamHandler;
-use Monolog\Processor\UidProcessor;
-use Psr\Container\ContainerInterface;
 use PHPassLib\Application\Context;
+use Monolog\Processor\UidProcessor;
+use App\Interfaces\SettingsInterface;
+use Psr\Container\ContainerInterface;
 
 return function (ContainerBuilder $containerBuilder) {
     $containerBuilder->addDefinitions([
@@ -50,6 +51,10 @@ return function (ContainerBuilder $containerBuilder) {
             $context->addConfig('bcrypt');
 
             return $context;
+        },
+        SettingsInterface::class => function (ContainerInterface $container) {
+            $settings = $container->get('settings');
+            return $settings;
         }
     ]);
 };

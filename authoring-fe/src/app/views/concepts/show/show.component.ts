@@ -1,13 +1,13 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, OnInit } from '@angular/core';
 import { GraphsService } from "@helpers/graph.service";
 import { MxHierarchicalLayout, MXUTILITIES, MxCodec } from '@helpers/mxgraph.class';
-import { LocalStorageHelper } from '@helpers/localstorage';
+import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 import { TokenRepository } from '@repository/token';
 import { UsersRepository } from '@repository/users';
 import { parseString } from 'xml2js';
 import { ConceptsRepository } from '@app/repository/concepts';
 import { switchMap } from 'rxjs/operators';
-import { ParamMap, ActivatedRoute } from '@angular/router';
+import { ParamMap, ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
 
 @Component({
@@ -27,7 +27,8 @@ export class ConceptsShowComponent implements AfterViewInit {
         private userRepository: UsersRepository,
         private tokenRepository: TokenRepository,
         private conceptRepository: ConceptsRepository,
-        private route: ActivatedRoute
+        private route: ActivatedRoute,
+        private router: Router
     ) { 
         this.token = this.storage.retrieve('a-ext-token');
     }
@@ -85,7 +86,8 @@ export class ConceptsShowComponent implements AfterViewInit {
         if (cell != null) {
           menu.addItem('Content editor', 'editors/images/image.gif', () => {
               console.log(cell.id);
-            MXUTILITIES.mxUtils.alert('Edit content');
+              this.router.navigate(['contents', cell.id],{relativeTo: this.route});
+            // MXUTILITIES.mxUtils.alert('Edit content');
           });
         }
     };
