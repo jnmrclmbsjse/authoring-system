@@ -1,10 +1,23 @@
 import { Injectable, ElementRef } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
-import { BehaviorSubject, Subject } from 'rxjs';
-import { MxCell, MxGraph, MxEventObject, MXUTILITIES, MxGraphSelectionModel, MxPanningHandler, MxPoint, MxGraphHandler, MxToolbar, MxGeometry, MxRubberband, MxUndoManager, MxKeyHandler, MxConnectionHandler, MxHierarchicalLayout, MxCodec } from '@helpers/mxgraph.class';
+import { BehaviorSubject } from 'rxjs';
+import {
+  MxCell,
+  MxGraph,
+  MxEventObject,
+  MXUTILITIES,
+  MxGraphSelectionModel,
+  MxPoint,
+  MxGraphHandler,
+  MxToolbar,
+  MxGeometry,
+  MxUndoManager,
+  MxKeyHandler,
+  MxConnectionHandler,
+  MxHierarchicalLayout
+} from '@helpers/mxgraph.class';
 
 import * as uuid from 'uuid';
-
 
 @Injectable({
   providedIn: 'root'
@@ -16,13 +29,11 @@ export class GraphsService {
   private graphs: MxGraph[] = [];
 
   private selectedCellsSubject: BehaviorSubject < MxCell[] > = new BehaviorSubject([]);
-  private selectedCells$: Observable < MxCell[] > ;
   private selectedCells: MxCell[];
 
   private toolbar = null;
   constructor() {
     this.graphs$ = this.graphsSubject.asObservable();
-    // this.stamp = Date.now();
   }
 
   /**
@@ -47,10 +58,7 @@ export class GraphsService {
 
     let graph: MxGraph;
     graph = new MxGraph(graphContainer.nativeElement);
-    graph.setPanning(true);
-    graph.panningHandler.useLeftButtonForPanning = true;
     this.toolbar = new MxToolbar(toolbarContainer.nativeElement);
-    // toolbar.enabled = false;
 
     // newGraph = this.overrideFunctions(newGraph);
 
@@ -59,48 +67,54 @@ export class GraphsService {
     graph.setConnectable(true);
     graph.setCellsResizable(false);
     graph.setMultigraph(false);
+    graph.setPanning(true);
+    graph.panningHandler.useLeftButtonForPanning = true;
+
+    // Add default box on toolbar
     graph = this.addVertex(graph, 'assets/img/icons/rectangle.png', 200, 40, '');
     graph = this.addStyles(graph);
     graph.selectionModel.addListener(MXUTILITIES.mxEvent.CHANGE, (mxGraphSelectionModel: MxGraphSelectionModel, evt: MxEventObject) => {
       this.emitSelectedCell(mxGraphSelectionModel.cells as MxCell[]);
     });
 
+    // Multi-select
     // new MxRubberband(graph);
     new MxConnectionHandler(graph); 
+
+    // Delete button handler
     const keyHandler = new MxKeyHandler(graph);
-    keyHandler.bindKey(46, function(evt)
-    {
+    keyHandler.bindKey(46, (evt) => {
       if (graph.isEnabled())
       {
         graph.removeCells();
       }
     });
-    
 
+    // Undo manager
     const undoManager = new MxUndoManager(50);
-    const listener = function (sender, evt) {
+    const listener = (sender, evt) => {
       undoManager.undoableEditHappened(evt.getProperty('edit'));
     };
     graph.getModel().addListener(MXUTILITIES.mxEvent.UNDO, listener);
     graph.getView().addListener(MXUTILITIES.mxEvent.UNDO, listener);
 
-    const undo = MXUTILITIES.mxUtils.button('Undo', function () {
+    const undo = MXUTILITIES.mxUtils.button('Undo', () => {
       undoManager.undo();
     });
 
-    const redo = MXUTILITIES.mxUtils.button('Redo', function () {
+    const redo = MXUTILITIES.mxUtils.button('Redo', () => {
       undoManager.undo();
     });
 
-    const zoomIn = MXUTILITIES.mxUtils.button('Zoom in', function () {
+    const zoomIn = MXUTILITIES.mxUtils.button('Zoom in', () => {
       graph.zoomIn();
     });
 
-    const zoomOut = MXUTILITIES.mxUtils.button('Zoom out', function () {
+    const zoomOut = MXUTILITIES.mxUtils.button('Zoom out', () => {
       graph.zoomOut();
     });
 
-    const arrange = MXUTILITIES.mxUtils.button('Arrange', function () {
+    const arrange = MXUTILITIES.mxUtils.button('Arrange', () => {
       new MxHierarchicalLayout(graph).execute(graph.getDefaultParent());
     });
 
@@ -121,7 +135,6 @@ export class GraphsService {
     toolbarContainer.nativeElement.appendChild(zoomIn);
     toolbarContainer.nativeElement.appendChild(zoomOut);
     toolbarContainer.nativeElement.appendChild(arrange);
-    // toolbarContainer.nativeElement.appendChild(save);
 
     return graph;
   }
@@ -168,7 +181,7 @@ export class GraphsService {
     const img = this.addToolbarItem(graph, toolbar, vertex, icon);
     img.enabled = true;
 
-    graph.getSelectionModel().addListener(MXUTILITIES.mxEvent.CHANGE, function () {
+    graph.getSelectionModel().addListener(MXUTILITIES.mxEvent.CHANGE, () => {
       const tmp = graph.isSelectionEmpty();
       MXUTILITIES.mxUtils.setOpacity(img, (tmp) ? 100 : 20);
       img.enabled = tmp;
@@ -188,7 +201,7 @@ export class GraphsService {
     const img = this.addToolbarItem(graph, toolbar, vertex, icon, true);
     img.enabled = true;
 
-    graph.getSelectionModel().addListener(MXUTILITIES.mxEvent.CHANGE, function () {
+    graph.getSelectionModel().addListener(MXUTILITIES.mxEvent.CHANGE, () => {
       const tmp = graph.isSelectionEmpty();
       MXUTILITIES.mxUtils.setOpacity(img, (tmp) ? 100 : 20);
       img.enabled = tmp;
@@ -201,7 +214,7 @@ export class GraphsService {
     // Function that is executed when the image is dropped on
     // the graph. The cell argument points to the cell under
     // the mousepointer if there is one.
-    const funct = function (graph, evt, cell, x, y) {
+    const funct = (graph, evt, cell, x, y) => {
       graph.stopEditing(false);
       const vertex = graph.getModel().cloneCell(prototype);
       if (isCustom) {
@@ -223,21 +236,21 @@ export class GraphsService {
     }
 
     // Creates the image which is used as the drag icon (preview)
-    const img = toolbar.addMode(null, image, function (evt, cell) {
-      const pt = this.graph.getPointForEvent(evt);
+    const img = toolbar.addMode(null, image, (evt, cell) => {
+      const pt = graph.getPointForEvent(evt);
       funct(graph, evt, cell, pt.x, pt.y);
     });
 
     // Disables dragging if element is disabled. This is a workaround
     // for wrong event order in IE. Following is a dummy listener that
     // is invoked as the last listener in IE.
-    MXUTILITIES.mxEvent.addListener(img, 'mousedown', function (evt) {
+    MXUTILITIES.mxEvent.addListener(img, 'mousedown', (evt) => {
       // do nothing
     });
 
     // This listener is always called first before any other listener
     // in all browsers.
-    MXUTILITIES.mxEvent.addListener(img, 'mousedown', function (evt) {
+    MXUTILITIES.mxEvent.addListener(img, 'mousedown', (evt) => {
       if (img.enabled == false) {
         MXUTILITIES.mxEvent.consume(evt);
       }

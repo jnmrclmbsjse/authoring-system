@@ -20,11 +20,17 @@ use App\Application\Actions\Courses\CoursesAssignAction;
 use App\Application\Actions\Courses\CoursesCreateAction;
 use App\Application\Actions\Quizzes\QuizzesCreateAction;
 use App\Application\Actions\Concepts\ConceptsCreateAction;
+use App\Application\Actions\Semesters\SemestersListAction;
 use App\Application\Actions\Users\UsersAuthenticateAction;
 use Slim\Interfaces\RouteCollectorProxyInterface as Group;
 use App\Application\Actions\Concepts\ConceptsDetailsAction;
+use App\Application\Actions\Semesters\SemestersCreateAction;
 
 return function (App $app) {
+    $app->options('/{routes:.+}', function ($request, $response, $args) {
+        return $response;
+    });
+
     $app->get('/', function (Request $request, Response $response) {
         $response->getBody()->write(json_encode($_SERVER));
         return $response;
@@ -72,6 +78,11 @@ return function (App $app) {
 
         $group->group('/contents', function (Group $group) {
             $group->post('/{id}/quizzes', QuizzesCreateAction::class);
+        });
+
+        $group->group('/semesters', function (Group $group) {
+            $group->post('', SemestersCreateAction::class);
+            $group->get('', SemestersListAction::class);
         });
     });
     

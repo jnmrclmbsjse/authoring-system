@@ -11,10 +11,10 @@ import { Router } from '@angular/router';
 export class UsersCreateComponent implements OnInit {
     public roles = [];
     constructor(
-        private rolesRepository: RolesRepository, 
-        private usersRepository: UsersRepository,
-        private router: Router
-    ) { }
+      private rolesRepository: RolesRepository,
+      private usersRepository: UsersRepository,
+      private router: Router
+    ) {}
 
     async ngOnInit() {
         this.roles = await this.rolesRepository.getAll();

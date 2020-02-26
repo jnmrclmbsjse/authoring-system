@@ -8,7 +8,7 @@ export class UsersIndexComponent implements OnInit {
   public users = [];
   constructor(
     private userRepository: UsersRepository
-  ) { }
+  ) {}
 
   async ngOnInit() {
     this.users = await this.userRepository.getAll();

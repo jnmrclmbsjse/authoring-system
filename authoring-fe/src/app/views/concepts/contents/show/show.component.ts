@@ -1,6 +1,6 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, OnInit } from '@angular/core';
 import { GraphsService } from "@helpers/graph.service";
-import { MxHierarchicalLayout, MXUTILITIES, MxCodec } from '@helpers/mxgraph.class';
+import { MXUTILITIES, MxCodec } from '@helpers/mxgraph.class';
 import { switchMap } from 'rxjs/operators';
 import { ParamMap, ActivatedRoute } from '@angular/router';
 import { of } from 'rxjs';
@@ -29,13 +29,13 @@ export class ContentsShowComponent implements AfterViewInit {
     public dynamicQuestionsForm: FormGroup;
 
     constructor(
-        private graphService: GraphsService,
-        private nodeRepository: NodesRepository,
-        private quizRepository: QuizzesRepository,
-        private route: ActivatedRoute,
-        private fileUploadService: FileUploadService,
-        private _formBuilder: FormBuilder
-    ) { }
+      private graphService: GraphsService,
+      private nodeRepository: NodesRepository,
+      private quizRepository: QuizzesRepository,
+      private route: ActivatedRoute,
+      private fileUploadService: FileUploadService,
+      private _formBuilder: FormBuilder
+    ) {}
 
     ngOnInit() {
         this.dynamicQuestionsForm = this._formBuilder.group({
@@ -71,12 +71,9 @@ export class ContentsShowComponent implements AfterViewInit {
             try {
                 this.node = await this.nodeRepository.getNodeDetails(this.nodeId);
                 const { title, metadata } = this.node;
-
                 var doc = MXUTILITIES.mxUtils.parseXml(metadata);
                 var codec = new MxCodec(doc);
                 codec.decode(doc.documentElement, this.graph.getModel());
-                // Installs a popupmenu handler using local function (see below).
-				
             } finally {
                 this.graph.getModel().endUpdate();
             };
@@ -95,8 +92,6 @@ export class ContentsShowComponent implements AfterViewInit {
         const fileVertex = this.graph.insertVertex(this.activeCell, null, this.activeCell.getId(), 0.03, 0.6, 30, 30, 'quiz', true);
         fileVertex.setConnectable(false);
         this.modalQuiz.hide();
-        // alert('SUCCESS!! :-)\n\n' + JSON.stringify(this.dynamicQuestionsForm.value, null, 4));
-        // console.log(;
         const { questions } = this.dynamicQuestionsForm.value;
         let payload = [];
         questions.forEach((question) => {
@@ -112,7 +107,6 @@ export class ContentsShowComponent implements AfterViewInit {
 
         const contentId = this.activeCell.getId();
         const id = await this.quizRepository.createQuiz(payload, contentId);
-        console.log(id);
     }
 
     handleFileInput(files: FileList) {
@@ -129,16 +123,13 @@ export class ContentsShowComponent implements AfterViewInit {
     async onClickSaveConcept() {
         const encoder = new MxCodec(null);
         const node = encoder.encode(this.graph.getModel());
-        // console.log(node);
 
-        console.log(this.graph.getChildCells(this.graph.getDefaultParent()));
         let contents = [];
         Object.values(this.graph.getChildVertices(this.graph.getDefaultParent())).forEach((element: any) => {
             const id = element.getId();
             const title = element.getValue().localName ? element.getValue().localName : element.getValue();
             const identifier = element.getChildAt(0);
             const file = element.getChildAt(1);
-            console.log(file);
             const filename = file.getValue();
             const type = identifier.getValue();
             const content = {
@@ -174,7 +165,6 @@ export class ContentsShowComponent implements AfterViewInit {
 
     private createPopupMenu(graph, menu, cell, evt) {
         if (cell != null) {
-            console.log(cell.getValue());
             if (cell.getValue().getAttribute('type').toString() === 'quiz') {
                 menu.addItem('Create quiz', 'editors/images/image.gif', () => {
                   this.activeCell = cell;

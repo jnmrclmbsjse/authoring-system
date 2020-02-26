@@ -28,9 +28,9 @@ import { ConceptsRoutingModule } from '@views/concepts/concepts-routing.module';
 // Components
 import { ConceptsCreateComponent } from '@app/views/concepts/create/create.component';
 import { GraphsService } from '@app/helpers/graph.service';
-import { ConceptsIndexComponent } from './index/index.component';
-import { ConceptsShowComponent } from './show/show.component';
-import { ConceptsBaseComponent } from './base.component';
+import { ConceptsIndexComponent } from '@views/concepts/index/index.component';
+import { ConceptsShowComponent } from '@views/concepts/show/show.component';
+import { ConceptsBaseComponent } from '@views/concepts/base.component';
 
 @NgModule({
   imports: [

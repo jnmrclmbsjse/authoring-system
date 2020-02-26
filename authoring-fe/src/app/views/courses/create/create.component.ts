@@ -5,14 +5,14 @@ import { CoursesRepository } from '@app/repository/courses';
 import { Router } from '@angular/router';
 
 @Component({
-  templateUrl: './create.component.html'
+  templateUrl: 'create.component.html'
 })
 export class CoursesCreateComponent implements OnInit {
     public roles = [];
     constructor(
-        private coursesRepository: CoursesRepository,
-        private router: Router
-    ) { }
+      private coursesRepository: CoursesRepository,
+      private router: Router
+    ) {}
 
     async ngOnInit() {
         this.roles = await this.coursesRepository.getAll();

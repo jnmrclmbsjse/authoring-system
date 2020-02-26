@@ -24,8 +24,6 @@ export class ConceptsShowComponent implements AfterViewInit {
     constructor(
         private graphService: GraphsService,
         private storage: LocalStorageHelper,
-        private userRepository: UsersRepository,
-        private tokenRepository: TokenRepository,
         private conceptRepository: ConceptsRepository,
         private route: ActivatedRoute,
         private router: Router
@@ -52,8 +50,6 @@ export class ConceptsShowComponent implements AfterViewInit {
                 var doc = MXUTILITIES.mxUtils.parseXml(metadata);
                 var codec = new MxCodec(doc);
                 codec.decode(doc.documentElement, this.graph.getModel());
-                // Installs a popupmenu handler using local function (see below).
-				
             } finally {
                 this.graph.getModel().endUpdate();
             };
@@ -64,7 +60,6 @@ export class ConceptsShowComponent implements AfterViewInit {
     async onClickSaveConcept() {
         const encoder = new MxCodec(null);
         const node = encoder.encode(this.graph.getModel());
-        // console.log(node);
         const testString = MXUTILITIES.mxUtils.getXml(node); // fetch xml (string or document/node)
         let result;
 
@@ -75,19 +70,15 @@ export class ConceptsShowComponent implements AfterViewInit {
         const body = {
             title: "My Concept",
             metadata: result,
-            // userId: this.userId
         };
 
         const conceptId = await this.conceptRepository.createConcept(body);
-        console.log(conceptId);
     }
 
     private createPopupMenu(graph, menu, cell, evt) {
         if (cell != null) {
           menu.addItem('Content editor', 'editors/images/image.gif', () => {
-              console.log(cell.id);
               this.router.navigate(['contents', cell.id],{relativeTo: this.route});
-            // MXUTILITIES.mxUtils.alert('Edit content');
           });
         }
     };

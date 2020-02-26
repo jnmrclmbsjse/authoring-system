@@ -12,11 +12,11 @@ import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 export class LoginComponent { 
   public isLoggingIn = false;
   constructor(
-    private userRepository: UsersRepository, 
+    private userRepository: UsersRepository,
     private tokenRepository: TokenRepository,
     private storage: LocalStorageHelper,
     public router: Router
-  ) { }
+  ) {}
 
   async onClickLogin(username: string, password: string) {
     this.isLoggingIn = true;

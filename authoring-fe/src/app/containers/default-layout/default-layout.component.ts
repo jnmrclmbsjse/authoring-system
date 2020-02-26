@@ -11,7 +11,6 @@ import { TokenRepository } from '@repository/token';
 })
 export class DefaultLayoutComponent implements OnInit {
   public sidebarMinimized = false;
-      "@views/*": ["./src/app/views/*"]
   public navItems = [];
   public token = null;
 

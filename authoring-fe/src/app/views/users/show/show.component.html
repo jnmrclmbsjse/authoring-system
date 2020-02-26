@@ -18,7 +18,7 @@
             <div class="col-4 text-muted">Date created:</div>
             <div class="col-8">{{ details.created }}</div>
           </div>
-          <div class="row mb-2" *ngIf="details.role=='Teachers'">
+          <div class="row mb-2" *ngIf="details.role!='Administrator'">
             <div class="col-12">
               <select class="form-control" #course (change)="onChangeCourse(course.value)" [(ngModel)]="info.courseId">
                 <option value="" selected>Select a course</option>

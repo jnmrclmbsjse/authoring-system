@@ -3,23 +3,19 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { ContentsShowComponent } from './show/show.component';
 
-const routes: Routes = [
-  {
-    path: '',
+const routes: Routes = [{
+  path: '',
+  data: {
+    title: 'Content editor'
+  },
+  children: [{
+    path: ':contentId',
+    component: ContentsShowComponent,
     data: {
-      title: 'Content editor'
-    },
-    children: [
-      {
-        path: ':contentId',
-        component: ContentsShowComponent,
-        data: {
-          title: ''
-        }
-      }
-    ]
-  }
-];
+      title: ''
+    }
+  }]
+}];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

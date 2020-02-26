@@ -56,7 +56,7 @@ class UsersRepository
 
         $id = (int)$this->connection->lastInsertId();
 
-        if ($user->role == '2') {
+        if ($user->role === 2) {
             $row = [
                 'fldTeacherFirstname' => $details['firstname'],
                 'fldTeacherLastname' => $details['lastname'],
@@ -67,7 +67,7 @@ class UsersRepository
             $this->connection->insert('tblTeachers', $row);
         }
 
-        if ($user->role == '3') {
+        if ($user->role === 3) {
             $row = [
                 'fldStudentFirstname' => $details['firstname'],
                 'fldStudentMiddlename' => $details['middlename'],
@@ -125,11 +125,11 @@ class UsersRepository
             $details = $account;
 
             if ($account['role'] === 'Teachers') {
-                $sql = "SELECT tblTeachers.fldTeacherFirstname AS firstname, tblTeachers.fldTeacherLastname AS lastname, tblTeachers.fldTeacherMobile AS mobile, tblTeachersCourses.fldTeacherCourseId AS courseId, tblCourses.fldCourseTitle AS courseTitle FROM tblTeachers LEFT JOIN tblTeachersCourses ON tblTeachersCourses.tblTeachers_fldTeacherId = tblTeachers.fldTeacherId LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId WHERE tblTeachers.tblUsers_fldUserId = ?;";
+                $sql = "SELECT tblTeachers.fldTeacherFirstname AS firstname, tblTeachers.fldTeacherLastname AS lastname, tblTeachers.fldTeacherMobile AS mobile, tblCourses.fldCourseId AS courseId, tblCourses.fldCourseTitle AS courseTitle FROM tblTeachers LEFT JOIN tblTeachersCourses ON tblTeachersCourses.tblTeachers_fldTeacherId = tblTeachers.fldTeacherId LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId WHERE tblTeachers.tblUsers_fldUserId = ?;";
             }
 
             if ($account['role'] === 'Students') {
-                $sql = "SELECT tblStudents.fldStudentFirstname AS firstname, tblStudents.fldStudentMiddlename AS middlename, tblStudents.fldStudentLastname AS lastname, tblStudents.fldStudentMobile AS mobile FROM tblStudents WHERE tblStudents.tblUsers_fldUserId = ?;";
+                $sql = "SELECT tblStudents.fldStudentFirstname AS firstname, tblStudents.fldStudentMiddlename AS middlename, tblStudents.fldStudentLastname AS lastname, tblStudents.fldStudentMobile AS mobile, tblCourses.fldCourseId AS courseId, tblCourses.fldCourseTitle AS courseTitle FROM tblStudents LEFT JOIN tblStudentsCourses ON tblStudentsCourses.tblStudents_fldStudentId = tblStudents.fldStudentId LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblStudentsCourses.tblCourses_fldCourseId WHERE tblStudents.tblUsers_fldUserId = ?;";
             }
 
             if ($sql) {

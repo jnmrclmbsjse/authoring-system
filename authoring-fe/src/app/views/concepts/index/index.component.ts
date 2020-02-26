@@ -9,11 +9,12 @@ import { ConceptsRepository } from '@app/repository/concepts';
 export class ConceptsIndexComponent implements OnInit {
   public concepts = [];
   private token = null;
+
   constructor(
     private tokenRepository: TokenRepository,
     private conceptRepository: ConceptsRepository,
     private storage: LocalStorageHelper
-  ) { 
+  ) {
     this.token = this.storage.retrieve('a-ext-token');
   }
 

@@ -1,0 +1,16 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@infrastructure/http-client';
+
+@Injectable()
+export class AssessmentsRepository {
+  private client;
+  constructor (public http: HttpClient) {
+    this.client = http.client;
+  }
+
+  async createAssessment(body: object) {
+    const { data } = await this.client.post('/assessments', body);
+    const { data: { id } } = data;
+    return id;
+  }
+}

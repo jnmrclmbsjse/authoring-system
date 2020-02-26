@@ -4,30 +4,27 @@ import { Routes, RouterModule } from '@angular/router';
 import { CoursesCreateComponent } from '@views/courses/create/create.component';
 import { CoursesIndexComponent } from '@views/courses/index/index.component';
 
-const routes: Routes = [
-  {
-    path: '',
-    data: {
-      title: 'Courses'
-    },
-    children: [
-      {
-        path: '',
-        component: CoursesIndexComponent,
-        data: {
-          title: 'Manage Courses'
-        }
-      },
-      {
-        path: 'c',
-        component: CoursesCreateComponent,
-        data: {
-          title: 'Create Course'
-        }
+const routes: Routes = [{
+  path: '',
+  data: {
+    title: 'Courses'
+  },
+  children: [{
+      path: '',
+      component: CoursesIndexComponent,
+      data: {
+        title: 'Manage Courses'
       }
-    ]
-  }
-];
+    },
+    {
+      path: 'c',
+      component: CoursesCreateComponent,
+      data: {
+        title: 'Create Course'
+      }
+    }
+  ]
+}];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

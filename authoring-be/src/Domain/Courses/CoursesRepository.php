@@ -73,28 +73,53 @@ class CoursesRepository
 
         if ($account['role'] === 'Teachers') {
             $sql = "SELECT tblTeachers.fldTeacherId AS id FROM tblTeachers WHERE tblTeachers.tblUsers_fldUserId = ?;";
-        }
-
-        if ($sql) {
-            $id = $this->connection->cell($sql, $data['user']);
-            $now = new \DateTime();
-            $row = [
-                'tblTeachers_fldTeacherId' => $id,
-                'tblCourses_fldCourseId' => $data['course'],
-                'fldTeacherCourseModified' => $now->format('Y-m-d H:i:s'),
-            ];
-
-            $exist = $this->connection->cell('SELECT fldTeacherCourseId AS id FROM tblTeachersCourses WHERE fldTeacherCourseDeleted != 1 AND tblTeachers_fldTeacherId = ?', $id);
-            
-            if ($exist) {
-                $this->connection->update('tblTeachersCourses', $row, [
-                    'tblTeachers_fldTeacherId' => $id
-                ]);
-                return $exist;
+            if ($sql) {
+                $id = $this->connection->cell($sql, $data['user']);
+                $now = new \DateTime();
+                $row = [
+                    'tblTeachers_fldTeacherId' => $id,
+                    'tblCourses_fldCourseId' => $data['course'],
+                    'fldTeacherCourseModified' => $now->format('Y-m-d H:i:s'),
+                ];
+    
+                $exist = $this->connection->cell('SELECT fldTeacherCourseId AS id FROM tblTeachersCourses WHERE fldTeacherCourseDeleted != 1 AND tblTeachers_fldTeacherId = ?', $id);
+                
+                if ($exist) {
+                    $this->connection->update('tblTeachersCourses', $row, [
+                        'tblTeachers_fldTeacherId' => $id
+                    ]);
+                    return $exist;
+                }
+    
+                $this->connection->insert('tblTeachersCourses', $row);
             }
-
-            $this->connection->insert('tblTeachersCourses', $row);
         }
+        
+        if ($account['role'] === 'Students') {
+            $sql = "SELECT tblStudents.fldStudentId AS id FROM tblStudents WHERE tblStudents.tblUsers_fldUserId = ?;";
+            if ($sql) {
+                $id = $this->connection->cell($sql, $data['user']);
+                $now = new \DateTime();
+                $row = [
+                    'tblStudents_fldStudentId' => $id,
+                    'tblCourses_fldCourseId' => $data['course'],
+                    'fldStudentCourseModified' => $now->format('Y-m-d H:i:s'),
+                ];
+    
+                $exist = $this->connection->cell('SELECT fldStudentCourseId AS id FROM tblStudentsCourses WHERE fldStudentCourseDeleted != 1 AND tblStudents_fldStudentId = ?', $id);
+                
+                if ($exist) {
+                    $this->connection->update('tblStudentsCourses', $row, [
+                        'tblStudents_fldStudentId' => $id
+                    ]);
+                    return $exist;
+                }
+    
+                $this->connection->insert('tblStudentsCourses', $row);
+            }
+        }
+
+        
 
         return (int)$this->connection->lastInsertId();
     }

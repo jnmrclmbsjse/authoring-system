@@ -1,17 +1,21 @@
 import { Injectable } from '@angular/core';
-import client from '@infrastructure/http-client';
+import { HttpClient } from '@infrastructure/http-client';
 
 @Injectable()
 export class TokenRepository {
+  private client;
+  constructor (public http: HttpClient) {
+    this.client = http.client;
+  }
 
   async encode(body: object) {
-    const { data } = await client.post('/token', body);
+    const { data } = await this.client.post('/token', body);
     const { data: { token } } = data;
     return token;
   }
 
   async decode(token: string) {
-    const { data } = await client.get(`/token`, {
+    const { data } = await this.client.get(`/token`, {
         params: {
             token
         }

@@ -11,15 +11,15 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
 };
 
-import { AppComponent } from './app.component';
+import { AppComponent } from '@app/app.component';
 
 // Import containers
-import { DefaultLayoutComponent } from './containers';
+import { DefaultLayoutComponent } from '@containers/index';
 
-import { P404Component } from './views/error/404.component';
-import { P500Component } from './views/error/500.component';
-import { LoginComponent } from './views/login/login.component';
-import { RegisterComponent } from './views/register/register.component';
+import { P404Component } from '@views/error/404.component';
+import { P500Component } from '@views/error/500.component';
+import { LoginComponent } from '@views/login/login.component';
+import { RegisterComponent } from '@views/register/register.component';
 
 const APP_CONTAINERS = [
   DefaultLayoutComponent
@@ -50,10 +50,13 @@ import { TokenRepository } from '@repository/token';
 // Helpers
 import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 import { RolesRepository } from '@repository/roles';
-import { CoursesRepository } from './repository/courses';
-import { ConceptsRepository } from './repository/concepts';
-import { NodesRepository } from './repository/nodes';
-import { QuizzesRepository } from './repository/quizzes';
+import { CoursesRepository } from '@repository/courses';
+import { ConceptsRepository } from '@repository/concepts';
+import { NodesRepository } from '@repository/nodes';
+import { QuizzesRepository } from '@repository/quizzes';
+import { SemestersRepository } from '@repository/semesters';
+import { AssessmentsRepository } from '@repository/assessments';
+import { HttpClient } from '@infrastructure/http-client';
 
 @NgModule({
   imports: [
@@ -80,17 +83,21 @@ import { QuizzesRepository } from './repository/quizzes';
     RegisterComponent
   ],
   providers: [{
-    provide: LocationStrategy,
-    useClass: HashLocationStrategy
-  },
-  UsersRepository,
-  TokenRepository,
-  RolesRepository,
-  CoursesRepository,
-  ConceptsRepository,
-  NodesRepository,
-  QuizzesRepository,
-  LocalStorageHelper],
+      provide: LocationStrategy,
+      useClass: HashLocationStrategy
+    },
+    UsersRepository,
+    TokenRepository,
+    RolesRepository,
+    CoursesRepository,
+    ConceptsRepository,
+    NodesRepository,
+    QuizzesRepository,
+    SemestersRepository,
+    AssessmentsRepository,
+    LocalStorageHelper,
+    HttpClient
+  ],
   bootstrap: [ AppComponent ]
 })
 export class AppModule { }

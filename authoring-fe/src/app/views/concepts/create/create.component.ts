@@ -1,6 +1,6 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, OnInit } from '@angular/core';
 import { GraphsService } from "@helpers/graph.service";
-import { MxHierarchicalLayout, MXUTILITIES, MxCodec, MxCell, MxGeometry } from '@helpers/mxgraph.class';
+import { MXUTILITIES, MxCodec } from '@helpers/mxgraph.class';
 import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 import { TokenRepository } from '@repository/token';
 import { UsersRepository } from '@repository/users';
@@ -19,14 +19,14 @@ export class ConceptsCreateComponent implements AfterViewInit {
     private courseTitle;
 
     constructor(
-        private graphService: GraphsService,
-        private storage: LocalStorageHelper,
-        private userRepository: UsersRepository,
-        private tokenRepository: TokenRepository,
-        private conceptRepository: ConceptsRepository,
-        private router: Router
-    ) { 
-        this.token = this.storage.retrieve('a-ext-token');
+      private graphService: GraphsService,
+      private storage: LocalStorageHelper,
+      private userRepository: UsersRepository,
+      private tokenRepository: TokenRepository,
+      private conceptRepository: ConceptsRepository,
+      private router: Router
+    ) {
+      this.token = this.storage.retrieve('a-ext-token');
     }
 
     async ngAfterViewInit() {
@@ -51,13 +51,6 @@ export class ConceptsCreateComponent implements AfterViewInit {
             var node = doc.createElement(courseTitle.replace(' ', '-'))
             node.setAttribute('title', courseTitle);
             node.setAttribute('isCourse', true);
-            // const vertex = new MxCell(null, new MxGeometry(x, 50, width, height), '');
-            // vertex.setValue(courseTitle);
-            // vertex.setVertex(true);
-            // vertex.setAttribute('label', 'course');
-            // vertex.setConnectable(true);
-            // this.graph.addCell(vertex);
-
             const vertex1 = this.graph.insertVertex(parent, '1', node, x, 50, width, height);
             vertex1.setConnectable(true);
         } finally {
@@ -68,12 +61,9 @@ export class ConceptsCreateComponent implements AfterViewInit {
     async onClickSaveConcept() {
         const encoder = new MxCodec(null);
         const node = encoder.encode(this.graph.getModel());
-        // console.log(node);
         const xmlString = MXUTILITIES.mxUtils.getXml(node); // fetch xml (string or document/node)
 
         let metadata = xmlString.replace(/Mx/g, 'mx');
-        // console.log(metadata);
-        // return;
         const body = {
             title: this.courseTitle,
             metadata,
@@ -82,6 +72,5 @@ export class ConceptsCreateComponent implements AfterViewInit {
 
         const conceptId = await this.conceptRepository.createConcept(body);
         this.router.navigate(['/concepts']);
-        console.log(conceptId);
     }
 }

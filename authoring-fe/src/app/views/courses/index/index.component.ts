@@ -8,9 +8,9 @@ export class CoursesIndexComponent implements OnInit {
   public courses = [];
   constructor(
     private coursesRepository: CoursesRepository
-  ) { }
+  ) {}
 
   async ngOnInit() {
-    this.courses = await this.coursesRepository.getAll();
+      this.courses = await this.coursesRepository.getAll();
   }
 }

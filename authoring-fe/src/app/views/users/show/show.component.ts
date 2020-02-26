@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
 import { UsersRepository } from '@repository/users';
-import { Router, ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { switchMap } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { CoursesRepository } from '@repository/courses';
@@ -15,11 +15,10 @@ export class UsersShowComponent implements OnInit {
     public courses = [];
     public info = null;
     constructor(
-        private usersRepository: UsersRepository,
-        private coursesRepository: CoursesRepository,
-        private router: Router,
-        private route: ActivatedRoute
-    ) { }
+      private usersRepository: UsersRepository,
+      private coursesRepository: CoursesRepository,
+      private route: ActivatedRoute
+    ) {}
 
     async ngOnInit() {
         this.route.paramMap.pipe(
