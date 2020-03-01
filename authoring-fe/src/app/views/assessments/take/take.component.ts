@@ -9,6 +9,7 @@ import { LocalStorageHelper } from '@app/helpers/localstorage.service';
   templateUrl: 'take.component.html'
 })
 export class AssessmentsTakeComponent implements OnInit {
+    public items;
     constructor(
       private assessmentsRepository: AssessmentsRepository,
       private router: Router,
@@ -25,37 +26,37 @@ export class AssessmentsTakeComponent implements OnInit {
 
         const course = this.storage.retrieve('course');
         const { items } = await this.assessmentsRepository.getQuestionnaire(course);
-
+        this.items = items;
         items.forEach(item => {
             this.addAssessments(item.topic.content, item.answers);
         });
-
+        console.log(this.t.controls[0]['controls']['answers']);
     }
 
     // convenience getters for easy access to form fields
     get f() { return this.dynamicAssessmentsForm.controls; }
     get t() { return this.f.assessments as FormArray; }
+    get a() { return this.f.assessments as FormArray; }
 
     addAssessments(question, answers) {
+        let group: any = {};
+        answers.forEach(answer => {
+            group[`answer-${answer.id}`] = new FormControl(answer.content);
+        });
         // const answerContents = answers.map((answer) => {
         //     return answer.content
         // }).get();
-        let answerContents = [];
-        answers.forEach(answer => {
-            answerContents.push(answer.content);
-        });
-        console.log(answerContents);
+        // let answerContents = [];
+        // answers.forEach(answer => {
+        //     answerContents.push(answer.content);
+        // });
+        // console.log(answerContents);
         // this.t.push(this._formBuilder.group({
         //     topic: [{
         //         question
         //     }],
         //     answer: [answerContents]
         // }));
-
-        let group={}    
-        answers.forEach(answer=>{
-        group[answer.id]=new FormControl('');  
-        })
         this.t.push(this._formBuilder.group({
             topic: question,
             answers: new FormGroup(group)
