@@ -56,16 +56,33 @@ final class CoursesService
     }
 
     /**
+     * Get all courses with teachers.
+     *
+     * @return array Courses list
+     */
+    public function coursesTeachersList(): array
+    {
+        $courses = $this->repository->findAllCoursesTeachers();
+        return $courses;
+    }
+
+    /**
      * Assign a course to user.
      *
      * @param array $request The course and user id
      *
      * @return int the assignment id
      */
-    public function assign($request): int
+    public function assign($courseId, $userId, $role): int
     {
         // Insert user
-        $assignmentId = $this->repository->insertAssignment($request);
+        if ($role == 'student') {
+            $assignmentId = $this->repository->insertStudentAssignment($courseId, $userId);
+        }
+
+        if ($role == 'teacher') {
+            $assignmentId = $this->repository->insertTeacherAssignment($courseId, $userId);
+        }
 
         // Logging here: User created successfully
 

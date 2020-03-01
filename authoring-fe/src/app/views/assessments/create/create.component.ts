@@ -5,7 +5,7 @@ import { AssessmentsRepository } from '@app/repository/assessments';
 import { Router } from '@angular/router';
 
 @Component({
-  templateUrl: './create.component.html'
+  templateUrl: 'create.component.html'
 })
 export class AssessmentsCreateComponent implements OnInit {
     constructor(
@@ -35,9 +35,9 @@ export class AssessmentsCreateComponent implements OnInit {
         }));
     }
 
-    async onQuestionsFormSubmit() {
+    async onAssessmentsFormSubmit() {
         const { assessments } = this.dynamicAssessmentsForm.value;
-        let payload = [];
+        let items = [];
         assessments.forEach((assessment) => {
             const topic = assessment.topic;
             const answer = assessment.answer;
@@ -46,10 +46,13 @@ export class AssessmentsCreateComponent implements OnInit {
                 topic,
                 answers
             };
-            payload.push(builder);
+            items.push(builder);
         });
 
-        const id = await this.assessmentsRepository.createAssessment(payload,);
+        const payload = {
+            items
+        };
+        const id = await this.assessmentsRepository.createAssessment(payload);
         this.router.navigate(['/dashboard']);
     }
 

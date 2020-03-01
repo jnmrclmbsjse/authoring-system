@@ -19,7 +19,6 @@ export class ConceptsIndexComponent implements OnInit {
   }
 
   async ngOnInit() {
-    const { id } = await this.tokenRepository.decode(this.token);
-    this.concepts = await this.conceptRepository.getAll(id);
+    this.concepts = await this.conceptRepository.getAll();
   }
 }

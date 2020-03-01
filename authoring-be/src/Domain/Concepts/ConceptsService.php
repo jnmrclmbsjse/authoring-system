@@ -34,10 +34,10 @@ final class ConceptsService
      *
      * @return int The new user ID
      */
-    public function create(ConceptsObject $concept, $userId): int
+    public function create(ConceptsObject $concept): int
     {
         // Insert user
-        $conceptId = $this->repository->insert($concept, $userId);
+        $conceptId = $this->repository->insert($concept);
 
         // Logging here: User created successfully
 
@@ -71,9 +71,9 @@ final class ConceptsService
      *
      * @return array Concepts list
      */
-    public function list($userId): array
+    public function list($teacherId): array
     {
-        $concepts = $this->repository->findAllForTeacher($userId);
+        $concepts = $this->repository->findAllForTeacher($teacherId);
         return $concepts;
     }
 }

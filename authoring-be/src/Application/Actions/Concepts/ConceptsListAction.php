@@ -12,8 +12,8 @@ final class ConceptsListAction extends ConceptsAction
      */
     protected function action(): Response
     {
-        $args = (array)$this->request->getQueryParams();
-        $teacherId = $args['teacherId'];
+        $tokenPayload = $this->attributes['tokenPayload'];
+        $teacherId = $tokenPayload->extra->teacherId;
         // Invoke the Domain with inputs and retain the result
         $concepts = $this->service->list($teacherId);
 

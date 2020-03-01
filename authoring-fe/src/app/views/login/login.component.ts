@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { UsersRepository } from '@repository/users';
@@ -9,7 +9,7 @@ import { LocalStorageHelper } from '@app/helpers/localstorage.service';
   selector: 'app-dashboard',
   templateUrl: 'login.component.html'
 })
-export class LoginComponent { 
+export class LoginComponent implements OnInit { 
   public isLoggingIn = false;
   constructor(
     private userRepository: UsersRepository,
@@ -17,6 +17,11 @@ export class LoginComponent {
     private storage: LocalStorageHelper,
     public router: Router
   ) {}
+
+  ngOnInit() {
+    this.storage.remove("a-ext-token");
+    this.storage.remove("course");
+  }
 
   async onClickLogin(username: string, password: string) {
     this.isLoggingIn = true;
@@ -28,16 +33,31 @@ export class LoginComponent {
     try {
       const id = await this.userRepository.authenticate(data);
       const details = await this.userRepository.getUserDetails(id);
+      const { info } = details;
+      let extra = {};
+      if (details.role.toLowerCase() === "teachers") {
+        extra = {
+          teacherId: info.teacherId
+        };
+      }
+
+      if (details.role.toLowerCase() === "students") {
+        extra = {
+          studentId: info.studentId,
+          assessed: info.assessed
+        };
+        this.storage.store("course", info.teacherCourseId);
+      }
 
       const payload = {
         id,
         role: details.role,
-        username: details.username
+        username: details.username,
+        extra
       };
-
       const token = await this.tokenRepository.encode(payload);
       this.storage.store("a-ext-token", token);
-      this.router.navigate(['']);
+      window.location.href = '/dashboard';
     } catch (e) {
       this.isLoggingIn = false;
     }

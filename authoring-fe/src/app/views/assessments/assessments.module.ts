@@ -8,6 +8,7 @@ import { AssessmentsRoutingModule } from '@views/assessments/assessments-routing
 
 // Components
 import { AssessmentsCreateComponent } from './create/create.component';
+import { AssessmentsTakeComponent } from './take/take.component';
 
 @NgModule({
   imports: [
@@ -18,6 +19,7 @@ import { AssessmentsCreateComponent } from './create/create.component';
   ],
   declarations: [
     AssessmentsCreateComponent,
+    AssessmentsTakeComponent
   ]
 })
 export class AssessmentsModule {}

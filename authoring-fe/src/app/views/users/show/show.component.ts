@@ -5,18 +5,21 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { switchMap } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { CoursesRepository } from '@repository/courses';
+import { TeachersRepository } from '@app/repository/teachers';
+import { StudentsRepository } from '@app/repository/students';
 
 @Component({
     templateUrl: 'show.component.html'
 })
 export class UsersShowComponent implements OnInit {
-    private userId = null;
     public details = [];
     public courses = [];
     public info = null;
     constructor(
       private usersRepository: UsersRepository,
       private coursesRepository: CoursesRepository,
+      private teachersRepository: TeachersRepository,
+      private studentsRepository: StudentsRepository,
       private route: ActivatedRoute
     ) {}
 
@@ -26,20 +29,39 @@ export class UsersShowComponent implements OnInit {
             of (params.get('id'))
           )
         ).subscribe(async (id) => {
-            this.userId = id;
-            this.details = await this.usersRepository.getUserDetails(this.userId);
+            this.details = await this.usersRepository.getUserDetails(id);
             this.info = this.details['info'];
+
+            if (this.details['role'].toLowerCase() === 'teachers') {
+              this.courses = await this.coursesRepository.getAll();
+            }
+
+            if (this.details['role'].toLowerCase() === 'students') {
+              this.courses = await this.coursesRepository.getTeachersCourses();
+            }
         });
 
-        this.courses = await this.coursesRepository.getAll();
+        
     }
 
     async onChangeCourse(id) {
-        const payload = {
-            user: this.userId,
-            course: id
-        };
+        if (this.details['role'].toLowerCase() === 'teachers') {
+          const payload = {
+              teacherId: this.info.teacherId,
+              courseId: id
+          };
 
-        await this.usersRepository.assignCourse(payload);
+          await this.teachersRepository.assignCourse(payload);
+        }
+
+        if (this.details['role'].toLowerCase() === 'students') {
+          const payload = {
+            studentId: this.info.studentId,
+            teacherCourseId: id
+          };
+
+          await this.studentsRepository.assignCourse(payload);
+        }
+       
     }
 }

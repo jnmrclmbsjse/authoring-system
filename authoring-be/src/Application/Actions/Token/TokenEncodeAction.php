@@ -19,6 +19,7 @@ final class TokenEncodeAction extends TokenAction
         $payload->role = $input['role'];
         $payload->username = $input['username'];
         $payload->id = $input['id'];
+        $payload->extra = $input['extra'];
 
         $token = $this->service->encode($payload);
 

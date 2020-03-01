@@ -28,9 +28,9 @@ CREATE TABLE `tblAssessments` (
   `fldAssessmentDeleted` tinyint(4) DEFAULT 0,
   `fldAssessmentCreated` timestamp NULL DEFAULT current_timestamp(),
   `fldAssessmentModified` datetime DEFAULT NULL,
-  `tblSemester_fldSemesterId` int(11) DEFAULT NULL,
+  `tblTeachersCourses_fldTeacherCourseId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldAssessmentId`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -39,6 +39,7 @@ CREATE TABLE `tblAssessments` (
 
 LOCK TABLES `tblAssessments` WRITE;
 /*!40000 ALTER TABLE `tblAssessments` DISABLE KEYS */;
+INSERT INTO `tblAssessments` VALUES (1,'Sample description',0,'2020-02-26 15:36:17','2020-02-26 15:36:17',2),(2,'Sample description',0,'2020-02-29 18:14:51','2020-02-29 18:14:51',1);
 /*!40000 ALTER TABLE `tblAssessments` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -58,7 +59,7 @@ CREATE TABLE `tblAssessmentsAnswers` (
   `fldAssessmentAnswerModified` datetime DEFAULT NULL,
   `tblAssessmentsQuestions_fldAssessmentQuestionId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldAssessmentAnswerId`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -67,6 +68,7 @@ CREATE TABLE `tblAssessmentsAnswers` (
 
 LOCK TABLES `tblAssessmentsAnswers` WRITE;
 /*!40000 ALTER TABLE `tblAssessmentsAnswers` DISABLE KEYS */;
+INSERT INTO `tblAssessmentsAnswers` VALUES (1,'Yes',0,0,'2020-02-26 15:36:17','2020-02-26 15:36:17',1),(2,'No',1,0,'2020-02-26 15:36:17','2020-02-26 15:36:17',1),(3,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(4,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(5,'correct',1,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(6,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(7,'correct',1,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',3),(8,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',3),(9,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',3),(10,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',3),(11,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',4),(12,'correct',1,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',4),(13,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',4),(14,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',4);
 /*!40000 ALTER TABLE `tblAssessmentsAnswers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -85,7 +87,7 @@ CREATE TABLE `tblAssessmentsQuestions` (
   `fldAssessmentQuestionModified` datetime DEFAULT NULL,
   `tblAssessments_fldAssessmentId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldAssessmentQuestionId`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -94,6 +96,7 @@ CREATE TABLE `tblAssessmentsQuestions` (
 
 LOCK TABLES `tblAssessmentsQuestions` WRITE;
 /*!40000 ALTER TABLE `tblAssessmentsQuestions` DISABLE KEYS */;
+INSERT INTO `tblAssessmentsQuestions` VALUES (1,'Are you good?',0,'2020-02-26 15:36:17','2020-02-26 15:36:17',1),(2,'I wanna try this question',0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(3,'Test question 2',0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(4,'Test question 3',0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2);
 /*!40000 ALTER TABLE `tblAssessmentsQuestions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -312,7 +315,7 @@ CREATE TABLE `tblSemesters` (
   `fldSemesterCreated` timestamp NULL DEFAULT current_timestamp(),
   `fldSemesterModified` datetime DEFAULT NULL,
   PRIMARY KEY (`fldSemesterId`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -321,6 +324,7 @@ CREATE TABLE `tblSemesters` (
 
 LOCK TABLES `tblSemesters` WRITE;
 /*!40000 ALTER TABLE `tblSemesters` DISABLE KEYS */;
+INSERT INTO `tblSemesters` VALUES (1,'2018 - 2019',1,0,'2020-02-25 14:21:51','2020-02-25 14:21:51');
 /*!40000 ALTER TABLE `tblSemesters` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -398,7 +402,7 @@ CREATE TABLE `tblStudentsCourses` (
   `fldStudentCourseCreated` timestamp NULL DEFAULT current_timestamp(),
   `fldStudentCourseModified` datetime DEFAULT NULL,
   `tblStudents_fldStudentId` int(11) DEFAULT NULL,
-  `tblCourses_fldCourseId` int(11) DEFAULT NULL,
+  `tblTeachersCourses_fldTeacherCourseId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldStudentCourseId`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -409,7 +413,7 @@ CREATE TABLE `tblStudentsCourses` (
 
 LOCK TABLES `tblStudentsCourses` WRITE;
 /*!40000 ALTER TABLE `tblStudentsCourses` DISABLE KEYS */;
-INSERT INTO `tblStudentsCourses` VALUES (1,0,'2020-02-25 06:22:23','2020-02-25 06:22:55',1,2),(2,0,'2020-02-25 06:37:05','2020-02-25 06:37:05',2,2),(3,0,'2020-02-25 06:37:10','2020-02-25 06:37:10',3,2),(4,0,'2020-02-25 06:37:16','2020-02-25 06:37:16',6,2);
+INSERT INTO `tblStudentsCourses` VALUES (1,0,'2020-02-25 06:22:23','2020-02-29 18:15:34',1,1),(2,0,'2020-02-25 06:37:05','2020-02-25 06:37:05',2,2),(3,0,'2020-02-25 06:37:10','2020-02-25 06:37:10',3,2),(4,0,'2020-02-25 06:37:16','2020-02-25 06:37:16',6,2);
 /*!40000 ALTER TABLE `tblStudentsCourses` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -457,6 +461,7 @@ CREATE TABLE `tblTeachersCourses` (
   `fldTeacherCourseModified` datetime DEFAULT NULL,
   `tblTeachers_fldTeacherId` int(11) DEFAULT NULL,
   `tblCourses_fldCourseId` int(11) DEFAULT NULL,
+  `tblSemesters_fldSemesterId` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`fldTeacherCourseId`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -467,7 +472,7 @@ CREATE TABLE `tblTeachersCourses` (
 
 LOCK TABLES `tblTeachersCourses` WRITE;
 /*!40000 ALTER TABLE `tblTeachersCourses` DISABLE KEYS */;
-INSERT INTO `tblTeachersCourses` VALUES (1,0,'2020-02-18 16:37:02','2020-02-18 16:38:29',2,1),(2,0,'2020-02-18 16:39:06','2020-02-18 16:39:06',1,2);
+INSERT INTO `tblTeachersCourses` VALUES (1,0,'2020-02-18 16:37:02','2020-02-18 16:38:29',2,1,'1'),(2,0,'2020-02-18 16:39:06','2020-02-26 11:48:10',1,2,'1');
 /*!40000 ALTER TABLE `tblTeachersCourses` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -510,4 +515,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2020-02-25 21:59:43
+-- Dump completed on 2020-03-01 14:07:49

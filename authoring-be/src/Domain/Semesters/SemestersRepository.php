@@ -85,4 +85,26 @@ class SemestersRepository
             return null;
         }
     }
+
+    /**
+     * Find active semester
+     *
+     * @return array Users list
+     */
+    public function findActiveSemesterId(): int
+    {
+
+        $sql = "SELECT tblSemesters.fldSemesterId AS id FROM tblSemesters WHERE tblSemesters.fldSemesterDeleted != 1 AND tblSemesters.fldSemesterActive = 1";
+
+        try {
+            $semester = $this->connection->cell($sql);
+            if ($semester) {
+                return $semester;
+            } else {
+                return null;
+            }    
+        } catch (Exception $e) {
+            return null;
+        }
+    }
 }

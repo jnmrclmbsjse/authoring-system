@@ -28,6 +28,16 @@ abstract class Action
     protected $response;
 
     /**
+     * @var headers
+     */
+    protected $headers;
+
+    /**
+     * @var attributes
+     */
+    protected $attributes;
+
+    /**
      * @var array
      */
     protected $args;
@@ -53,6 +63,8 @@ abstract class Action
         $this->request = $request;
         $this->response = $response;
         $this->args = $args;
+        $this->headers = $request->getHeaders();
+        $this->attributes = $request->getAttributes();
 
         try {
             return $this->action();

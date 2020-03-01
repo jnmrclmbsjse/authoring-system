@@ -34,12 +34,6 @@ class ConceptsRepository
         $this->context = $context;
     }
 
-    private function getTeacherId($userId): int {
-        $sql = "SELECT tblTeachers.fldTeacherId AS id FROM tblTeachers WHERE tblTeachers.tblUsers_fldUserId = ?";
-        $teacherId = $this->connection->cell($sql, $userId);
-        return $teacherId;
-    }
-
     /**
      * Insert user row.
      *
@@ -47,10 +41,9 @@ class ConceptsRepository
      *
      * @return int The new ID
      */
-    public function insert(ConceptsObject $concept, $userId): int
+    public function insert(ConceptsObject $concept, $teacherId): int
     {
         $now = new \DateTime();
-        $teacherId = $this->getTeacherId($userId);
         $row = [
             'fldConceptTitle' => $concept->title,
             'fldConceptMetadata' => $concept->metadata,
@@ -95,10 +88,8 @@ class ConceptsRepository
      *
      * @return array Concepts list
      */
-    public function findAllForTeacher($id): array
+    public function findAllForTeacher($teacherId): array
     {
-        $teacherId = $this->getTeacherId($id);
-
         $sql = "SELECT tblConcepts.fldConceptId AS id, tblConcepts.fldConceptTitle AS title, tblConcepts.fldConceptActive AS active, tblConcepts.fldConceptCreated AS created FROM tblConcepts WHERE tblConcepts.tblTeachers_fldTeacherId = ?";
 
         try {

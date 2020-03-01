@@ -2,10 +2,11 @@
 declare(strict_types=1);
 
 use Slim\App;
+use App\Application\Middleware\TokenMiddleware;
 use App\Application\Actions\Roles\RolesListAction;
 use App\Application\Actions\Users\UsersListAction;
-use Psr\Http\Message\ResponseInterface as Response;
 
+use Psr\Http\Message\ResponseInterface as Response;
 use App\Application\Actions\Files\FilesUploadAction;
 use App\Application\Actions\Nodes\NodesCreateAction;
 use App\Application\Actions\Token\TokenDecodeAction;
@@ -16,7 +17,6 @@ use App\Application\Actions\Users\UsersDetailsAction;
 use App\Application\Actions\Courses\CoursesListAction;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use App\Application\Actions\Concepts\ConceptsListAction;
-use App\Application\Actions\Courses\CoursesAssignAction;
 use App\Application\Actions\Courses\CoursesCreateAction;
 use App\Application\Actions\Quizzes\QuizzesCreateAction;
 use App\Application\Actions\Concepts\ConceptsCreateAction;
@@ -25,6 +25,11 @@ use App\Application\Actions\Users\UsersAuthenticateAction;
 use Slim\Interfaces\RouteCollectorProxyInterface as Group;
 use App\Application\Actions\Concepts\ConceptsDetailsAction;
 use App\Application\Actions\Semesters\SemestersCreateAction;
+use App\Application\Actions\Courses\CoursesTeachersListAction;
+use App\Application\Actions\Courses\CoursesAssignStudentAction;
+use App\Application\Actions\Courses\CoursesAssignTeacherAction;
+use App\Application\Actions\Assessments\AssessmentsCreateAction;
+use App\Application\Actions\Assessments\AssessmentsDetailsAction;
 
 return function (App $app) {
     $app->options('/{routes:.+}', function ($request, $response, $args) {
@@ -39,11 +44,18 @@ return function (App $app) {
     $app->group('/api', function (Group $group) {
         $group->post('/auth', UsersAuthenticateAction::class);
 
+        $group->group('/teachers', function (Group $group) {
+            $group->post('/{id}/courses', CoursesAssignTeacherAction::class);
+        });
+
+        $group->group('/students', function (Group $group) {
+            $group->post('/{id}/courses', CoursesAssignStudentAction::class);
+        });
+
         $group->group('/users', function (Group $group) {
             $group->post('', UsersCreateAction::class);
             $group->get('', UsersListAction::class);
             $group->get('/{id}', UsersDetailsAction::class);
-            $group->post('/{id}/courses', CoursesAssignAction::class);
         });
     
         $group->group('/token', function (Group $group) {
@@ -57,6 +69,7 @@ return function (App $app) {
 
         $group->group('/courses', function (Group $group) {
             $group->get('', CoursesListAction::class);
+            $group->get('/teachers', CoursesTeachersListAction::class);
             $group->post('', CoursesCreateAction::class);
         });
 
@@ -84,6 +97,11 @@ return function (App $app) {
             $group->post('', SemestersCreateAction::class);
             $group->get('', SemestersListAction::class);
         });
-    });
+
+        $group->group('/assessments', function (Group $group) {
+            $group->get('/{id}', AssessmentsDetailsAction::class);
+            $group->post('', AssessmentsCreateAction::class);
+        });
+    })->add(new TokenMiddleware());
     
 };

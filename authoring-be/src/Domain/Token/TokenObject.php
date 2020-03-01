@@ -12,6 +12,9 @@ final class TokenObject
 
     /** @var string */
     public $id;
+
+    /** @var array */
+    public $extra = [];
     
     /** @var string */
     public $iat;

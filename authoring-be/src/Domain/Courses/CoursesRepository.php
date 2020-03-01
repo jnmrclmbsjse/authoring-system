@@ -64,62 +64,57 @@ class CoursesRepository
      *
      * @return int The new ID
      */
-    public function insertAssignment($data): int
+    public function insertTeacherAssignment($courseId, $teacherId): int
     {
-        $sql = "SELECT tblRoles.fldRoleTitle AS role FROM tblUsers LEFT JOIN tblRoles ON tblUsers.tblRoles_fldRoleId = tblRoles.fldRoleId WHERE tblUsers.fldUserId = ? AND tblUsers.fldUserDeleted != 1;";
+        $now = new \DateTime();
+        $row = [
+            'tblTeachers_fldTeacherId' => $teacherId,
+            'tblCourses_fldCourseId' => $courseId,
+            'fldTeacherCourseModified' => $now->format('Y-m-d H:i:s'),
+        ];
 
-        $account = $this->connection->row($sql, $data['user']);
-        $sql = null;
+        $exist = $this->connection->cell('SELECT fldTeacherCourseId AS id FROM tblTeachersCourses WHERE fldTeacherCourseDeleted != 1 AND tblTeachers_fldTeacherId = ?', $teacherId);
 
-        if ($account['role'] === 'Teachers') {
-            $sql = "SELECT tblTeachers.fldTeacherId AS id FROM tblTeachers WHERE tblTeachers.tblUsers_fldUserId = ?;";
-            if ($sql) {
-                $id = $this->connection->cell($sql, $data['user']);
-                $now = new \DateTime();
-                $row = [
-                    'tblTeachers_fldTeacherId' => $id,
-                    'tblCourses_fldCourseId' => $data['course'],
-                    'fldTeacherCourseModified' => $now->format('Y-m-d H:i:s'),
-                ];
-    
-                $exist = $this->connection->cell('SELECT fldTeacherCourseId AS id FROM tblTeachersCourses WHERE fldTeacherCourseDeleted != 1 AND tblTeachers_fldTeacherId = ?', $id);
-                
-                if ($exist) {
-                    $this->connection->update('tblTeachersCourses', $row, [
-                        'tblTeachers_fldTeacherId' => $id
-                    ]);
-                    return $exist;
-                }
-    
-                $this->connection->insert('tblTeachersCourses', $row);
-            }
-        }
-        
-        if ($account['role'] === 'Students') {
-            $sql = "SELECT tblStudents.fldStudentId AS id FROM tblStudents WHERE tblStudents.tblUsers_fldUserId = ?;";
-            if ($sql) {
-                $id = $this->connection->cell($sql, $data['user']);
-                $now = new \DateTime();
-                $row = [
-                    'tblStudents_fldStudentId' => $id,
-                    'tblCourses_fldCourseId' => $data['course'],
-                    'fldStudentCourseModified' => $now->format('Y-m-d H:i:s'),
-                ];
-    
-                $exist = $this->connection->cell('SELECT fldStudentCourseId AS id FROM tblStudentsCourses WHERE fldStudentCourseDeleted != 1 AND tblStudents_fldStudentId = ?', $id);
-                
-                if ($exist) {
-                    $this->connection->update('tblStudentsCourses', $row, [
-                        'tblStudents_fldStudentId' => $id
-                    ]);
-                    return $exist;
-                }
-    
-                $this->connection->insert('tblStudentsCourses', $row);
-            }
+        if ($exist) {
+            $this->connection->update('tblTeachersCourses', $row, [
+                'tblTeachers_fldTeacherId' => $teacherId
+            ]);
+            return $exist;
         }
 
+        $this->connection->insert('tblTeachersCourses', $row);
+
         
+
+        return (int)$this->connection->lastInsertId();
+    }
+
+    /**
+     * Create a new assignment instance.
+     *
+     * @param array $request
+     *
+     * @return int The new ID
+     */
+    public function insertStudentAssignment($teacherCourseId, $studentId): int
+    {
+        $now = new \DateTime();
+        $row = [
+            'tblStudents_fldStudentId' => $studentId,
+            'tblTeachersCourses_fldTeacherCourseId' => $teacherCourseId,
+            'fldStudentCourseModified' => $now->format('Y-m-d H:i:s'),
+        ];
+
+        $exist = $this->connection->cell('SELECT fldStudentCourseId AS id FROM tblStudentsCourses WHERE fldStudentCourseDeleted != 1 AND tblStudents_fldStudentId = ?', $studentId);
+        
+        if ($exist) {
+            $this->connection->update('tblStudentsCourses', $row, [
+                'tblStudents_fldStudentId' => $studentId
+            ]);
+            return $exist;
+        }
+
+        $this->connection->insert('tblStudentsCourses', $row);
 
         return (int)$this->connection->lastInsertId();
     }
@@ -138,6 +133,44 @@ class CoursesRepository
             $courses = $this->connection->run($sql);
             if ($courses) {
                 return $courses;
+            } else {
+                return null;
+            }    
+        } catch (Exception $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Find all courses
+     *
+     * @return array Courses list
+     */
+    public function findAllCoursesTeachers(): array
+    {
+
+        $sql = "SELECT tblTeachersCourses.fldTeacherCourseId AS id, tblCourses.fldCourseCode AS code, tblCourses.fldCourseTitle AS title, tblCourses.fldCourseCreated AS created, tblTeachers.fldTeacherId AS teacherId, tblTeachers.fldTeacherFirstname AS firstname, tblTeachers.fldTeacherLastname AS lastname FROM tblTeachersCourses LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId LEFT JOIN tblTeachers ON tblTeachers.fldTeacherId = tblTeachersCourses.tblTeachers_fldTeacherId WHERE tblCourses.fldCourseDeleted != 1";
+
+        try {
+            $courses = $this->connection->run($sql);
+            if ($courses) {
+                return $courses;
+            } else {
+                return null;
+            }    
+        } catch (Exception $e) {
+            return null;
+        }
+    }
+
+    public function findCourseByTeacherAndSemester($semesterId, $teacherId) {
+        $sql = "SELECT tblTeachersCourses.fldTeacherCourseId AS teacherCourseId, tblCourses.fldCourseId AS courseId, tblCourses.fldCourseTitle AS title FROM tblTeachersCourses LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId WHERE tblTeachersCourses.tblTeachers_fldTeacherId = ? AND tblTeachersCourses.tblSemesters_fldSemesterId = ?";
+
+        try {
+            $course = $this->connection->row($sql, $teacherId, $semesterId);
+            error_log(\json_encode($semesterId));
+            if ($course) {
+                return $course;
             } else {
                 return null;
             }    

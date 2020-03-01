@@ -14,12 +14,8 @@ export class ConceptsRepository {
     return id;
   }
 
-  async getAll(teacherId: number) {
-    const { data } = await this.client.get('/concepts', {
-        params: {
-            teacherId
-        }
-    });
+  async getAll() {
+    const { data } = await this.client.get('/concepts');
     const { data: { concepts } } = data;
     return concepts;
   }

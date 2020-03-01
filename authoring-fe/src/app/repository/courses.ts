@@ -19,4 +19,10 @@ export class CoursesRepository {
     const { data: { courses } } = data;
     return courses;
   }
+
+  async getTeachersCourses() {
+    const { data } = await this.client.get('/courses/teachers');
+    const { data: { courses } } = data;
+    return courses;
+  }
 }

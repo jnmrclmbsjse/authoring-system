@@ -20,16 +20,7 @@ export class UsersRepository {
     return id;
   }
 
-  async assignCourse({ user, course }) {
-    const body = {
-      course
-    };
-    const { data } = await this.client.post(`/users/${user}/courses`, body);
-    const { data: { id } } = data;
-    return id;
-  }
-
-  async getUserDetails(id: number) {
+  async getUserDetails(id: string) {
     const { data } = await this.client.get(`/users/${id}`);
     const { data: { details } } = data;
     return details;

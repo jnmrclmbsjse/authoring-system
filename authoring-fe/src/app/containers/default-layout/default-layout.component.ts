@@ -4,6 +4,7 @@ import { navItems as navTeacher } from '@app/navs/_nav.teacher';
 import { navItems as navStudent } from '@app/navs/_nav.student';
 import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 import { TokenRepository } from '@repository/token';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
@@ -16,13 +17,14 @@ export class DefaultLayoutComponent implements OnInit {
 
   constructor(
     private storage: LocalStorageHelper,
-    private tokenRepository: TokenRepository
+    private tokenRepository: TokenRepository,
+    private router: Router
   ) { 
     this.token = this.storage.retrieve('a-ext-token');
   }
 
   async ngOnInit() {
-    const { role } = await this.tokenRepository.decode(this.token);
+    const { role, extra } = await this.tokenRepository.decode(this.token);
     if (role.toLowerCase() === "administrator") {
       this.navItems = navAdmin;
     }
@@ -33,6 +35,10 @@ export class DefaultLayoutComponent implements OnInit {
 
     if (role.toLowerCase() === "students") {
       this.navItems = navStudent;
+      const assessed = extra.assessed;
+      if (!assessed) {
+        this.router.navigate(['/assessments/t']);
+      }
     }
   }
 

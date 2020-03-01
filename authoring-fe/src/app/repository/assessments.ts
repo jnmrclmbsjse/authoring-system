@@ -13,4 +13,10 @@ export class AssessmentsRepository {
     const { data: { id } } = data;
     return id;
   }
+
+  async getQuestionnaire(id: object) {
+    const { data } = await this.client.get(`/assessments/${id}`);
+    const { data: { assessment } } = data;
+    return assessment;
+  }
 }

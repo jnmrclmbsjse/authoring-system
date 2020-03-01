@@ -57,6 +57,8 @@ import { QuizzesRepository } from '@repository/quizzes';
 import { SemestersRepository } from '@repository/semesters';
 import { AssessmentsRepository } from '@repository/assessments';
 import { HttpClient } from '@infrastructure/http-client';
+import { TeachersRepository } from './repository/teachers';
+import { StudentsRepository } from './repository/students';
 
 @NgModule({
   imports: [
@@ -95,6 +97,8 @@ import { HttpClient } from '@infrastructure/http-client';
     QuizzesRepository,
     SemestersRepository,
     AssessmentsRepository,
+    TeachersRepository,
+    StudentsRepository,
     LocalStorageHelper,
     HttpClient
   ],

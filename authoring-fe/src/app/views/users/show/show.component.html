@@ -18,9 +18,17 @@
             <div class="col-4 text-muted">Date created:</div>
             <div class="col-8">{{ details.created }}</div>
           </div>
-          <div class="row mb-2" *ngIf="details.role!='Administrator'">
+          <div class="row mb-2" *ngIf="details.role=='Teachers'">
             <div class="col-12">
               <select class="form-control" #course (change)="onChangeCourse(course.value)" [(ngModel)]="info.courseId">
+                <option value="" selected>Select a course</option>
+                <option *ngFor="let course of courses" [value]="course.id">{{ course.title }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="row mb-2" *ngIf="details.role=='Students'">
+            <div class="col-12">
+              <select class="form-control" #course (change)="onChangeCourse(course.value)" [(ngModel)]="info.teacherCourseId">
                 <option value="" selected>Select a course</option>
                 <option *ngFor="let course of courses" [value]="course.id">{{ course.title }}</option>
               </select>
