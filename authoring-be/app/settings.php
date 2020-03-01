@@ -16,11 +16,11 @@ return function (ContainerBuilder $containerBuilder) {
                 'level' => Logger::DEBUG,
             ],
             'database' => [
-                'driver' => getenv('driver'),
-                'host' => getenv('host'),
-                'port' => getenv('port'),
-                'username' => getenv('username'),
-                'password' => getenv('password'),
+                'driver' => getenv('dbdriver'),
+                'host' => getenv('dbhost'),
+                'port' => getenv('dbport'),
+                'username' => getenv('dbusername'),
+                'password' => getenv('dbpassword'),
                 'dbname' => getenv('dbname'),
                 'charset' => 'utf8mb4',
                 'collation' => 'utf8mb4_unicode_ci'
