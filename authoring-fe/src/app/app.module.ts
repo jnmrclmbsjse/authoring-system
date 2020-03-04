@@ -59,6 +59,8 @@ import { AssessmentsRepository } from '@repository/assessments';
 import { HttpClient } from '@infrastructure/http-client';
 import { TeachersRepository } from './repository/teachers';
 import { StudentsRepository } from './repository/students';
+import { HabitsRepository } from './repository/habits';
+import { TokenService } from './helpers/token.service';
 
 @NgModule({
   imports: [
@@ -99,7 +101,9 @@ import { StudentsRepository } from './repository/students';
     AssessmentsRepository,
     TeachersRepository,
     StudentsRepository,
+    HabitsRepository,
     LocalStorageHelper,
+    TokenService,
     HttpClient
   ],
   bootstrap: [ AppComponent ]

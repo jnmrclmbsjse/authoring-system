@@ -19,4 +19,12 @@ export class AssessmentsRepository {
     const { data: { assessment } } = data;
     return assessment;
   }
+
+  async evaluateAssessment(answers: object, studentId: string, course: string) {
+    const { data } = await this.client.post(`/students/${studentId}/assessments/${course}`, {
+      answers
+    });
+    const { data: { assessment } } = data;
+    return assessment;
+  }
 }
