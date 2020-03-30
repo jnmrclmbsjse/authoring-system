@@ -126,11 +126,30 @@ final class AssessmentsService
         }
         $percentage = ($score / $total) * 100;
         $percentage = round($percentage);
+
+        $resultId = $this->repository->insertAssessmentsResults($score, $percentage, $teacherCourseId, $studentId);
+
         $result = [
+            "resultId" => $resultId, 
             "score" => $score,
             "percentage" => $percentage
         ];
 
         return $result;
+    }
+
+    /**
+     * Get assessment results.
+     *
+     * @param int $teacherCourseId The teacher course ID
+     * @param int $studentId The student ID
+     *
+     * @return array assessment results
+     */
+    public function getResults($teacherCourseId, $studentId)
+    {
+        $results = $this->repository->findAssessmentResultByCourseAndStudentId($teacherCourseId, $studentId);
+
+        return $results;
     }
 }

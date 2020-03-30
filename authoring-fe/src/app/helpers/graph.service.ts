@@ -41,7 +41,7 @@ export class GraphsService {
    *
    * @memberOf GraphsService
    */
-  initGraph(graphContainer: ElementRef, toolbarContainer: ElementRef, name ? : string): MxGraph {
+  initGraph(graphContainer: ElementRef, toolbarContainer?: ElementRef, name ? : string): MxGraph {
     const graph: MxGraph = this.createGraph(graphContainer, toolbarContainer, name);
     this.graphs.push(graph);
     this.graphsSubject.next(this.graphs);
@@ -53,12 +53,14 @@ export class GraphsService {
    *
    * @memberOf GraphsService
    */
-  private createGraph(graphContainer: ElementRef, toolbarContainer: ElementRef, name: string) {
+  private createGraph(graphContainer: ElementRef, toolbarContainer?: ElementRef, name ?: string) {
     MXUTILITIES.mxEvent.disableContextMenu(graphContainer.nativeElement);
 
     let graph: MxGraph;
     graph = new MxGraph(graphContainer.nativeElement);
-    this.toolbar = new MxToolbar(toolbarContainer.nativeElement);
+    if (toolbarContainer) {
+      this.toolbar = new MxToolbar(toolbarContainer.nativeElement);
+    }
 
     // newGraph = this.overrideFunctions(newGraph);
 
@@ -71,7 +73,9 @@ export class GraphsService {
     graph.panningHandler.useLeftButtonForPanning = true;
 
     // Add default box on toolbar
-    graph = this.addVertex(graph, 'assets/img/icons/rectangle.png', 200, 40, '');
+    if (toolbarContainer) {
+      graph = this.addVertex(graph, 'assets/img/icons/rectangle.png', 200, 40, '');
+    }
     graph = this.addStyles(graph);
     graph.selectionModel.addListener(MXUTILITIES.mxEvent.CHANGE, (mxGraphSelectionModel: MxGraphSelectionModel, evt: MxEventObject) => {
       this.emitSelectedCell(mxGraphSelectionModel.cells as MxCell[]);
@@ -129,12 +133,13 @@ export class GraphsService {
     keyHandler.bindControlShiftKey(90, (evt) => {
       undoManager.redo();
     });
-
-    toolbarContainer.nativeElement.appendChild(undo);
-    toolbarContainer.nativeElement.appendChild(redo);
-    toolbarContainer.nativeElement.appendChild(zoomIn);
-    toolbarContainer.nativeElement.appendChild(zoomOut);
-    toolbarContainer.nativeElement.appendChild(arrange);
+    if (toolbarContainer) {
+      toolbarContainer.nativeElement.appendChild(undo);
+      toolbarContainer.nativeElement.appendChild(redo);
+      toolbarContainer.nativeElement.appendChild(zoomIn);
+      toolbarContainer.nativeElement.appendChild(zoomOut);
+      toolbarContainer.nativeElement.appendChild(arrange);
+    }
 
     return graph;
   }

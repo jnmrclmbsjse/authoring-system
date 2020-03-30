@@ -35,9 +35,10 @@ export class AssessmentsTakeComponent implements OnInit {
     }
 
     async onAssessmentsFormSubmit({ value: fields }: NgForm) {
-        const { score } = await this.assessmentsRepository.evaluateAssessment(fields, this.course, this.studentId);
-        console.log(score);
-        // this.router.navigate(['/dashboard']);
+        const { score, percentage } = await this.assessmentsRepository.evaluateAssessment(fields, this.studentId, this.course);
+
+        alert(`You got the score of ${score} with the percentage of ${percentage}%`)
+        this.router.navigate(['/interims']);
     }
 
     async createAssessment({ value: fields }: NgForm) {

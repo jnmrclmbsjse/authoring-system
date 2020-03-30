@@ -23,6 +23,7 @@ use App\Application\Actions\Concepts\ConceptsListAction;
 use App\Application\Actions\Courses\CoursesCreateAction;
 use App\Application\Actions\Quizzes\QuizzesCreateAction;
 use App\Application\Actions\Concepts\ConceptsCreateAction;
+use App\Application\Actions\Courses\CoursesConceptsAction;
 use App\Application\Actions\Semesters\SemestersListAction;
 use App\Application\Actions\Users\UsersAuthenticateAction;
 use Slim\Interfaces\RouteCollectorProxyInterface as Group;
@@ -33,6 +34,7 @@ use App\Application\Actions\Courses\CoursesAssignStudentAction;
 use App\Application\Actions\Courses\CoursesAssignTeacherAction;
 use App\Application\Actions\Assessments\AssessmentsCreateAction;
 use App\Application\Actions\Assessments\AssessmentsDetailsAction;
+use App\Application\Actions\Assessments\AssessmentsResultsAction;
 use App\Application\Actions\Assessments\AssessmentsEvaluateAction;
 
 return function (App $app) {
@@ -55,6 +57,7 @@ return function (App $app) {
         $group->group('/students', function (Group $group) {
             $group->post('/{id}/courses', CoursesAssignStudentAction::class);
             $group->post('/{studentId}/assessments/{teacherCourseId}', AssessmentsEvaluateAction::class);
+            $group->get('/{studentId}/assessments/{teacherCourseId}', AssessmentsResultsAction::class);
             $group->post('/{studentId}/habits', HabitsSubmitAction::class);
         }); 
 
@@ -75,6 +78,7 @@ return function (App $app) {
 
         $group->group('/courses', function (Group $group) {
             $group->get('', CoursesListAction::class);
+            $group->get('/{id}/concepts', CoursesConceptsAction::class);
             $group->get('/teachers', CoursesTeachersListAction::class);
             $group->post('', CoursesCreateAction::class);
         });

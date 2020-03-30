@@ -65,4 +65,30 @@ class AssessmentsRepository
 
         return $assessment;
     }
+
+    public function findAssessmentResultByCourseAndStudentId($teacherCourseId, $studentId) {
+       $sql = 'SELECT tblAssessmentsResults.fldAssessmentResultScore AS score, tblAssessmentsResults.fldAssessmentResultPercentage AS percentage FROM tblAssessmentsResults WHERE tblAssessmentsResults.tblTeachersCourses_fldTeacherCourseId = ? AND tblAssessmentsResults.tblStudents_fldStudentId = ?';
+       
+       $results = $this->connection->row($sql, $teacherCourseId, $studentId);
+
+       return $results;
+    }
+
+    public function insertAssessmentsResults($score, $percentage, $teacherCourseId, $studentId): int
+    {
+        $now = new \DateTime();
+        $row = [
+            'fldAssessmentResultScore' => $score,
+            'fldAssessmentResultPercentage' => $percentage,
+            'fldAssessmentResultModified' => $now->format('Y-m-d H:i:s'),
+            'tblTeachersCourses_fldTeacherCourseId' => $teacherCourseId,
+            'tblStudents_fldStudentId' => $studentId
+        ];
+
+        $this->connection->insert('tblAssessmentsResults', $row);
+
+        $id = $this->connection->lastInsertId();
+
+        return $id;
+    }
 }
