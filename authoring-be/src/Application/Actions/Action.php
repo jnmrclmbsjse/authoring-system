@@ -3,12 +3,13 @@ declare(strict_types=1);
 
 namespace App\Application\Actions;
 
-use App\Domain\DomainException\DomainRecordNotFoundException;
+use Slim\Psr7\Stream;
+use Psr\Log\LoggerInterface;
+use Slim\Exception\HttpNotFoundException;
+use Slim\Exception\HttpBadRequestException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use Psr\Log\LoggerInterface;
-use Slim\Exception\HttpBadRequestException;
-use Slim\Exception\HttpNotFoundException;
+use App\Domain\DomainException\DomainRecordNotFoundException;
 
 abstract class Action
 {
@@ -128,5 +129,26 @@ abstract class Action
         $json = json_encode($payload, JSON_PRETTY_PRINT);
         $this->response->getBody()->write($json);
         return $this->response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * @param ActionPayload $payload
+     * @return Response
+     */
+    protected function respondWithOctet($file): Response
+    {
+        // readfile($file);
+        $fh = fopen($file, 'rb');
+        $stream = new Stream($fh);
+        return $this->response->withHeader('Content-Description', 'File Transfer')
+                ->withHeader('Content-Type', 'application/force-download')
+                ->withHeader('Content-Type', 'application/octet-stream')
+                ->withHeader('Content-Type', 'application/download')
+                ->withHeader('Content-Disposition', 'attachment;filename="'.basename($file).'"')
+                ->withHeader('Expires', '0')
+                ->withHeader('Cache-Control', 'must-revalidate')
+                ->withHeader('Pragma', 'public')
+                ->withHeader('Content-Length', filesize($file))
+                ->withBody($stream);;
     }
 }

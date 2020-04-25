@@ -51,6 +51,15 @@ class NodesRepository
             'fldNodeModified' => $now->format('Y-m-d H:i:s'),
         ];
 
+        $exist = $this->connection->cell('SELECT fldNodeId AS id FROM tblNodes WHERE fldNodeDeleted != 1 AND fldNodeId = ?', $node->id);
+
+        if ($exist) {
+            $this->connection->update('tblNodes', $row, [
+                'fldNodeId' => $node->id
+            ]);
+            return (string)$exist;
+        }
+
         $this->connection->insert('tblNodes', $row);
 
         $id = (string)$node->id;

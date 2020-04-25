@@ -1,1 +1,3 @@
-/services/nginx/logs
+services/nginx/logs
+authoring-be/public/photos/*
+!authoring-be/public/photos/.gitkeep

@@ -60,26 +60,29 @@ export class ConceptsShowComponent implements AfterViewInit {
     async onClickSaveConcept() {
         const encoder = new MxCodec(null);
         const node = encoder.encode(this.graph.getModel());
-        const testString = MXUTILITIES.mxUtils.getXml(node); // fetch xml (string or document/node)
-        let result;
+        const xmlString = MXUTILITIES.mxUtils.getXml(node); // fetch xml (string or document/node)
 
-        parseString(testString, (err, res) => {
-            result = JSON.stringify(res);
-        }); // parses to JSON object
-
+        let metadata = xmlString.replace(/Mx/g, 'mx');
         const body = {
-            title: "My Concept",
-            metadata: result,
+            title: 'Updated',
+            metadata
         };
 
-        const conceptId = await this.conceptRepository.createConcept(body);
+        const conceptId = await this.conceptRepository.updateConcept(body, this.conceptId);
     }
 
     private createPopupMenu(graph, menu, cell, evt) {
+        if (this.isInt(cell.id)) {
+            return;
+        }
         if (cell != null) {
           menu.addItem('Content editor', 'editors/images/image.gif', () => {
               this.router.navigate(['contents', cell.id],{relativeTo: this.route});
           });
         }
     };
+
+    private isInt(value) {
+        return !isNaN(value) && (function(x) { return (x | 0) === x; })(parseFloat(value))
+    }
 }

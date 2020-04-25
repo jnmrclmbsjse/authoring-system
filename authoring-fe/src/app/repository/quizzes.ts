@@ -13,4 +13,24 @@ export class QuizzesRepository {
     const { data: { id } } = data;
     return id;
   }
+
+  async getQuiz(contentId: string) {
+    const { data } = await this.client.get(`/contents/${contentId}/quizzes`);
+    const { data: { quiz } } = data;
+    return quiz;
+  }
+
+  async evaluateQuiz(answers: object, studentId: string, contentId: string, formData: FormData) {
+    let headers = new Headers();
+    /** In Angular 5, including the header Content-Type can invalidate your request */
+    headers.append('Content-Type', 'multipart/form-data');
+    headers.append('Accept', 'application/json');
+    formData.append('answers', JSON.stringify(answers));
+    console.log(formData);
+    const { data } = await this.client.post(`/students/${studentId}/contents/${contentId}/quizzes`, formData, {
+      headers
+    });
+    const { data: { results } } = data;
+    return results;
+  }
 }

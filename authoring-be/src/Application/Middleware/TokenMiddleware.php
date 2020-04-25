@@ -16,8 +16,10 @@ class TokenMiddleware implements Middleware
      */
     public function process(Request $request, RequestHandler $handler): Response
     {
-        $token = $request->getHeader('X-Session-Token')[0];
-        if ($token && $token !== 'undefined') {
+        $session = $request->getHeader('X-Session-Token');
+        $token = null;
+        if (isset($session[0]) && $session[0] !== 'undefined') {
+            $token = $session[0];
             $payload = JWT::decode($token, getenv('jwt_secret'), ['HS256']);
             $request = $request->withAttribute('tokenPayload', $payload);
         }

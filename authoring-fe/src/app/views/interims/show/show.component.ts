@@ -11,6 +11,7 @@ import { ParamMap, ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { AssessmentsRepository } from '@app/repository/assessments';
 import { CoursesRepository } from '@app/repository/courses';
+import { PredictiveService } from '@app/helpers/predictive.service';
 
 @Component({
   templateUrl: 'show.component.html'
@@ -21,7 +22,11 @@ export class InterimsShowComponent implements AfterViewInit, OnInit {
     private token = null;
     private graph = null;
     private conceptId;
+    private results = null;
     private concept;
+
+    private recommendations;
+    private recommendedLevel;
 
     constructor(
         private graphService: GraphsService,
@@ -30,6 +35,7 @@ export class InterimsShowComponent implements AfterViewInit, OnInit {
         private tokenRepository: TokenRepository,
         private assessmentsRepository: AssessmentsRepository,
         private route: ActivatedRoute,
+        private predictive: PredictiveService,
         private router: Router
     ) { 
         this.token = this.storage.retrieve('a-ext-token');
@@ -43,6 +49,12 @@ export class InterimsShowComponent implements AfterViewInit, OnInit {
         if (!results) {
             this.router.navigate(['/assessments/t']);
         }
+        this.results = results;
+
+        const recommendedLevel = this.predictive.analyzeLevel(this.results.percentage);
+        const recommendations = this.predictive.getRecommendations(this.graph, recommendedLevel);
+        this.recommendations = recommendations;
+        this.recommendedLevel = recommendedLevel;
     }
 
     async ngAfterViewInit() {
@@ -55,6 +67,7 @@ export class InterimsShowComponent implements AfterViewInit, OnInit {
         this.graph.popupMenuHandler.factoryMethod = (menu, cell, evt) => {
           return this.createPopupMenu(this.graph, menu, cell, evt);
         };
+        this.graph.setEnabled(false);
         const { title, metadata } = this.concept;
         try {
           var doc = MXUTILITIES.mxUtils.parseXml(metadata);
@@ -63,7 +76,6 @@ export class InterimsShowComponent implements AfterViewInit, OnInit {
         } finally {
           this.graph.getModel().endUpdate();
         };
-        
     }
 
     async onClickSaveConcept() {
@@ -85,10 +97,23 @@ export class InterimsShowComponent implements AfterViewInit, OnInit {
     }
 
     private createPopupMenu(graph, menu, cell, evt) {
+        const level = this.predictive.getCellLevel(cell);
+        if (level > this.recommendedLevel) {
+            alert("Sorry you are not yet allowed to access this topic");
+            return;
+        }
+
+        if (this.isInt(cell.id)) {
+            return;
+        }
         if (cell != null) {
           menu.addItem('View content', 'editors/images/image.gif', () => {
               this.router.navigate(['contents', cell.id],{relativeTo: this.route});
           });
         }
     };
+
+    private isInt(value) {
+        return !isNaN(value) && (function(x) { return (x | 0) === x; })(parseFloat(value))
+    }
 }

@@ -84,8 +84,6 @@ class CoursesRepository
 
         $this->connection->insert('tblTeachersCourses', $row);
 
-        
-
         return (int)$this->connection->lastInsertId();
     }
 

@@ -15,6 +15,7 @@ use App\Application\Actions\Users\UsersCreateAction;
 use App\Application\Actions\Nodes\NodesDetailsAction;
 use App\Application\Actions\Users\UsersDetailsAction;
 use App\Application\Actions\Courses\CoursesListAction;
+use App\Application\Actions\Files\FilesDownloadAction;
 use App\Application\Actions\Habits\HabitsCreateAction;
 use App\Application\Actions\Habits\HabitsSubmitAction;
 use App\Application\Actions\Habits\HabitsDetailsAction;
@@ -22,12 +23,17 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use App\Application\Actions\Concepts\ConceptsListAction;
 use App\Application\Actions\Courses\CoursesCreateAction;
 use App\Application\Actions\Quizzes\QuizzesCreateAction;
+use App\Application\Actions\Quizzes\QuizzesDetailsAction;
 use App\Application\Actions\Concepts\ConceptsCreateAction;
+use App\Application\Actions\Concepts\ConceptsUpdateAction;
+use App\Application\Actions\Contents\ContentsViewedAction;
 use App\Application\Actions\Courses\CoursesConceptsAction;
+use App\Application\Actions\Quizzes\QuizzesEvaluateAction;
 use App\Application\Actions\Semesters\SemestersListAction;
 use App\Application\Actions\Users\UsersAuthenticateAction;
 use Slim\Interfaces\RouteCollectorProxyInterface as Group;
 use App\Application\Actions\Concepts\ConceptsDetailsAction;
+use App\Application\Actions\Contents\ContentsDetailsAction;
 use App\Application\Actions\Semesters\SemestersCreateAction;
 use App\Application\Actions\Courses\CoursesTeachersListAction;
 use App\Application\Actions\Courses\CoursesAssignStudentAction;
@@ -56,8 +62,10 @@ return function (App $app) {
 
         $group->group('/students', function (Group $group) {
             $group->post('/{id}/courses', CoursesAssignStudentAction::class);
+            $group->get('/{studentId}/contents/{contentId}', ContentsViewedAction::class);
             $group->post('/{studentId}/assessments/{teacherCourseId}', AssessmentsEvaluateAction::class);
             $group->get('/{studentId}/assessments/{teacherCourseId}', AssessmentsResultsAction::class);
+            $group->post('/{studentId}/contents/{contentId}/quizzes', QuizzesEvaluateAction::class);
             $group->post('/{studentId}/habits', HabitsSubmitAction::class);
         }); 
 
@@ -86,6 +94,7 @@ return function (App $app) {
         $group->group('/concepts', function (Group $group) {
             $group->get('', ConceptsListAction::class);
             $group->get('/{id}', ConceptsDetailsAction::class);
+            $group->put('/{id}', ConceptsUpdateAction::class);
             $group->post('', ConceptsCreateAction::class);
         });
 
@@ -95,12 +104,14 @@ return function (App $app) {
         });
 
         $group->group('/files', function (Group $group) {
-            // $group->get('', CoursesListAction::class);
+            $group->get('', FilesDownloadAction::class);
             $group->post('', FilesUploadAction::class);
         });
 
         $group->group('/contents', function (Group $group) {
+            $group->get('/{id}', ContentsDetailsAction::class);
             $group->post('/{id}/quizzes', QuizzesCreateAction::class);
+            $group->get('/{id}/quizzes', QuizzesDetailsAction::class);
         });
 
         $group->group('/semesters', function (Group $group) {

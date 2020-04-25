@@ -14,6 +14,12 @@ export class ConceptsRepository {
     return id;
   }
 
+  async updateConcept(body: object, conceptId) {
+    const { data } = await this.client.put(`/concepts/${conceptId}`, body);
+    const { data: { id } } = data;
+    return id;
+  }
+
   async getAll() {
     const { data } = await this.client.get('/concepts');
     const { data: { concepts } } = data;

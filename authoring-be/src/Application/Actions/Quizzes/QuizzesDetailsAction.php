@@ -1,13 +1,12 @@
 <?php
 
-namespace App\Application\Actions\Contents;
+namespace App\Application\Actions\Quizzes;
 
-use App\Domain\Contents\ContentsObject;
 use App\Application\Actions\ActionPayload;
-use App\Application\Actions\Contents\ContentsAction;
+use App\Application\Actions\Quizzes\QuizzesAction;
 use Psr\Http\Message\ResponseInterface as Response;
 
-final class ContentsCreateAction extends ContentsAction
+final class QuizzesDetailsAction extends QuizzesAction
 {
     /**
      * {@inheritdoc}
@@ -16,19 +15,15 @@ final class ContentsCreateAction extends ContentsAction
     {
         // Collect input from the HTTP request
         $input = (array)$this->request->getParsedBody();
-
-        // Mapping (should be done in a mapper class)
-        $content = new ContentsObject();
-        $content->title = $input['title'];
-        $content->metadata = $input['metadata'];
-
+        $args = $this->args;
+        $contentId = $args['id'];
         // Invoke the Domain with inputs and retain the result
-        $id = $this->service->create($content, $userId);
+        $details = $this->service->details($contentId);
 
         // Transform the result into the JSON representation
         $response = [
-            'id' => $id,
-            'message' => 'Concept has been created',
+            'quiz' => $details,
+            'message' => 'Quiz was found',
         ];
 
         // Build the HTTP response

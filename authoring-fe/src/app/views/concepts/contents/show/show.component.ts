@@ -165,7 +165,7 @@ export class ContentsShowComponent implements AfterViewInit {
 
     private createPopupMenu(graph, menu, cell, evt) {
         if (cell != null) {
-            if (cell.getValue().getAttribute('type').toString() === 'quiz') {
+            if (['quiz', 'final'].indexOf(cell.getValue().getAttribute('type').toString()) !== -1) {
                 menu.addItem('Create quiz', 'editors/images/image.gif', () => {
                   this.activeCell = cell;
                     this.modalQuiz.show();

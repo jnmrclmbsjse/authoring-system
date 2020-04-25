@@ -7,24 +7,34 @@ import { of } from 'rxjs';
 import { ModalDirective } from 'ngx-bootstrap';
 import { FileUploadService } from '@app/helpers/fileupload.service';
 import { NodesRepository } from '@app/repository/nodes';
-import { FormGroup, FormBuilder, FormArray } from '@angular/forms';
+import { FormGroup, FormBuilder, FormArray, FormControl, Validators } from '@angular/forms';
 import { QuizzesRepository } from '@app/repository/quizzes';
+import { ContentsRepository } from '@app/repository/contents';
+import { FilesRepository } from '@app/repository/files';
+import { environment } from '../../../../../environments/environment';
+import { TokenRepository } from '@app/repository/token';
+import { LocalStorageHelper } from '@app/helpers/localstorage.service';
+import html2canvas from "html2canvas";
+import { PredictiveService } from '@app/helpers/predictive.service';
 
 @Component({
   templateUrl: 'show.component.html'
 })
-export class ContentsShowComponent implements AfterViewInit {
+export class ContentsShowComponent implements AfterViewInit, OnInit {
     @ViewChild('diagram') diagram: ElementRef;
     @ViewChild('toolbar') toolbar: ElementRef;
     @ViewChild('divQuiz') divQuiz: ElementRef;
     @ViewChild('modalUpload') public modalUpload: ModalDirective;
     @ViewChild('modalQuiz') public modalQuiz: ModalDirective;
-
+    @ViewChild('answerSheet') answerSheet: ElementRef;
+    env = environment;
     private fileToUpload: File = null;
     private graph = null;
     private activeCell = null;
     private nodeId = null;
     private node = null;
+    private questionnaire = null;
+    private studentId;
 
     public dynamicQuestionsForm: FormGroup;
 
@@ -32,8 +42,11 @@ export class ContentsShowComponent implements AfterViewInit {
       private graphService: GraphsService,
       private nodeRepository: NodesRepository,
       private quizRepository: QuizzesRepository,
+      private contentsRepository: ContentsRepository,
+      private tokenRepository: TokenRepository,
+      private predictive: PredictiveService,
       private route: ActivatedRoute,
-      private fileUploadService: FileUploadService,
+      private storage: LocalStorageHelper,
       private _formBuilder: FormBuilder
     ) {}
 
@@ -41,8 +54,6 @@ export class ContentsShowComponent implements AfterViewInit {
         this.dynamicQuestionsForm = this._formBuilder.group({
             questions: new FormArray([])
         });
-
-        this.addQuestions();
     }
 
     // convenience getters for easy access to form fields
@@ -50,11 +61,17 @@ export class ContentsShowComponent implements AfterViewInit {
     get t() { return this.f.questions as FormArray; }
 
     async ngAfterViewInit() {
+        const token = this.storage.retrieve('a-ext-token');
+
+        const { extra: { studentId } } = await this.tokenRepository.decode(token);
+        this.studentId = studentId;
+        
         this.route.paramMap.pipe(
           switchMap((params: ParamMap) =>
             of (params.get('contentId'))
           )
         ).subscribe(async (id) => {
+            console.log(id);
             this.nodeId = id;
 
             this.graph = this.graphService.initGraph(this.diagram, null);
@@ -62,6 +79,8 @@ export class ContentsShowComponent implements AfterViewInit {
             this.graph.popupMenuHandler.factoryMethod = (menu, cell, evt) => {
                 return this.createPopupMenu(this.graph, menu, cell, evt);
             };
+
+            this.graph.setEnabled(false);
 
             try {
                 this.node = await this.nodeRepository.getNodeDetails(this.nodeId);
@@ -76,100 +95,101 @@ export class ContentsShowComponent implements AfterViewInit {
         
     }
 
-    addQuestions() {
-        this.t.push(this._formBuilder.group({
-            topic: [''],
-            answer: ['']
-        }));
+    dataURItoBlob(dataURI) {
+      var binary = atob(dataURI.split(',')[1]);
+      var array = [];
+      for (var i = 0; i < binary.length; i++) {
+        array.push(binary.charCodeAt(i));
+      }
+      return new Blob([new Uint8Array(array)], {
+        type: 'image/png'
+      });
     }
 
-    async onQuestionsFormSubmit() {
+    async onQuestionsFormSubmit(form) {
         const fileVertex = this.graph.insertVertex(this.activeCell, null, this.activeCell.getId(), 0.03, 0.6, 30, 30, 'quiz', true);
         fileVertex.setConnectable(false);
         this.modalQuiz.hide();
-        const { questions } = this.dynamicQuestionsForm.value;
+        const { questions } = form.value;
         let payload = [];
         questions.forEach((question) => {
             const topic = question.topic;
             const answer = question.answer;
-            const answers = answer.split('\n');
             const builder = {
                 topic,
-                answers
+                answer
             };
             payload.push(builder);
         });
+        // console.log(payload);
+        const formData: FormData = new FormData();
+
+        await html2canvas(this.answerSheet.nativeElement).then(canvas => {
+            var file:Blob = this.dataURItoBlob(canvas.toDataURL('image/png'));
+            formData.append('file', file);
+        });
 
         const contentId = this.activeCell.getId();
-        const id = await this.quizRepository.createQuiz(payload, contentId);
+        const { score, percentage } = await this.quizRepository.evaluateQuiz(payload, this.studentId, contentId, formData);
+        if (parseInt(percentage) <= 65) {
+            alert(`You got the score of ${score} with the percentage of ${percentage}%. Unfortunately you failed the exam. Please read your lessons again.`)
+        } else {
+            const details = await this.contentsRepository.getContentDetails(contentId);
+            alert(`You got the score of ${score} with the percentage of ${percentage}%`)
+        }
+
+        // const id = await this.quizRepository.createQuiz(payload, contentId);
     }
 
-    handleFileInput(files: FileList) {
-        this.fileToUpload = files.item(0);
+    public async buildQuestionnaire(items: any) {
+        for (let [key, value] of Object.entries(items)) {
+            const item:any = value;
+            this.t.push(this._formBuilder.group({
+                topic: [item.topic.id, Validators.required],
+                answer: ['']
+            }));
+        }
     }
 
-    async uploadFileToActivity() {
-      const filename = await this.fileUploadService.postFile(this.fileToUpload);
-      const fileVertex = this.graph.insertVertex(this.activeCell, null, filename, 0.85, 0.6, 30, 30, 'image', true);
-      fileVertex.setConnectable(false);
-      this.modalUpload.hide();
-    }
-
-    async onClickSaveConcept() {
-        const encoder = new MxCodec(null);
-        const node = encoder.encode(this.graph.getModel());
-
-        let contents = [];
-        Object.values(this.graph.getChildVertices(this.graph.getDefaultParent())).forEach((element: any) => {
-            const id = element.getId();
-            const title = element.getValue().localName ? element.getValue().localName : element.getValue();
-            const identifier = element.getChildAt(0);
-            const file = element.getChildAt(1);
-            const filename = file.getValue();
-            const type = identifier.getValue();
-            const content = {
-                id,
-                title,
-                type,
-                filename
-            };
-
-            contents.push(content);
-
-        })
-        const xmlString = MXUTILITIES.mxUtils.getXml(node); // fetch xml (string or document/node)
-
-        let metadata = xmlString.replace(/Mx/g, 'mx');
-        const body = {
-            id: this.nodeId,
-            title: "Node",
-            metadata,
-            contents
-            // userId: this.userId
-        };
-
-        const conceptId = await this.nodeRepository.createNodes(body);
-    }
-
-    public addQuestion() {
-        this.divQuiz.nativeElement.insertAdjacentHTML('beforeend', '<div class="col-md-12 border-bottom">\
-        <textarea class="form-control mt-2" placeholder="Enter question here" rows="5"></textarea>\
-        <textarea class="form-control mb-2 mt-2" placeholder="Enter answers here. Each entry should be separated by new line. Add (c) before the answer \content to define the correct answer" rows="4"></textarea>\
-      </div>');
-    }
-
-    private createPopupMenu(graph, menu, cell, evt) {
+    private async createPopupMenu(graph, menu, cell, evt) {
         if (cell != null) {
             try {
-                if (cell.getValue().getAttribute('type').toString() === 'quiz') {
-                    menu.addItem('Take quiz', 'editors/images/image.gif', () => {
-                      this.activeCell = cell;
+                if (['quiz', 'final'].indexOf(cell.getValue().getAttribute('type').toString()) !== -1 ) {
+                    menu.addItem('Take quiz', 'editors/images/image.gif', async () => {
+                        const source = this.predictive.getPreRequisite(cell);
+                        if (typeof source !== 'undefined') {
+                            const viewed = await this.contentsRepository.getViewedContent(source.id, this.studentId);
+                            if (!viewed) {
+                                alert('Sorry you haven\'t viewed/taken prerequisite contents');
+                                return;
+                            }
+                        }
+                        const contentId = cell.id;
+                        const quiz = await this.quizRepository.getQuiz(contentId);
+                        this.questionnaire = quiz.items;
+                        this.dynamicQuestionsForm = this._formBuilder.group({
+                            questions: new FormArray([])
+                        });
+                        await this.buildQuestionnaire(quiz.items);
+                        this.activeCell = cell;
                         this.modalQuiz.show();
                     });
                 } else {
-                    menu.addItem('Download file', 'editors/images/image.gif', () => {
+                    menu.addItem('Download file', 'editors/images/image.gif', async () => {
+                        const source = this.predictive.getPreRequisite(cell);
+
+                        if (typeof source !== 'undefined') {
+                            const viewed = await this.contentsRepository.getViewedContent(source.id, this.studentId);
+                            if (!viewed) {
+                                alert('Sorry you haven\'t viewed/taken prerequisite contents');
+                                return;
+                            }
+                        }
+
                         this.activeCell = cell;
-                        this.modalUpload.show();
+                        const contentId = cell.id;
+                        const details = await this.contentsRepository.getContentDetails(contentId);
+                        window.location.href = this.env.backend + '/files?file=' + details.file;
                     });
                 }
             } catch (e) {
