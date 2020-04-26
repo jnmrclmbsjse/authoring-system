@@ -7,6 +7,7 @@ import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 import { TokenRepository } from '@app/repository/token';
 import { UsersRepository } from '@app/repository/users';
 import { TokenService } from '@app/helpers/token.service';
+import Swal from "sweetalert2";
 
 @Component({
   templateUrl: 'take.component.html'
@@ -53,19 +54,9 @@ export class HabitsTakeComponent implements OnInit {
     }
 
     async onHabitsFormSubmit({ value: fields }: NgForm) {
-        console.log(fields);
         await this.habitsRepository.submitHabit(fields, this.studentId);
         await this.tokenService.refresh();
-        // console.log(score);
-        // this.router.navigate(['/dashboard']);
+        Swal.fire('Action successful', "Habits assessment for semester has been taken", "success");
         window.location.href = "/dashboard";
-    }
-
-    async createHabits({ value: fields }: NgForm) {
-        const id = await this.habitsRepository.createHabits(fields);
-
-        if (id) {
-            this.router.navigate(['/dashboard']);
-        }
     }
 }

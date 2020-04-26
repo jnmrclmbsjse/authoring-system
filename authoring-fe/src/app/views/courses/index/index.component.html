@@ -16,28 +16,18 @@
               </tr>
             </thead>
             <tbody>
+              <tr *ngIf="courses.length == 0"><td colspan="4">No courses available</td></tr>
               <tr *ngFor="let course of courses">
                 <td>{{ course.code }}</td>
                 <td>{{ course.title }}</td>
                 <td>{{ course.created }}</td>
                 <td class="text-center">
-                  <button class="btn btn-success ml-2"><i class="fa fa-eye"></i></button>
-                  <button class="btn btn-secondary ml-2"><i class="fa fa-edit"></i></button>
-                  <button class="btn btn-danger ml-2"><i class="fa fa-trash"></i></button>
+                  <button class="btn btn-secondary ml-2"><i class="fa fa-edit" (click)="editCourse(course.id)"></i></button>
+                  <button class="btn btn-danger ml-2" (click)="deleteCourse(course.id)"><i class="fa fa-trash"></i></button>
                 </td>
               </tr>
             </tbody>
           </table>
-          <ul class="pagination">
-            <li class="page-item"><a class="page-link" href="#">Prev</a></li>
-            <li class="page-item active">
-              <a class="page-link" href="#">1</a>
-            </li>
-            <li class="page-item"><a class="page-link" href="#">2</a></li>
-            <li class="page-item"><a class="page-link" href="#">3</a></li>
-            <li class="page-item"><a class="page-link" href="#">4</a></li>
-            <li class="page-item"><a class="page-link" href="#">Next</a></li>
-          </ul>
         </div>
       </div>
     </div>

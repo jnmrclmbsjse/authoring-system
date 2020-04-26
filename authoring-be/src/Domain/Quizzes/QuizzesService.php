@@ -6,6 +6,7 @@ use ParagonIE\EasyDB\EasyDB;
 use ParagonIE\EasyDB\Factory;
 use UnexpectedValueException;
 use Psr\Container\ContainerInterface;
+use App\Domain\Quizzes\QuizzesRepository;
 use Psr\Http\Message\UploadedFileInterface;
 use App\Domain\QuizAnswers\QuizAnswersRepository;
 use App\Domain\QuizQuestions\QuizQuestionsRepository;
@@ -18,14 +19,16 @@ final class QuizzesService
     private $answerRepository;
     private $uploadDirectory;
     private $questionRepository;
+    private $repository;
 
     /**
      * The constructor.
      *
      */
-    public function __construct(ContainerInterface $container, QuizAnswersRepository $answerRepository, QuizQuestionsRepository $questionRepository)
+    public function __construct(ContainerInterface $container, QuizzesRepository $repository, QuizAnswersRepository $answerRepository, QuizQuestionsRepository $questionRepository)
     {
         $this->answerRepository = $answerRepository;
+        $this->repository = $repository;
         $this->questionRepository = $questionRepository;
         $this->uploadDirectory = $container->get('settings')['uploadDirectory'];
     }
@@ -122,6 +125,17 @@ final class QuizzesService
         ];
 
         return $result;
+    }
+
+    /**
+     * Get all quizzes.
+     *
+     * @return array Courses list
+     */
+    public function listStudents($studentId): array
+    {
+        $results = $this->repository->findAllResultsForStudent($studentId);
+        return $results;
     }
 
     /**

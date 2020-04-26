@@ -85,11 +85,63 @@ class NodesRepository
             if ($details) {
                 return $details;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 
+    /**
+     * Insert viewed node
+     *
+     * @param int $id
+     *
+     * @return array Content details
+     */
+    public function insertViewedNode($studentId, $nodeId): int
+    {
+        $now = new \DateTime();
+        $row = [
+            'tblNodes_fldNodeId' => $nodeId,
+            'tblStudents_fldStudentId' => $studentId,
+            'fldStudentNodeModified' => $now->format('Y-m-d H:i:s'),
+        ];
+
+        $exist = $this->connection->cell('SELECT fldStudentNodeId AS id FROM tblStudentsNodes WHERE fldStudentNodeDeleted != 1 AND tblStudents_fldStudentId = ? AND tblNodes_fldNodeId = ?', $studentId, $nodeId);
+
+        if ($exist) {
+            $this->connection->update('tblStudentsNodes', $row, [
+                'tblStudents_fldStudentId' => $studentId,
+                'tblNodes_fldNodeId' => $nodeId,
+            ]);
+            return $exist;
+        }
+
+        $this->connection->insert('tblStudentsNodes', $row);
+
+        return (int)$this->connection->lastInsertId();
+    }
+
+    /**
+     * Find all done nodes
+     *
+     * @return array Nodes list
+     */
+    public function findDoneNodesList($studentId): array
+    {
+
+        $sql = "SELECT tblStudentsNodes.fldStudentNodeId AS id, tblNodes.fldNodeId AS nodeId FROM tblStudentsNodes JOIN tblNodes ON tblStudentsNodes.tblNodes_fldNodeId = tblNodes.fldNodeId WHERE tblStudentsNodes.fldStudentNodeDeleted != 1";
+
+        try {
+            $nodes = $this->connection->run($sql);
+            if ($nodes) {
+                return $nodes;
+            } else {
+                return [];
+            }    
+        } catch (Exception $e) {
+            return [];
+        }
+    }
 }

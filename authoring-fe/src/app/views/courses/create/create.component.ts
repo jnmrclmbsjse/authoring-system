@@ -18,7 +18,7 @@ export class CoursesCreateComponent implements OnInit {
         this.roles = await this.coursesRepository.getAll();
     }
 
-    async createUser({ value: fields }: NgForm) {
+    async createCourse({ value: fields }: NgForm) {
         const id = await this.coursesRepository.createCourse(fields);
 
         if (id) {

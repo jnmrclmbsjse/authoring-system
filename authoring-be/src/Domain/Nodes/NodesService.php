@@ -70,4 +70,26 @@ final class NodesService
 
         return $payload;
     }
+
+    /**
+     * Insert viewed node
+     *
+     * @return array Node id
+     */
+    public function done($studentId, $nodeId): int
+    {
+        $id = $this->repository->insertViewedNode($studentId, $nodeId);
+        return $id;
+    }
+
+    /**
+     * Viewed nodes list
+     *
+     * @return array Node id
+     */
+    public function viewedList($studentId): array
+    {
+        $nodes = $this->repository->findDoneNodesList($studentId);
+        return $nodes;
+    }
 }

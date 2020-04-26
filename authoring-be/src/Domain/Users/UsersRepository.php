@@ -56,7 +56,7 @@ class UsersRepository
 
         $id = (int)$this->connection->lastInsertId();
 
-        if ($user->role === 2) {
+        if ($user->role === "2") {
             $row = [
                 'fldTeacherFirstname' => $details['firstname'],
                 'fldTeacherLastname' => $details['lastname'],
@@ -67,7 +67,7 @@ class UsersRepository
             $this->connection->insert('tblTeachers', $row);
         }
 
-        if ($user->role === 3) {
+        if ($user->role === "3") {
             $row = [
                 'fldStudentFirstname' => $details['firstname'],
                 'fldStudentMiddlename' => $details['middlename'],
@@ -140,10 +140,10 @@ class UsersRepository
             if ($details) {
                 return $details;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 
@@ -155,17 +155,17 @@ class UsersRepository
     public function findAll(): array
     {
 
-        $sql = "SELECT tblUsers.fldUserId AS id, tblUsers.fldUserUsername AS username, tblRoles.fldRoleTitle AS role, tblUsers.fldUserCreated AS created FROM tblUsers LEFT JOIN tblRoles ON tblUsers.tblRoles_fldRoleId = tblRoles.fldRoleId WHERE tblUsers.fldUserDeleted != 1";
+        $sql = "SELECT tblUsers.fldUserId AS id, tblUsers.fldUserUsername AS username, tblRoles.fldRoleTitle AS role, tblUsers.fldUserCreated AS created FROM tblUsers LEFT JOIN tblRoles ON tblUsers.tblRoles_fldRoleId = tblRoles.fldRoleId WHERE tblUsers.fldUserDeleted != 1 ORDER BY tblUsers.fldUserId DESC";
 
         try {
             $users = $this->connection->run($sql);
             if ($users) {
                 return $users;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 

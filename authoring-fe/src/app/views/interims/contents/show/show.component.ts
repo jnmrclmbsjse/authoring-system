@@ -16,6 +16,7 @@ import { TokenRepository } from '@app/repository/token';
 import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 import html2canvas from "html2canvas";
 import { PredictiveService } from '@app/helpers/predictive.service';
+import Swal from 'sweetalert2';
 
 @Component({
   templateUrl: 'show.component.html'
@@ -132,10 +133,11 @@ export class ContentsShowComponent implements AfterViewInit, OnInit {
         const contentId = this.activeCell.getId();
         const { score, percentage } = await this.quizRepository.evaluateQuiz(payload, this.studentId, contentId, formData);
         if (parseInt(percentage) <= 65) {
-            alert(`You got the score of ${score} with the percentage of ${percentage}%. Unfortunately you failed the exam. Please read your lessons again.`)
+            Swal.fire("Quiz has been submitted", `You got the score of ${score} with the percentage of ${percentage}%. Unfortunately you failed the exam. Please read your lessons again.`, "info");
         } else {
             const details = await this.contentsRepository.getContentDetails(contentId);
-            alert(`You got the score of ${score} with the percentage of ${percentage}%`)
+            this.checkLastContent(this.activeCell);
+            Swal.fire("Quiz has been submitted", `You got the score of ${score} with the percentage of ${percentage}%. You can now move on to the next content/topic`, "success");
         }
 
         // const id = await this.quizRepository.createQuiz(payload, contentId);
@@ -155,12 +157,12 @@ export class ContentsShowComponent implements AfterViewInit, OnInit {
         if (cell != null) {
             try {
                 if (['quiz', 'final'].indexOf(cell.getValue().getAttribute('type').toString()) !== -1 ) {
-                    menu.addItem('Take quiz', 'editors/images/image.gif', async () => {
+                    menu.addItem('Take quiz', 'assets/img/icons/answer.png', async () => {
                         const source = this.predictive.getPreRequisite(cell);
                         if (typeof source !== 'undefined') {
                             const viewed = await this.contentsRepository.getViewedContent(source.id, this.studentId);
                             if (!viewed) {
-                                alert('Sorry you haven\'t viewed/taken prerequisite contents');
+                                Swal.fire("Access forbidden", "Sorry you haven\'t viewed/taken prerequisite contents", "info");
                                 return;
                             }
                         }
@@ -175,18 +177,20 @@ export class ContentsShowComponent implements AfterViewInit, OnInit {
                         this.modalQuiz.show();
                     });
                 } else {
-                    menu.addItem('Download file', 'editors/images/image.gif', async () => {
+                    menu.addItem('Download file', 'assets/img/icons/download.png', async () => {
                         const source = this.predictive.getPreRequisite(cell);
 
                         if (typeof source !== 'undefined') {
                             const viewed = await this.contentsRepository.getViewedContent(source.id, this.studentId);
                             if (!viewed) {
-                                alert('Sorry you haven\'t viewed/taken prerequisite contents');
+                                Swal.fire("Access forbidden", "Sorry you haven\'t viewed/taken prerequisite contents", "info");
                                 return;
                             }
                         }
 
                         this.activeCell = cell;
+                        this.checkLastContent(cell);
+
                         const contentId = cell.id;
                         const details = await this.contentsRepository.getContentDetails(contentId);
                         window.location.href = this.env.backend + '/files?file=' + details.file;
@@ -198,4 +202,17 @@ export class ContentsShowComponent implements AfterViewInit, OnInit {
             
         }
     };
+
+    private checkLastContent(cell) {
+        if (cell.getEdgeCount() > 1) {
+            return false;
+        }
+
+        const target = this.predictive.getPostRequisite(cell);
+        if (typeof target === 'undefined') {
+            this.nodeRepository.updateNodeDone(this.studentId, this.nodeId);
+        }
+
+        return true;
+    }
 }

@@ -1,14 +1,12 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, OnInit } from '@angular/core';
 import { GraphsService } from "@helpers/graph.service";
-import { MxHierarchicalLayout, MXUTILITIES, MxCodec } from '@helpers/mxgraph.class';
+import { MXUTILITIES, MxCodec } from '@helpers/mxgraph.class';
 import { LocalStorageHelper } from '@app/helpers/localstorage.service';
-import { TokenRepository } from '@repository/token';
-import { UsersRepository } from '@repository/users';
-import { parseString } from 'xml2js';
 import { ConceptsRepository } from '@app/repository/concepts';
 import { switchMap } from 'rxjs/operators';
 import { ParamMap, ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
+import Swal from 'sweetalert2';
 
 @Component({
   templateUrl: 'show.component.html'
@@ -69,6 +67,7 @@ export class ConceptsShowComponent implements AfterViewInit {
         };
 
         const conceptId = await this.conceptRepository.updateConcept(body, this.conceptId);
+        Swal.fire("Action successful", "Concept map has been updated", "success");
     }
 
     private createPopupMenu(graph, menu, cell, evt) {
@@ -76,7 +75,7 @@ export class ConceptsShowComponent implements AfterViewInit {
             return;
         }
         if (cell != null) {
-          menu.addItem('Content editor', 'editors/images/image.gif', () => {
+          menu.addItem('Content editor', 'assets/img/icons/answer.png', () => {
               this.router.navigate(['contents', cell.id],{relativeTo: this.route});
           });
         }

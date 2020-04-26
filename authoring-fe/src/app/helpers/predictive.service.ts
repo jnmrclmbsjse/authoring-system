@@ -4,7 +4,7 @@ import { Injectable, ElementRef } from '@angular/core';
     providedIn: 'root'
 })
 export class PredictiveService {
-    private threshold = {
+    public threshold = {
         5: [
             {
                 description: 'Exceptional',
@@ -118,5 +118,13 @@ export class PredictiveService {
             return undefined;
         }
         return source;
+    }
+
+    getPostRequisite(origin) {
+        const target = origin.getEdgeAt(1) !== undefined ? origin.getEdgeAt(1).target : undefined;
+        if (target == origin) {
+            return undefined;
+        }
+        return target;
     }
 }

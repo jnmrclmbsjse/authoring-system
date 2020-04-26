@@ -48,10 +48,10 @@ class RolesRepository
             if ($roles) {
                 return $roles;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 }

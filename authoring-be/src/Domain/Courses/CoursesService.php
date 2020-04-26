@@ -8,6 +8,7 @@ use UnexpectedValueException;
 use App\Domain\Courses\CoursesObject;
 use App\Domain\Courses\CoursesRepository;
 use App\Domain\Concepts\ConceptsRepository;
+use App\Domain\Users\UsersNotFoundException;
 use App\Domain\Semesters\SemestersRepository;
 
 /**
@@ -58,6 +59,9 @@ final class CoursesService
     public function list(): array
     {
         $courses = $this->repository->findAll();
+        if (!$courses) {
+            $courses = [];
+        }
         return $courses;
     }
 
@@ -111,5 +115,51 @@ final class CoursesService
         $details = $this->conceptRepository->findConceptDetailsById($conceptId);
 
         return $details;
+    }
+
+    /**
+     * Delete course.
+     *
+     * @return int success
+     */
+    public function delete($courseId): int
+    {
+        $success = $this->repository->deleteCourse($courseId);
+
+        return $success;
+    }
+
+    /**
+     * Get course details.
+     *
+     * @param int $id The course ID
+     *
+     * @return array Course details
+     */
+    public function details($courseId): array
+    {
+        if (empty($courseId)) {
+            throw new UnexpectedValueException('Missing id parameter');
+        }
+
+        $details = $this->repository->findCourseDetailsById($courseId);
+
+        if (!$details) {
+            throw new UsersNotFoundException;
+        }
+
+        return $details;
+    }
+
+    /**
+     * Update course.
+     *
+     * @return int id
+     */
+    public function update($course, $courseId): int
+    {
+        $id = $this->repository->updateCourse($course, $courseId);
+
+        return $id;
     }
 }

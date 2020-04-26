@@ -79,10 +79,10 @@ class SemestersRepository
             if ($semesters) {
                 return $semesters;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 
@@ -91,7 +91,7 @@ class SemestersRepository
      *
      * @return array Users list
      */
-    public function findActiveSemesterId(): int
+    public function findActiveSemesterId()
     {
 
         $sql = "SELECT tblSemesters.fldSemesterId AS id FROM tblSemesters WHERE tblSemesters.fldSemesterDeleted != 1 AND tblSemesters.fldSemesterActive = 1";
@@ -106,5 +106,21 @@ class SemestersRepository
         } catch (Exception $e) {
             return null;
         }
+    }
+
+    public function deleteSemester($semesterId)
+    {
+        $now = new \DateTime();
+        $row = [
+            'fldSemesterActive' => 0,
+            'fldSemesterDeleted' => 1,
+            'fldSemesterModified' => $now->format('Y-m-d H:i:s'),
+        ];
+
+        $this->connection->update('tblSemesters', $row, [
+            'fldSemesterId' => $semesterId
+        ]);
+
+        return 1;
     }
 }

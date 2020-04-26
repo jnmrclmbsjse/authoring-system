@@ -64,6 +64,8 @@ import { StudentsRepository } from './repository/students';
 import { HabitsRepository } from './repository/habits';
 import { TokenService } from './helpers/token.service';
 import { PredictiveService } from './helpers/predictive.service';
+import { LogsRepository } from './repository/logs';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 @NgModule({
   imports: [
@@ -78,6 +80,7 @@ import { PredictiveService } from './helpers/predictive.service';
     PerfectScrollbarModule,
     BsDropdownModule.forRoot(),
     TabsModule.forRoot(),
+    SweetAlert2Module.forRoot(),
     ChartsModule,
     StorageServiceModule
   ],
@@ -109,6 +112,7 @@ import { PredictiveService } from './helpers/predictive.service';
     FilesRepository,
     LocalStorageHelper,
     TokenService,
+    LogsRepository,
     HttpClient,
     PredictiveService,
   ],

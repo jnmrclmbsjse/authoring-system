@@ -87,10 +87,10 @@ class ContentsRepository
             if ($contents) {
                 return $contents;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 
@@ -112,10 +112,10 @@ class ContentsRepository
             if ($details) {
                 return $details;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 

@@ -5,5 +5,6 @@
 
 export const environment = {
   production: false,
+  photosDirectory: 'http://localhost:4002/photos',
   backend: 'http://localhost:4002/api'
 };

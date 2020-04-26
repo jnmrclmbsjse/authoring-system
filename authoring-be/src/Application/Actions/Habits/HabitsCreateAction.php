@@ -21,6 +21,13 @@ final class HabitsCreateAction extends HabitsAction
         // Invoke the Domain with inputs and retain the result
         $id = $this->service->create($habits);
 
+        if ($id == "undefined") {
+            $payload = new ActionPayload(412, [
+                "message" => "No active semester"
+            ]);
+            return $this->respond($payload);
+        }
+
         // Transform the result into the JSON representation
         $response = [
             'id' => $id,

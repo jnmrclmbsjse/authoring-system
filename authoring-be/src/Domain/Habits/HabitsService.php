@@ -40,7 +40,10 @@ final class HabitsService
     public function create($habits): string
     {
         $semesterId = $this->semesterRepository->findActiveSemesterId();
-
+        if (!$semesterId) {
+            return "undefined";
+        }
+        
         $habitId = $this->repository->insert($semesterId);
 
         $items = $habits['items'];

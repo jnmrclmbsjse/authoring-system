@@ -99,10 +99,10 @@ class ConceptsRepository
             if ($details) {
                 return $details;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 
@@ -120,10 +120,10 @@ class ConceptsRepository
             if ($concepts) {
                 return $concepts;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 }

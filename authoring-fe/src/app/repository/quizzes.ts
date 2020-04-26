@@ -20,6 +20,12 @@ export class QuizzesRepository {
     return quiz;
   }
 
+  async getAllForStudent(studentId: string) {
+    const { data } = await this.client.get(`/students/${studentId}/quizzes`);
+    const { data: { quizzes } } = data;
+    return quizzes;
+  }
+
   async evaluateQuiz(answers: object, studentId: string, contentId: string, formData: FormData) {
     let headers = new Headers();
     /** In Angular 5, including the header Content-Type can invalidate your request */

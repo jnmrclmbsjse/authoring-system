@@ -3,6 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { CoursesCreateComponent } from '@views/courses/create/create.component';
 import { CoursesIndexComponent } from '@views/courses/index/index.component';
+import { CoursesEditComponent } from '@views/courses/edit/edit.component';
 
 const routes: Routes = [{
   path: '',
@@ -12,6 +13,13 @@ const routes: Routes = [{
   children: [{
       path: '',
       component: CoursesIndexComponent,
+      data: {
+        title: 'Manage Courses'
+      }
+    },
+    {
+      path: ':id',
+      component: CoursesEditComponent,
       data: {
         title: 'Manage Courses'
       }
