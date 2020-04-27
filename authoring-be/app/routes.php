@@ -15,11 +15,15 @@ use App\Application\Actions\Users\UsersCreateAction;
 use App\Application\Actions\Nodes\NodesDetailsAction;
 use App\Application\Actions\Users\UsersDetailsAction;
 use App\Application\Actions\Courses\CoursesListAction;
+use App\Application\Actions\Habits\HabitsCreateAction;
+use App\Application\Actions\Habits\HabitsSubmitAction;
+use App\Application\Actions\Habits\HabitsDetailsAction;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use App\Application\Actions\Concepts\ConceptsListAction;
 use App\Application\Actions\Courses\CoursesCreateAction;
 use App\Application\Actions\Quizzes\QuizzesCreateAction;
 use App\Application\Actions\Concepts\ConceptsCreateAction;
+use App\Application\Actions\Courses\CoursesConceptsAction;
 use App\Application\Actions\Semesters\SemestersListAction;
 use App\Application\Actions\Users\UsersAuthenticateAction;
 use Slim\Interfaces\RouteCollectorProxyInterface as Group;
@@ -30,6 +34,8 @@ use App\Application\Actions\Courses\CoursesAssignStudentAction;
 use App\Application\Actions\Courses\CoursesAssignTeacherAction;
 use App\Application\Actions\Assessments\AssessmentsCreateAction;
 use App\Application\Actions\Assessments\AssessmentsDetailsAction;
+use App\Application\Actions\Assessments\AssessmentsResultsAction;
+use App\Application\Actions\Assessments\AssessmentsEvaluateAction;
 
 return function (App $app) {
     $app->options('/{routes:.+}', function ($request, $response, $args) {
@@ -50,7 +56,10 @@ return function (App $app) {
 
         $group->group('/students', function (Group $group) {
             $group->post('/{id}/courses', CoursesAssignStudentAction::class);
-        });
+            $group->post('/{studentId}/assessments/{teacherCourseId}', AssessmentsEvaluateAction::class);
+            $group->get('/{studentId}/assessments/{teacherCourseId}', AssessmentsResultsAction::class);
+            $group->post('/{studentId}/habits', HabitsSubmitAction::class);
+        }); 
 
         $group->group('/users', function (Group $group) {
             $group->post('', UsersCreateAction::class);
@@ -69,6 +78,7 @@ return function (App $app) {
 
         $group->group('/courses', function (Group $group) {
             $group->get('', CoursesListAction::class);
+            $group->get('/{id}/concepts', CoursesConceptsAction::class);
             $group->get('/teachers', CoursesTeachersListAction::class);
             $group->post('', CoursesCreateAction::class);
         });
@@ -101,6 +111,12 @@ return function (App $app) {
         $group->group('/assessments', function (Group $group) {
             $group->get('/{id}', AssessmentsDetailsAction::class);
             $group->post('', AssessmentsCreateAction::class);
+        });
+
+        $group->group('/habits', function (Group $group) {
+            $group->post('', HabitsCreateAction::class);
+            $group->get('', HabitsDetailsAction::class);
+
         });
     })->add(new TokenMiddleware());
     

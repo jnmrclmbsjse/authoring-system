@@ -37,7 +37,7 @@ export class DefaultLayoutComponent implements OnInit {
       this.navItems = navStudent;
       const assessed = extra.assessed;
       if (!assessed) {
-        this.router.navigate(['/assessments/t']);
+        this.router.navigate(['/habits/t']);
       }
     }
   }

@@ -178,4 +178,12 @@ class CoursesRepository
             return null;
         }
     }
+
+    public function findConceptIdByTeacherCourseId($teacherCourseId, $semesterId) {
+        $sql = "SELECT tblConcepts.fldConceptId AS id FROM tblConcepts LEFT JOIN tblTeachers ON tblConcepts.tblTeachers_fldTeacherId = tblTeachers.fldTeacherId LEFT JOIN tblTeachersCourses ON tblTeachersCourses.tblTeachers_fldTeacherId = tblTeachers.fldTeacherId WHERE tblTeachersCourses.fldTeacherCourseId = ? AND tblTeachersCourses.tblSemesters_fldSemesterId = ?";
+
+        $conceptId = $this->connection->cell($sql, $teacherCourseId, $semesterId);
+
+        return $conceptId;
+    }
 }

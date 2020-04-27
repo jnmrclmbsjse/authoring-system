@@ -103,4 +103,53 @@ final class AssessmentsService
 
         return $assessment;
     }
+
+    /**
+     * Compute score and pecentage.
+     *
+     * @param array $answers the answer array
+     * @param int $teacherCourseId the teacherCourseId
+     * @param int $studentId the studentId
+     *
+     * @return array exam result
+     */
+    public function evaluate($answers, $teacherCourseId, $studentId): array
+    {
+        $score = 0;
+        $total = count($answers);
+        foreach($answers as $questionId => $answerId) {
+            $correct = $this->answerRepository->findCorrectAnswerIdByQuestionId($questionId);
+
+            if ($correct == $answerId) {
+                $score++;
+            }
+        }
+        $percentage = ($score / $total) * 100;
+        $percentage = round($percentage);
+
+        $resultId = $this->repository->insertAssessmentsResults($score, $percentage, $teacherCourseId, $studentId);
+
+        $result = [
+            "resultId" => $resultId, 
+            "score" => $score,
+            "percentage" => $percentage
+        ];
+
+        return $result;
+    }
+
+    /**
+     * Get assessment results.
+     *
+     * @param int $teacherCourseId The teacher course ID
+     * @param int $studentId The student ID
+     *
+     * @return array assessment results
+     */
+    public function getResults($teacherCourseId, $studentId)
+    {
+        $results = $this->repository->findAssessmentResultByCourseAndStudentId($teacherCourseId, $studentId);
+
+        return $results;
+    }
 }

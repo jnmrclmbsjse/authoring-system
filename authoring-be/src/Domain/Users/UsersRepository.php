@@ -168,4 +168,17 @@ class UsersRepository
             return null;
         }
     }
+
+    public function updateStudentAssessed($studentId, $assessed): bool {
+        $now = new \DateTime();
+
+        $this->connection->update('tblStudents', $row = [
+            'fldStudentAssessed' => $assessed,
+            'fldStudentModified' => $now->format('Y-m-d H:i:s'),
+        ], [
+            'fldStudentId' => $studentId
+        ]);
+
+        return true;
+    }
 }

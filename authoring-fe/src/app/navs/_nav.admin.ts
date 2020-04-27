@@ -10,6 +10,11 @@ export const navItems: INavData[] = [{
     name: 'System Management'
   },
   {
+    name: 'Habits',
+    url: '/habits/c',
+    icon: 'icon-speedometer'
+  },
+  {
     name: 'Users',
     url: '/users',
     icon: 'icon-puzzle',

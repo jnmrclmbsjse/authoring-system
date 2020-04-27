@@ -66,4 +66,13 @@ class AssessmentsAnswersRepository
 
         return $questions;
     }
+
+    public function findCorrectAnswerIdByQuestionId($id): int
+    {
+        $sql = 'SELECT fldAssessmentAnswerId AS id FROM tblAssessmentsAnswers WHERE tblAssessmentsQuestions_fldAssessmentQuestionId = ? AND fldAssessmentAnswerCorrect = 1';
+
+        $answerId = $this->connection->cell($sql, $id);
+
+        return $answerId;
+    }
 }

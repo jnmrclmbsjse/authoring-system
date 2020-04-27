@@ -33,6 +33,14 @@ export const routes: Routes = [{
         loadChildren: () => import('@views/users/users.module').then(m => m.UsersModule)
       },
       {
+        path: 'habits',
+        loadChildren: () => import('@views/habits/habits.module').then(m => m.HabitsModule)
+      },
+      {
+        path: 'interims',
+        loadChildren: () => import('@views/interims/interims.module').then(m => m.InterimsModule)
+      },
+      {
         path: 'courses',
         loadChildren: () => import('@views/courses/courses.module').then(m => m.CoursesModule)
       },

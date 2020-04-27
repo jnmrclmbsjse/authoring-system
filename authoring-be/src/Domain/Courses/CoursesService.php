@@ -7,6 +7,8 @@ use ParagonIE\EasyDB\Factory;
 use UnexpectedValueException;
 use App\Domain\Courses\CoursesObject;
 use App\Domain\Courses\CoursesRepository;
+use App\Domain\Concepts\ConceptsRepository;
+use App\Domain\Semesters\SemestersRepository;
 
 /**
  * Service.
@@ -17,14 +19,18 @@ final class CoursesService
      * @var CoursesRepository
      */
     private $repository;
+    private $conceptRepository;
+    private $semesterRepository;
 
     /**
      * The constructor.
      *
      */
-    public function __construct(CoursesRepository $repository)
+    public function __construct(CoursesRepository $repository, ConceptsRepository $conceptRepository, SemestersRepository $semesterRepository)
     {
         $this->repository = $repository;
+        $this->conceptRepository = $conceptRepository;
+        $this->semesterRepository = $semesterRepository;
     }
 
     /**
@@ -87,5 +93,23 @@ final class CoursesService
         // Logging here: User created successfully
 
         return $assignmentId;
+    }
+
+    /**
+     * Get concept details.
+     *
+     * @param int $id The user ID
+     *
+     * @return array User details
+     */
+    public function conceptDetails($teacherCourseId)
+    {
+        $semesterId = $this->semesterRepository->findActiveSemesterId();
+
+        $conceptId = $this->repository->findConceptIdByTeacherCourseId($teacherCourseId, $semesterId); 
+
+        $details = $this->conceptRepository->findConceptDetailsById($conceptId);
+
+        return $details;
     }
 }

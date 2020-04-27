@@ -17,11 +17,11 @@ return function (ContainerBuilder $containerBuilder) {
             ],
             'database' => [
                 'driver' => getenv('dbdriver'),
-                'host' => getenv('dbhost'),
-                'port' => getenv('dbport'),
-                'username' => getenv('dbusername'),
-                'password' => getenv('dbpassword'),
-                'dbname' => getenv('dbname'),
+                'host' => getenv('databasehost'),
+                'port' => getenv('databaseport'),
+                'username' => getenv('databaseusername'),
+                'password' => getenv('databasepassword'),
+                'dbname' => getenv('databasename'),
                 'charset' => 'utf8mb4',
                 'collation' => 'utf8mb4_unicode_ci'
             ],

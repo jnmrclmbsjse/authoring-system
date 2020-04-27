@@ -25,4 +25,10 @@ export class ConceptsRepository {
     const { data: { concept } } = data;
     return concept;
   }
+
+  async getConceptDetailsByCourse(teacherCourseId: number) {
+    const { data } = await this.client.get(`/courses/${teacherCourseId}/concepts`);
+    const { data: { concept } } = data;
+    return concept;
+  }
 }
