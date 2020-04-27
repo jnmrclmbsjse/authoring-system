@@ -57,6 +57,10 @@ export const routes: Routes = [{
         loadChildren: () => import('@views/assessments/assessments.module').then(m => m.AssessmentsModule)
       },
       {
+        path: 'results',
+        loadChildren: () => import('@views/results/results.module').then(m => m.ResultsModule)
+      },
+      {
         path: 'base',
         loadChildren: () => import('@views/base/base.module').then(m => m.BaseModule)
       },

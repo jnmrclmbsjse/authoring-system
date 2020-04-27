@@ -41,8 +41,8 @@ export class GraphsService {
    *
    * @memberOf GraphsService
    */
-  initGraph(graphContainer: ElementRef, toolbarContainer?: ElementRef, name ? : string): MxGraph {
-    const graph: MxGraph = this.createGraph(graphContainer, toolbarContainer, name);
+  initGraph(graphContainer: ElementRef, toolbarContainer?: ElementRef, name ? : string, isContent = false): MxGraph {
+    const graph: MxGraph = this.createGraph(graphContainer, toolbarContainer, name, isContent);
     this.graphs.push(graph);
     this.graphsSubject.next(this.graphs);
     return graph;
@@ -53,7 +53,7 @@ export class GraphsService {
    *
    * @memberOf GraphsService
    */
-  private createGraph(graphContainer: ElementRef, toolbarContainer?: ElementRef, name ?: string) {
+  private createGraph(graphContainer: ElementRef, toolbarContainer?: ElementRef, name ?: string, isContent = false) {
     MXUTILITIES.mxEvent.disableContextMenu(graphContainer.nativeElement);
 
     let graph: MxGraph;
@@ -69,17 +69,8 @@ export class GraphsService {
     graph.setConnectable(true);
     graph.setCellsResizable(false);
     graph.setMultigraph(false);
-    graph.setPanning(true);
+    graph.setPanning(false);
     graph.panningHandler.useLeftButtonForPanning = true;
-
-    // Add default box on toolbar
-    if (toolbarContainer) {
-      graph = this.addVertex(graph, 'assets/img/icons/rectangle.png', 200, 40, '');
-    }
-    graph = this.addStyles(graph);
-    graph.selectionModel.addListener(MXUTILITIES.mxEvent.CHANGE, (mxGraphSelectionModel: MxGraphSelectionModel, evt: MxEventObject) => {
-      this.emitSelectedCell(mxGraphSelectionModel.cells as MxCell[]);
-    });
 
     // Multi-select
     // new MxRubberband(graph);
@@ -140,6 +131,15 @@ export class GraphsService {
       toolbarContainer.nativeElement.appendChild(zoomOut);
       toolbarContainer.nativeElement.appendChild(arrange);
     }
+
+    // Add default box on toolbar
+    if (toolbarContainer && !isContent) {
+      graph = this.addVertex(graph, 'assets/img/icons/rectangle.png', 200, 40, '');
+    }
+    graph = this.addStyles(graph);
+    graph.selectionModel.addListener(MXUTILITIES.mxEvent.CHANGE, (mxGraphSelectionModel: MxGraphSelectionModel, evt: MxEventObject) => {
+      this.emitSelectedCell(mxGraphSelectionModel.cells as MxCell[]);
+    });
 
     return graph;
   }

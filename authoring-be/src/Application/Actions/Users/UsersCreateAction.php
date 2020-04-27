@@ -24,15 +24,15 @@ final class UsersCreateAction extends UsersAction
         $user->role = $input['role'];
 
         $details = [];
-        if ($user->role == 2) {
+        if ($user->role == "2") {
             $details['firstname'] = $input['firstname'];
             $details['lastname'] = $input['lastname'];
             $details['mobile'] = $input['mobile'];
         }
 
-        if ($user->role == 3) {
+        if ($user->role == "3") {
             $details['firstname'] = $input['firstname'];
-            $details['middlenam'] = $input['middlename'];
+            $details['middlename'] = $input['middlename'];
             $details['lastname'] = $input['lastname'];
             $details['mobile'] = $input['mobile'];
         }

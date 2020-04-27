@@ -14,6 +14,7 @@ export class DefaultLayoutComponent implements OnInit {
   public sidebarMinimized = false;
   public navItems = [];
   public token = null;
+  public username = "";
 
   constructor(
     private storage: LocalStorageHelper,
@@ -24,25 +25,42 @@ export class DefaultLayoutComponent implements OnInit {
   }
 
   async ngOnInit() {
-    const { role, extra } = await this.tokenRepository.decode(this.token);
-    if (role.toLowerCase() === "administrator") {
-      this.navItems = navAdmin;
+    if (typeof this.token == 'undefined') {
+      this.router.navigate(['/login']);
+      return;
     }
 
-    if (role.toLowerCase() === "teachers") {
-      this.navItems = navTeacher;
-    }
-
-    if (role.toLowerCase() === "students") {
-      this.navItems = navStudent;
-      const assessed = extra.assessed;
-      if (!assessed) {
-        this.router.navigate(['/habits/t']);
+    try {
+      const tokenResponse = await this.tokenRepository.decode(this.token);
+      const { role, extra, username } = tokenResponse;
+      this.username = username;
+      if (role.toLowerCase() === "administrator") {
+        this.navItems = navAdmin;
       }
+  
+      if (role.toLowerCase() === "teachers") {
+        this.navItems = navTeacher;
+      }
+  
+      if (role.toLowerCase() === "students") {
+        this.navItems = navStudent;
+        const assessed = extra.assessed;
+        if (!assessed) {
+          this.router.navigate(['/habits/t']);
+        }
+      }
+    } catch (e) {
+      this.storage.remove('a-ext-token');
+      this.router.navigate(['/login']);
     }
   }
 
   toggleMinimize(e) {
     this.sidebarMinimized = e;
+  }
+
+  logout() {
+    this.storage.remove('a-ext-token');
+    this.router.navigate(['/login']);
   }
 }

@@ -6,6 +6,7 @@ use ParagonIE\EasyDB\EasyDB;
 use ParagonIE\EasyDB\Factory;
 use UnexpectedValueException;
 use App\Domain\Users\UsersObject;
+use App\Domain\Logs\LogsRepository;
 use App\Domain\Users\UsersRepository;
 use App\Domain\Users\UsersNotFoundException;
 
@@ -18,14 +19,16 @@ final class UsersService
      * @var UsersRepository
      */
     private $repository;
+    private $logsRepository;
 
     /**
      * The constructor.
      *
      */
-    public function __construct(UsersRepository $repository)
+    public function __construct(UsersRepository $repository, LogsRepository $logsRepository)
     {
         $this->repository = $repository;
+        $this->logsRepository = $logsRepository;
     }
 
     /**
@@ -73,6 +76,8 @@ final class UsersService
         if (!$userId) {
             throw new UsersNotFoundException;
         }
+
+        $this->logsRepository->insert($userId, "authenticate", "User logged in.");
 
         return $userId;
     }

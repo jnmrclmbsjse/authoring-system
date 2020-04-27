@@ -34,10 +34,27 @@ final class ConceptsService
      *
      * @return int The new user ID
      */
-    public function create(ConceptsObject $concept): int
+    public function create(ConceptsObject $concept, $teacherId): int
     {
         // Insert user
-        $conceptId = $this->repository->insert($concept);
+        $conceptId = $this->repository->insert($concept, $teacherId);
+
+        // Logging here: User created successfully
+
+        return $conceptId;
+    }
+
+    /**
+     * Create a new concept map.
+     *
+     * @param ConceptsObject $user The user data
+     *
+     * @return int The new user ID
+     */
+    public function update(ConceptsObject $concept, $conceptId): int
+    {
+        // Insert user
+        $conceptId = $this->repository->update($concept, $conceptId);
 
         // Logging here: User created successfully
 

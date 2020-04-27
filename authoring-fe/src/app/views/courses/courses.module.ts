@@ -28,6 +28,7 @@ import { CoursesRoutingModule } from '@views/courses/courses-routing.module';
 // Components
 import { CoursesCreateComponent } from '@views/courses/create/create.component';
 import { CoursesIndexComponent } from '@views/courses/index/index.component';
+import { CoursesEditComponent } from '@views/courses/edit/edit.component';
 
 @NgModule({
   imports: [
@@ -43,7 +44,8 @@ import { CoursesIndexComponent } from '@views/courses/index/index.component';
   ],
   declarations: [
     CoursesCreateComponent,
-    CoursesIndexComponent
+    CoursesIndexComponent,
+    CoursesEditComponent
   ]
 })
 export class CoursesModule { }

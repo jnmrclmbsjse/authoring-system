@@ -3,6 +3,7 @@ import { NgForm, FormBuilder, FormGroup, FormArray } from '@angular/forms';
 
 import { AssessmentsRepository } from '@app/repository/assessments';
 import { Router } from '@angular/router';
+import Swal from "sweetalert2";
 
 @Component({
   templateUrl: 'create.component.html'
@@ -53,6 +54,7 @@ export class AssessmentsCreateComponent implements OnInit {
             items
         };
         const id = await this.assessmentsRepository.createAssessment(payload);
+        Swal.fire('Action successful', "Pre-assessment for course has been created", "success");
         this.router.navigate(['/dashboard']);
     }
 

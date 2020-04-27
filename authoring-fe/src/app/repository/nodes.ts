@@ -19,4 +19,18 @@ export class NodesRepository {
     const { data: { node } } = data;
     return node;
   }
+
+  async updateNodeDone(studentId: string, nodeId: string) {
+    const { data } = await this.client.post(`/students/${studentId}/nodes/${nodeId}`, {
+      done: true
+    });
+    const { data: { id } } = data;
+    return id;
+  }
+
+  async getDoneNodes(studentId: string) {
+    const { data } = await this.client.get(`/students/${studentId}/nodes`);
+    const { data: { nodes } } = data;
+    return nodes;
+  }
 }

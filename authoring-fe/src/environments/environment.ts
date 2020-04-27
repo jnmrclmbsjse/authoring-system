@@ -4,5 +4,7 @@
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  photosDirectory: 'http://localhost:4002/photos',
+  backend: 'http://localhost:4002/api'
 };

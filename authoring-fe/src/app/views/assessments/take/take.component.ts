@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 import { TokenRepository } from '@app/repository/token';
 import { UsersRepository } from '@app/repository/users';
+import Swal from 'sweetalert2';
 
 @Component({
   templateUrl: 'take.component.html'
@@ -36,16 +37,8 @@ export class AssessmentsTakeComponent implements OnInit {
 
     async onAssessmentsFormSubmit({ value: fields }: NgForm) {
         const { score, percentage } = await this.assessmentsRepository.evaluateAssessment(fields, this.studentId, this.course);
-
-        alert(`You got the score of ${score} with the percentage of ${percentage}%`)
-        this.router.navigate(['/interims']);
-    }
-
-    async createAssessment({ value: fields }: NgForm) {
-        const id = await this.assessmentsRepository.createAssessment(fields);
-
-        if (id) {
-            this.router.navigate(['/dashboard']);
-        }
+        Swal.fire('Action successful', `You got the score of ${score} with the percentage of ${percentage}%`, "success").then((result) => {
+            this.router.navigate(['/interims']);
+        });
     }
 }

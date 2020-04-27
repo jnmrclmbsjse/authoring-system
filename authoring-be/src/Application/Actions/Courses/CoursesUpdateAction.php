@@ -1,13 +1,12 @@
 <?php
 
-namespace App\Application\Actions\Contents;
+namespace App\Application\Actions\Courses;
 
-use App\Domain\Contents\ContentsObject;
 use App\Application\Actions\ActionPayload;
-use App\Application\Actions\Contents\ContentsAction;
+use App\Application\Actions\Courses\CoursesAction;
 use Psr\Http\Message\ResponseInterface as Response;
 
-final class ContentsCreateAction extends ContentsAction
+final class CoursesUpdateAction extends CoursesAction
 {
     /**
      * {@inheritdoc}
@@ -16,19 +15,18 @@ final class ContentsCreateAction extends ContentsAction
     {
         // Collect input from the HTTP request
         $input = (array)$this->request->getParsedBody();
+        $args = (array)$this->args;
 
         // Mapping (should be done in a mapper class)
-        $content = new ContentsObject();
-        $content->title = $input['title'];
-        $content->metadata = $input['metadata'];
+        $courseId = $args['courseId'];
 
         // Invoke the Domain with inputs and retain the result
-        $id = $this->service->create($content, $userId);
+        $id = $this->service->update($input, $courseId);
 
         // Transform the result into the JSON representation
         $response = [
             'id' => $id,
-            'message' => 'Concept has been created',
+            'message' => 'Course assignment has been created',
         ];
 
         // Build the HTTP response

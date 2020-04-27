@@ -56,4 +56,13 @@ class QuizQuestionsRepository
 
         return $id;
     }
+
+    public function findQuestionsByContentId($id): array
+    {
+        $sql = 'SELECT tblQuizQuestions.fldQuizQuestionId AS id, tblQuizQuestions.fldQuizQuestionContent AS content FROM tblQuizQuestions WHERE tblQuizQuestions.tblContents_fldContentId = ? AND tblQuizQuestions.fldQuizQuestionDeleted = 0';
+
+        $questions = $this->connection->run($sql, $id);
+
+        return $questions;
+    }
 }

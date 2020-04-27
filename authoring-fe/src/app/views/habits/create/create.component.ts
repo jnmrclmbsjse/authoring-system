@@ -4,6 +4,8 @@ import { NgForm, FormBuilder, FormGroup, FormArray } from '@angular/forms';
 import { HabitsRepository } from '@app/repository/habits';
 import { Router } from '@angular/router';
 
+import Swal from "sweetalert2";
+
 @Component({
   templateUrl: 'create.component.html'
 })
@@ -37,23 +39,16 @@ export class HabitsCreateComponent implements OnInit {
 
     async onHabitsFormSubmit() {
         const { habits } = this.dynamicHabitsForm.value;
-        // let items = [];
-        // habits.forEach((assessment) => {
-        //     const topic = assessment.topic;
-        //     const answer = assessment.answer;
-        //     const answers = answer.split('\n');
-        //     const builder = {
-        //         topic,
-        //         answers
-        //     };
-        //     items.push(builder);
-        // });
-
         const payload = {
             items: habits
         };
         const id = await this.habitsRepository.createHabits(payload);
-        // this.router.navigate(['/dashboard']);
+        if (!id) {
+            Swal.fire('Action failed', "There is no active semester", "error");
+        }
+
+        Swal.fire('Action successful', "Habits assessment for semester has been created", "success");
+        this.router.navigate(['/dashboard']);
     }
 
     async createHabits({ value: fields }: NgForm) {

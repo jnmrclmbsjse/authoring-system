@@ -23,7 +23,7 @@ final class CoursesAssignTeacherAction extends CoursesAction
         $courseId = $input['courseId'];
 
         // Invoke the Domain with inputs and retain the result
-        $id = $this->service->assign($courseId, $teacherId, $teacher);
+        $id = $this->service->assign($courseId, $teacherId, "teacher");
 
         // Transform the result into the JSON representation
         $response = [

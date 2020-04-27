@@ -59,6 +59,29 @@ class ConceptsRepository
     }
 
     /**
+     * Update concept.
+     *
+     * @param ConceptsObject $user The user
+     *
+     * @return int The new ID
+     */
+    public function update(ConceptsObject $concept, $conceptId): int
+    {
+        $now = new \DateTime();
+        $row = [
+            'fldConceptTitle' => $concept->title,
+            'fldConceptMetadata' => $concept->metadata,
+            'fldConceptModified' => $now->format('Y-m-d H:i:s')
+        ];
+
+        $this->connection->update('tblConcepts', $row, [
+            'fldConceptId' => $conceptId
+        ]);
+
+        return $conceptId;
+    }
+
+    /**
      * Find concept using ID
      *
      * @param int $id
@@ -76,10 +99,10 @@ class ConceptsRepository
             if ($details) {
                 return $details;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 
@@ -97,10 +120,10 @@ class ConceptsRepository
             if ($concepts) {
                 return $concepts;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 }

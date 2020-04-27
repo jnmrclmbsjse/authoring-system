@@ -1,6 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import { LocationStrategy, HashLocationStrategy } from '@angular/common';
+import { LocationStrategy, HashLocationStrategy, PathLocationStrategy } from '@angular/common';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
@@ -56,11 +56,16 @@ import { NodesRepository } from '@repository/nodes';
 import { QuizzesRepository } from '@repository/quizzes';
 import { SemestersRepository } from '@repository/semesters';
 import { AssessmentsRepository } from '@repository/assessments';
+import { ContentsRepository } from '@repository/contents';
+import { FilesRepository } from '@repository/files';
 import { HttpClient } from '@infrastructure/http-client';
 import { TeachersRepository } from './repository/teachers';
 import { StudentsRepository } from './repository/students';
 import { HabitsRepository } from './repository/habits';
 import { TokenService } from './helpers/token.service';
+import { PredictiveService } from './helpers/predictive.service';
+import { LogsRepository } from './repository/logs';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 @NgModule({
   imports: [
@@ -75,6 +80,7 @@ import { TokenService } from './helpers/token.service';
     PerfectScrollbarModule,
     BsDropdownModule.forRoot(),
     TabsModule.forRoot(),
+    SweetAlert2Module.forRoot(),
     ChartsModule,
     StorageServiceModule
   ],
@@ -102,9 +108,13 @@ import { TokenService } from './helpers/token.service';
     TeachersRepository,
     StudentsRepository,
     HabitsRepository,
+    ContentsRepository,
+    FilesRepository,
     LocalStorageHelper,
     TokenService,
-    HttpClient
+    LogsRepository,
+    HttpClient,
+    PredictiveService,
   ],
   bootstrap: [ AppComponent ]
 })

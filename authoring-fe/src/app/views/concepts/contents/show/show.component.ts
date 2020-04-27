@@ -9,6 +9,7 @@ import { FileUploadService } from '@app/helpers/fileupload.service';
 import { NodesRepository } from '@app/repository/nodes';
 import { FormGroup, FormBuilder, FormArray } from '@angular/forms';
 import { QuizzesRepository } from '@app/repository/quizzes';
+import Swal from 'sweetalert2';
 
 @Component({
   templateUrl: 'show.component.html'
@@ -57,12 +58,12 @@ export class ContentsShowComponent implements AfterViewInit {
         ).subscribe(async (id) => {
             this.nodeId = id;
 
-            this.graph = this.graphService.initGraph(this.diagram, this.toolbar);
-            this.graphService.addCustomVertex(this.graph, 'assets/img/icons/rectangle.png', 200, 80, '', 'word');
-            this.graphService.addCustomVertex(this.graph, 'assets/img/icons/rectangle.png', 200, 80, '', 'presentation');
-            this.graphService.addCustomVertex(this.graph, 'assets/img/icons/rectangle.png', 200, 80, '', 'quiz');
-            this.graphService.addCustomVertex(this.graph, 'assets/img/icons/rectangle.png', 200, 80, '', 'video');
-            this.graphService.addCustomVertex(this.graph, 'assets/img/icons/rectangle.png', 200, 80, '', 'final');
+            this.graph = this.graphService.initGraph(this.diagram, this.toolbar, "content", true);
+            this.graphService.addCustomVertex(this.graph, 'assets/img/icons/word.png', 200, 80, '', 'word');
+            this.graphService.addCustomVertex(this.graph, 'assets/img/icons/presentation.png', 200, 80, '', 'presentation');
+            this.graphService.addCustomVertex(this.graph, 'assets/img/icons/quiz.png', 200, 80, '', 'quiz');
+            this.graphService.addCustomVertex(this.graph, 'assets/img/icons/video.png', 200, 80, '', 'video');
+            this.graphService.addCustomVertex(this.graph, 'assets/img/icons/final.png', 200, 80, '', 'final');
 
             this.graph.popupMenuHandler.factoryMethod = (menu, cell, evt) => {
                 return this.createPopupMenu(this.graph, menu, cell, evt);
@@ -107,6 +108,10 @@ export class ContentsShowComponent implements AfterViewInit {
 
         const contentId = this.activeCell.getId();
         const id = await this.quizRepository.createQuiz(payload, contentId);
+        this.dynamicQuestionsForm = this._formBuilder.group({
+            questions: new FormArray([])
+        });
+        this.addQuestions();
     }
 
     handleFileInput(files: FileList) {
@@ -115,7 +120,7 @@ export class ContentsShowComponent implements AfterViewInit {
 
     async uploadFileToActivity() {
       const filename = await this.fileUploadService.postFile(this.fileToUpload);
-      const fileVertex = this.graph.insertVertex(this.activeCell, null, filename, 0.85, 0.6, 30, 30, 'image', true);
+      const fileVertex = this.graph.insertVertex(this.activeCell, null, filename, 0.9, 0.8, 30, 30, 'image', true);
       fileVertex.setConnectable(false);
       this.modalUpload.hide();
     }
@@ -154,24 +159,19 @@ export class ContentsShowComponent implements AfterViewInit {
         };
 
         const conceptId = await this.nodeRepository.createNodes(body);
-    }
 
-    public addQuestion() {
-        this.divQuiz.nativeElement.insertAdjacentHTML('beforeend', '<div class="col-md-12 border-bottom">\
-        <textarea class="form-control mt-2" placeholder="Enter question here" rows="5"></textarea>\
-        <textarea class="form-control mb-2 mt-2" placeholder="Enter answers here. Each entry should be separated by new line. Add (c) before the answer \content to define the correct answer" rows="4"></textarea>\
-      </div>');
+        Swal.fire("Action successful", "Content has been updated", "success");
     }
 
     private createPopupMenu(graph, menu, cell, evt) {
         if (cell != null) {
-            if (cell.getValue().getAttribute('type').toString() === 'quiz') {
-                menu.addItem('Create quiz', 'editors/images/image.gif', () => {
+            if (['quiz', 'final'].indexOf(cell.getValue().getAttribute('type').toString()) !== -1) {
+                menu.addItem('Create quiz', 'assets/img/icons/create.png', () => {
                   this.activeCell = cell;
                     this.modalQuiz.show();
                 });
             }
-            menu.addItem('Upload file', 'editors/images/image.gif', () => {
+            menu.addItem('Upload file', 'assets/img/icons/upload.png', () => {
               this.activeCell = cell;
               this.modalUpload.show();
             });

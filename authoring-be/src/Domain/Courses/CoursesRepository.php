@@ -84,8 +84,6 @@ class CoursesRepository
 
         $this->connection->insert('tblTeachersCourses', $row);
 
-        
-
         return (int)$this->connection->lastInsertId();
     }
 
@@ -134,10 +132,10 @@ class CoursesRepository
             if ($courses) {
                 return $courses;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 
@@ -156,10 +154,10 @@ class CoursesRepository
             if ($courses) {
                 return $courses;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 
@@ -172,10 +170,10 @@ class CoursesRepository
             if ($course) {
                 return $course;
             } else {
-                return null;
+                return [];
             }    
         } catch (Exception $e) {
-            return null;
+            return [];
         }
     }
 
@@ -185,5 +183,60 @@ class CoursesRepository
         $conceptId = $this->connection->cell($sql, $teacherCourseId, $semesterId);
 
         return $conceptId;
+    }
+
+    public function deleteCourse($courseId)
+    {
+        $now = new \DateTime();
+        $row = [
+            'fldCourseDeleted' => 1,
+            'fldCourseModified' => $now->format('Y-m-d H:i:s'),
+        ];
+
+        $this->connection->update('tblCourses', $row, [
+            'fldCourseId' => $courseId
+        ]);
+
+        return 1;
+    }
+
+    public function updateCourse($course, $courseId)
+    {
+        $now = new \DateTime();
+        $row = [
+            'fldCourseCode' => $course['code'],
+            'fldCourseTitle' => $course['title'],
+            'fldCourseModified' => $now->format('Y-m-d H:i:s'),
+        ];
+
+        $this->connection->update('tblCourses', $row, [
+            'fldCourseId' => $courseId
+        ]);
+
+        return 1;
+    }
+
+    /**
+     * Find course using ID
+     *
+     * @param int $id
+     *
+     * @return array Course details
+     */
+    public function findCourseDetailsById($id): array
+    {
+
+        $sql = "SELECT tblCourses.fldCourseId AS id, tblCourses.fldCourseTitle AS title, tblCourses.fldCourseCode AS code FROM tblCourses WHERE tblCourses.fldCourseId = ?;";
+
+        try {
+            $details = $this->connection->row($sql, $id);
+            if ($details) {
+                return $details;
+            } else {
+                return [];
+            }    
+        } catch (Exception $e) {
+            return [];
+        }
     }
 }

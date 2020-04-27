@@ -19,4 +19,10 @@ export class SemestersRepository {
     const { data: { semesters } } = data;
     return semesters;
   }
+
+  async delete(semesterId: number) {
+    const { data } = await this.client.delete(`/semesters/${semesterId}`);
+    const { data: { success } } = data;
+    return success;
+  }
 }
