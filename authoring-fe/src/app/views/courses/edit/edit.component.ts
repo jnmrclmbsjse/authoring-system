@@ -10,14 +10,17 @@ import { of } from 'rxjs';
   templateUrl: 'edit.component.html'
 })
 export class CoursesEditComponent implements OnInit {
-    public roles = [];
+    public roles:any;
     public courseId;
-    public course = [];
+    public course:any;
     constructor(
       private coursesRepository: CoursesRepository,
       private router: Router,
       private route: ActivatedRoute
-    ) {}
+    ) {
+      this.roles = [];
+      this.course = [];
+    }
 
     async ngOnInit() {
         this.roles = await this.coursesRepository.getAll();

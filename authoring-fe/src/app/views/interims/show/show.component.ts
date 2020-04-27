@@ -24,7 +24,7 @@ export class InterimsShowComponent implements AfterViewInit, OnInit {
     private token = null;
     private graph = null;
     private conceptId;
-    private results = null;
+    public results = null;
     private concept;
 
     private recommendations;

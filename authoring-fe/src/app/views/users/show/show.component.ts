@@ -12,8 +12,8 @@ import { StudentsRepository } from '@app/repository/students';
     templateUrl: 'show.component.html'
 })
 export class UsersShowComponent implements OnInit {
-    public details = [];
-    public courses = [];
+    public details:any;
+    public courses:any;
     public info = null;
     constructor(
       private usersRepository: UsersRepository,
@@ -21,7 +21,10 @@ export class UsersShowComponent implements OnInit {
       private teachersRepository: TeachersRepository,
       private studentsRepository: StudentsRepository,
       private route: ActivatedRoute
-    ) {}
+    ) {
+      this.details = [];
+      this.courses = [];
+    }
 
     async ngOnInit() {
         this.route.paramMap.pipe(
