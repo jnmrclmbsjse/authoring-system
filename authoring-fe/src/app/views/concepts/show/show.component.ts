@@ -74,9 +74,10 @@ export class ConceptsShowComponent implements AfterViewInit {
         if (this.isInt(cell.id)) {
             return;
         }
+
         if (cell != null) {
           menu.addItem('Content editor', 'assets/img/icons/answer.png', () => {
-              this.router.navigate(['contents', cell.id],{relativeTo: this.route});
+              this.router.navigate(['contents', cell.id, { title: cell.value }],{relativeTo: this.route});
           });
         }
     };

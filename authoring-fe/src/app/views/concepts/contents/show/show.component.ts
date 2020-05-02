@@ -20,12 +20,14 @@ export class ContentsShowComponent implements AfterViewInit {
     @ViewChild('divQuiz') divQuiz: ElementRef;
     @ViewChild('modalUpload') public modalUpload: ModalDirective;
     @ViewChild('modalQuiz') public modalQuiz: ModalDirective;
+    @ViewChild('fileLabel') fileLabel: ElementRef;
 
     private fileToUpload: File = null;
     private graph = null;
     private activeCell = null;
     private nodeId = null;
     private node = null;
+    private nodeTitle = null;
 
     public dynamicQuestionsForm: FormGroup;
 
@@ -42,7 +44,7 @@ export class ContentsShowComponent implements AfterViewInit {
         this.dynamicQuestionsForm = this._formBuilder.group({
             questions: new FormArray([])
         });
-
+        this.nodeTitle = this.route.snapshot.paramMap.get('title');
         this.addQuestions();
     }
 
@@ -116,10 +118,20 @@ export class ContentsShowComponent implements AfterViewInit {
 
     handleFileInput(files: FileList) {
         this.fileToUpload = files.item(0);
+        console.log(files.item(0));
+        this.fileLabel.nativeElement.innerText = files.item(0).name;
     }
 
     async uploadFileToActivity() {
       const filename = await this.fileUploadService.postFile(this.fileToUpload);
+      const childVertices = this.activeCell.children;
+      let removeCells = [];
+      childVertices.forEach(child => {
+          if (child.style == 'image') {
+              removeCells.push(child);
+          }
+      });
+      this.graph.removeCells(removeCells);
       const fileVertex = this.graph.insertVertex(this.activeCell, null, filename, 0.9, 0.8, 30, 30, 'image', true);
       fileVertex.setConnectable(false);
       this.modalUpload.hide();
@@ -152,7 +164,7 @@ export class ContentsShowComponent implements AfterViewInit {
         let metadata = xmlString.replace(/Mx/g, 'mx');
         const body = {
             id: this.nodeId,
-            title: "Node",
+            title: this.nodeTitle,
             metadata,
             contents
             // userId: this.userId

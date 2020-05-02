@@ -119,4 +119,16 @@ final class UsersService
 
         return $users;
     }
+
+    /**
+     * Delete user.
+     *
+     * @return int success
+     */
+    public function delete($userId): int
+    {
+        $success = $this->repository->deleteUser($userId);
+
+        return $success;
+    }
 }

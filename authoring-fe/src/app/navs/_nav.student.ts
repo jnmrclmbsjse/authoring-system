@@ -18,4 +18,9 @@ export const navItems: INavData[] = [{
   name: 'Grade Book',
   url: '/results',
   icon: 'icon-speedometer'
+},
+{
+  name: 'Achievements',
+  url: '/achievements',
+  icon: 'icon-speedometer'
 }];

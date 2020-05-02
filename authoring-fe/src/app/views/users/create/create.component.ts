@@ -29,6 +29,12 @@ export class UsersCreateComponent implements OnInit {
 
         let payload;
 
+        payload = {
+            username,
+            password,
+            role,
+        };
+
         if (role === '2') {
             payload = {
                 username,

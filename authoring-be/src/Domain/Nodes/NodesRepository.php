@@ -131,7 +131,7 @@ class NodesRepository
     public function findDoneNodesList($studentId): array
     {
 
-        $sql = "SELECT tblStudentsNodes.fldStudentNodeId AS id, tblNodes.fldNodeId AS nodeId FROM tblStudentsNodes JOIN tblNodes ON tblStudentsNodes.tblNodes_fldNodeId = tblNodes.fldNodeId WHERE tblStudentsNodes.fldStudentNodeDeleted != 1";
+        $sql = "SELECT tblStudentsNodes.fldStudentNodeId AS id, tblNodes.fldNodeId AS nodeId, tblNodes.fldNodeTitle AS title FROM tblStudentsNodes JOIN tblNodes ON tblStudentsNodes.tblNodes_fldNodeId = tblNodes.fldNodeId WHERE tblStudentsNodes.fldStudentNodeDeleted != 1";
 
         try {
             $nodes = $this->connection->run($sql);

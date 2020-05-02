@@ -125,11 +125,11 @@ class UsersRepository
             $details = $account;
 
             if ($account['role'] === 'Teachers') {
-                $sql = "SELECT tblTeachers.fldTeacherId AS teacherId, tblTeachers.fldTeacherFirstname AS firstname, tblTeachers.fldTeacherLastname AS lastname, tblTeachers.fldTeacherMobile AS mobile, tblCourses.fldCourseId AS courseId, tblCourses.fldCourseTitle AS courseTitle FROM tblTeachers LEFT JOIN tblTeachersCourses ON tblTeachersCourses.tblTeachers_fldTeacherId = tblTeachers.fldTeacherId LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId WHERE tblTeachers.tblUsers_fldUserId = ?;";
+                $sql = "SELECT tblTeachers.fldTeacherId AS teacherId, tblTeachers.fldTeacherFirstname AS firstname, tblTeachers.fldTeacherLastname AS lastname, tblTeachers.fldTeacherMobile AS mobile, tblCourses.fldCourseId AS courseId, tblCourses.fldCourseTitle AS courseTitle FROM tblTeachers LEFT JOIN tblTeachersCourses ON tblTeachersCourses.tblTeachers_fldTeacherId = tblTeachers.fldTeacherId AND tblTeachersCourses.fldTeacherCourseDeleted != 1 LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId WHERE tblTeachers.tblUsers_fldUserId = ?;";
             }
 
             if ($account['role'] === 'Students') {
-                $sql = "SELECT tblStudents.fldStudentId AS studentId, tblStudents.fldStudentFirstname AS firstname, tblStudents.fldStudentMiddlename AS middlename, tblStudents.fldStudentLastname AS lastname, tblStudents.fldStudentMobile AS mobile, tblTeachersCourses.fldTeacherCourseId AS teacherCourseId, tblCourses.fldCourseTitle AS courseTitle, tblStudents.fldStudentAssessed AS assessed FROM tblStudents LEFT JOIN tblStudentsCourses ON tblStudentsCourses.tblStudents_fldStudentId = tblStudents.fldStudentId LEFT JOIN tblTeachersCourses ON tblTeachersCourses.fldTeacherCourseId = tblStudentsCourses.tblTeachersCourses_fldTeacherCourseId LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId WHERE tblStudents.tblUsers_fldUserId = ?;";
+                $sql = "SELECT tblStudents.fldStudentId AS studentId, tblStudents.fldStudentFirstname AS firstname, tblStudents.fldStudentMiddlename AS middlename, tblStudents.fldStudentLastname AS lastname, tblStudents.fldStudentMobile AS mobile, tblTeachersCourses.fldTeacherCourseId AS teacherCourseId, tblCourses.fldCourseTitle AS courseTitle, tblStudents.fldStudentAssessed AS assessed FROM tblStudents LEFT JOIN tblStudentsCourses ON tblStudentsCourses.tblStudents_fldStudentId = tblStudents.fldStudentId AND tblStudentsCourses.fldStudentCourseDeleted != 1 LEFT JOIN tblTeachersCourses ON tblTeachersCourses.fldTeacherCourseId = tblStudentsCourses.tblTeachersCourses_fldTeacherCourseId LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId WHERE tblStudents.tblUsers_fldUserId = ?;";
             }
 
             if ($sql) {
@@ -180,5 +180,21 @@ class UsersRepository
         ]);
 
         return true;
+    }
+
+    public function deleteUser($semesterId)
+    {
+        $now = new \DateTime();
+        $row = [
+            'fldUserActive' => 0,
+            'fldUserDeleted' => 1,
+            'fldUserModified' => $now->format('Y-m-d H:i:s'),
+        ];
+
+        $this->connection->update('tblUsers', $row, [
+            'fldUserId' => $semesterId
+        ]);
+
+        return 1;
     }
 }

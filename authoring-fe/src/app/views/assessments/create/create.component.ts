@@ -4,6 +4,7 @@ import { NgForm, FormBuilder, FormGroup, FormArray } from '@angular/forms';
 import { AssessmentsRepository } from '@app/repository/assessments';
 import { Router } from '@angular/router';
 import Swal from "sweetalert2";
+import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 
 @Component({
   templateUrl: 'create.component.html'
@@ -11,18 +12,28 @@ import Swal from "sweetalert2";
 export class AssessmentsCreateComponent implements OnInit {
     constructor(
       private assessmentsRepository: AssessmentsRepository,
+      private storage: LocalStorageHelper,
       private router: Router,
       private _formBuilder: FormBuilder
     ) {}
 
     public dynamicAssessmentsForm: FormGroup;
 
-    ngOnInit() {
+    async ngOnInit() {
+        const course = this.storage.retrieve('course');
+
         this.dynamicAssessmentsForm = this._formBuilder.group({
             assessments: new FormArray([])
         });
 
         this.addAssessments();
+
+        const result = await this.assessmentsRepository.getQuestionnaire(course);
+        if (!result) {
+            Swal.fire("Sorry", "You already have created an assessmment for this course", "info").then(result => {
+                this.router.navigate(['/concepts']);
+            });
+        }
     }
 
     // convenience getters for easy access to form fields

@@ -14,6 +14,7 @@ use App\Application\Actions\Nodes\NodesCreateAction;
 use App\Application\Actions\Token\TokenDecodeAction;
 use App\Application\Actions\Token\TokenEncodeAction;
 use App\Application\Actions\Users\UsersCreateAction;
+use App\Application\Actions\Users\UsersDeleteAction;
 use App\Application\Actions\Nodes\NodesDetailsAction;
 use App\Application\Actions\Users\UsersDetailsAction;
 use App\Application\Actions\Courses\CoursesListAction;
@@ -83,6 +84,7 @@ return function (App $app) {
         $group->group('/users', function (Group $group) {
             $group->post('', UsersCreateAction::class);
             $group->get('', UsersListAction::class);
+            $group->delete('/{userId}', UsersDeleteAction::class);
             $group->get('/{id}', UsersDetailsAction::class);
         });
     

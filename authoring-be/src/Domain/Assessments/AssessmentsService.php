@@ -83,13 +83,16 @@ final class AssessmentsService
      *
      * @return array Assessment details
      */
-    public function details($id): array
+    public function details($id)
     {
         if (empty($id)) {
             throw new UnexpectedValueException('Missing id parameter');
         }
 
         $assessment = $this->repository->findAssessmentDetailsById($id);
+        if (!$assessment) {
+            return null;
+        }
         $assessment['items'] = [];
         $questions = $this->questionRepository->findQuestionsByAssessmentId($assessment['id']);
         foreach ($questions as $question) {

@@ -45,6 +45,10 @@ export const routes: Routes = [{
         loadChildren: () => import('@views/courses/courses.module').then(m => m.CoursesModule)
       },
       {
+        path: 'achievements',
+        loadChildren: () => import('@views/achievements/achievements.module').then(m => m.AchievementsModule)
+      },
+      {
         path: 'concepts',
         loadChildren: () => import('@views/concepts/concepts.module').then(m => m.ConceptsModule)
       },

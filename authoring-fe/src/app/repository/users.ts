@@ -31,4 +31,10 @@ export class UsersRepository {
     const { data: { users } } = data;
     return users;
   }
+
+  async delete(userId: number) {
+    const { data } = await this.client.delete(`/users/${userId}`);
+    const { data: { success } } = data;
+    return success;
+  }
 }

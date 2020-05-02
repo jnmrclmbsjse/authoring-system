@@ -7,6 +7,7 @@ import { of } from 'rxjs';
 import { CoursesRepository } from '@repository/courses';
 import { TeachersRepository } from '@app/repository/teachers';
 import { StudentsRepository } from '@app/repository/students';
+import Swal from "sweetalert2";
 
 @Component({
     templateUrl: 'show.component.html'
@@ -37,6 +38,10 @@ export class UsersShowComponent implements OnInit {
 
             if (this.details['role'].toLowerCase() === 'teachers') {
               this.courses = await this.coursesRepository.getAll();
+              this.courses.unshift({
+                id: null,
+                title: 'Select a course'
+              });
             }
 
             if (this.details['role'].toLowerCase() === 'students') {
@@ -54,7 +59,12 @@ export class UsersShowComponent implements OnInit {
               courseId: id
           };
 
-          await this.teachersRepository.assignCourse(payload);
+          const teacherCourseId = await this.teachersRepository.assignCourse(payload);
+          if (teacherCourseId == 0) {
+            Swal.fire("Action failed", "This course is already taken.", 'info').then(result => {
+              location.reload();
+            })
+          }
         }
 
         if (this.details['role'].toLowerCase() === 'students') {

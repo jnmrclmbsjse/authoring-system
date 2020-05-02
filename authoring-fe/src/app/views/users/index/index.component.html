@@ -24,7 +24,7 @@
                 <td class="text-center">
                   <a [routerLink]="['/users', user.id ]" class="btn btn-success ml-2"><i class="fa fa-eye"></i></a>
                   <button class="btn btn-secondary ml-2"><i class="fa fa-edit"></i></button>
-                  <button class="btn btn-danger ml-2"><i class="fa fa-trash"></i></button>
+                  <button class="btn btn-danger ml-2" (click)="deleteUser(user.id)"><i class="fa fa-trash"></i></button>
                 </td>
               </tr>
             </tbody>

@@ -91,7 +91,8 @@ final class CoursesService
         }
 
         if ($role == 'teacher') {
-            $assignmentId = $this->repository->insertTeacherAssignment($courseId, $userId);
+            $semesterId = $this->semesterRepository->findActiveSemesterId();
+            $assignmentId = $this->repository->insertTeacherAssignment($courseId, $userId, $semesterId);
         }
 
         // Logging here: User created successfully

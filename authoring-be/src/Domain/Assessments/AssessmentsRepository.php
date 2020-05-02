@@ -57,7 +57,7 @@ class AssessmentsRepository
         return $id;
     }
     
-    public function findAssessmentDetailsById($teacherCourseId): array
+    public function findAssessmentDetailsById($teacherCourseId)
     {
         $sql = 'SELECT tblAssessments.fldAssessmentId AS id, tblAssessments.fldAssessmentDescription AS description FROM tblAssessments WHERE tblAssessments.tblTeachersCourses_fldTeacherCourseId = ? AND tblAssessments.fldAssessmentDeleted = 0';
 

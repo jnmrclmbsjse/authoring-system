@@ -28,7 +28,7 @@ export class DashboardComponent implements OnInit {
 
     let logs = await this.logsRepository.getAll();
     if (logs.length > 10) {
-      logs = logs.slice(9);
+      logs = logs.slice(0, 9);
     }
 
     this.logs = logs;

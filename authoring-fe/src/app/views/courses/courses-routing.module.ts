@@ -18,17 +18,17 @@ const routes: Routes = [{
       }
     },
     {
-      path: ':id',
-      component: CoursesEditComponent,
-      data: {
-        title: 'Manage Courses'
-      }
-    },
-    {
       path: 'c',
       component: CoursesCreateComponent,
       data: {
         title: 'Create Course'
+      }
+    },
+    {
+      path: ':id',
+      component: CoursesEditComponent,
+      data: {
+        title: 'Manage Courses'
       }
     }
   ]

@@ -14,9 +14,7 @@ export class CoursesCreateComponent implements OnInit {
       private router: Router
     ) {}
 
-    async ngOnInit() {
-        this.roles = await this.coursesRepository.getAll();
-    }
+    async ngOnInit() {}
 
     async createCourse({ value: fields }: NgForm) {
         const id = await this.coursesRepository.createCourse(fields);

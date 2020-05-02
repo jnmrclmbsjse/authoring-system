@@ -64,12 +64,29 @@ class CoursesRepository
      *
      * @return int The new ID
      */
-    public function insertTeacherAssignment($courseId, $teacherId): int
+    public function insertTeacherAssignment($courseId, $teacherId, $semesterId): int
     {
+        if ($courseId == 'null') {
+            $this->connection->update('tblTeachersCourses', [
+                'fldTeacherCourseDeleted' => 1
+            ], [
+                'tblTeachers_fldTeacherId' => $teacherId
+            ]);
+
+            return 1;
+        }
+
+        $isTaken = $this->connection->cell('SELECT fldTeacherCourseId AS id FROM tblTeachersCourses WHERE fldTeacherCourseDeleted != 1 AND tblCourses_fldCourseId = ?', $courseId);
+
+        if($isTaken) {
+            return 0;
+        }
+
         $now = new \DateTime();
         $row = [
             'tblTeachers_fldTeacherId' => $teacherId,
             'tblCourses_fldCourseId' => $courseId,
+            'tblSemesters_fldSemesterId' => $semesterId,
             'fldTeacherCourseModified' => $now->format('Y-m-d H:i:s'),
         ];
 
@@ -147,7 +164,7 @@ class CoursesRepository
     public function findAllCoursesTeachers(): array
     {
 
-        $sql = "SELECT tblTeachersCourses.fldTeacherCourseId AS id, tblCourses.fldCourseCode AS code, tblCourses.fldCourseTitle AS title, tblCourses.fldCourseCreated AS created, tblTeachers.fldTeacherId AS teacherId, tblTeachers.fldTeacherFirstname AS firstname, tblTeachers.fldTeacherLastname AS lastname FROM tblTeachersCourses LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId LEFT JOIN tblTeachers ON tblTeachers.fldTeacherId = tblTeachersCourses.tblTeachers_fldTeacherId WHERE tblCourses.fldCourseDeleted != 1";
+        $sql = "SELECT tblTeachersCourses.fldTeacherCourseId AS id, tblCourses.fldCourseCode AS code, tblCourses.fldCourseTitle AS title, tblCourses.fldCourseCreated AS created, tblTeachers.fldTeacherId AS teacherId, tblTeachers.fldTeacherFirstname AS firstname, tblTeachers.fldTeacherLastname AS lastname FROM tblTeachersCourses LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId LEFT JOIN tblTeachers ON tblTeachers.fldTeacherId = tblTeachersCourses.tblTeachers_fldTeacherId WHERE tblCourses.fldCourseDeleted != 1 AND tblTeachersCourses.fldTeacherCourseDeleted != 1";
 
         try {
             $courses = $this->connection->run($sql);
