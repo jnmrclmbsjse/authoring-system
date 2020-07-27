@@ -30,7 +30,7 @@ CREATE TABLE `tblAssessments` (
   `fldAssessmentModified` datetime DEFAULT NULL,
   `tblTeachersCourses_fldTeacherCourseId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldAssessmentId`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -39,7 +39,7 @@ CREATE TABLE `tblAssessments` (
 
 LOCK TABLES `tblAssessments` WRITE;
 /*!40000 ALTER TABLE `tblAssessments` DISABLE KEYS */;
-INSERT INTO `tblAssessments` VALUES (1,'Sample description',0,'2020-02-26 15:36:17','2020-02-26 15:36:17',2),(2,'Sample description',0,'2020-02-29 18:14:51','2020-02-29 18:14:51',1),(3,'Sample description',0,'2020-03-01 15:48:17','2020-03-01 15:48:17',NULL);
+INSERT INTO `tblAssessments` VALUES (1,'Sample description',0,'2020-04-26 19:13:29','2020-04-26 19:13:29',3);
 /*!40000 ALTER TABLE `tblAssessments` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -59,7 +59,7 @@ CREATE TABLE `tblAssessmentsAnswers` (
   `fldAssessmentAnswerModified` datetime DEFAULT NULL,
   `tblAssessmentsQuestions_fldAssessmentQuestionId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldAssessmentAnswerId`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -68,7 +68,7 @@ CREATE TABLE `tblAssessmentsAnswers` (
 
 LOCK TABLES `tblAssessmentsAnswers` WRITE;
 /*!40000 ALTER TABLE `tblAssessmentsAnswers` DISABLE KEYS */;
-INSERT INTO `tblAssessmentsAnswers` VALUES (1,'Yes',0,0,'2020-02-26 15:36:17','2020-02-26 15:36:17',1),(2,'No',1,0,'2020-02-26 15:36:17','2020-02-26 15:36:17',1),(3,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(4,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(5,'correct',1,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(6,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(7,'correct',1,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',3),(8,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',3),(9,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',3),(10,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',3),(11,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',4),(12,'correct',1,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',4),(13,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',4),(14,'wrong',0,0,'2020-02-29 18:14:51','2020-02-29 18:14:51',4);
+INSERT INTO `tblAssessmentsAnswers` VALUES (1,'2',1,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',1),(2,'3',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',1),(3,'4',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',1),(4,'5',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',1),(5,'2',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',2),(6,'3',1,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',2),(7,'4',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',2),(8,'5',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',2),(9,'2',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',3),(10,'3',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',3),(11,'4',1,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',3),(12,'5',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',3),(13,'2',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',4),(14,'3',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',4),(15,'4',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',4),(16,'5',1,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',4),(17,'8',1,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',5),(18,'3',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',5),(19,'4',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',5),(20,'5',0,0,'2020-04-26 19:13:29','2020-04-26 19:13:29',5);
 /*!40000 ALTER TABLE `tblAssessmentsAnswers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -87,7 +87,7 @@ CREATE TABLE `tblAssessmentsQuestions` (
   `fldAssessmentQuestionModified` datetime DEFAULT NULL,
   `tblAssessments_fldAssessmentId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldAssessmentQuestionId`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -96,7 +96,7 @@ CREATE TABLE `tblAssessmentsQuestions` (
 
 LOCK TABLES `tblAssessmentsQuestions` WRITE;
 /*!40000 ALTER TABLE `tblAssessmentsQuestions` DISABLE KEYS */;
-INSERT INTO `tblAssessmentsQuestions` VALUES (1,'Are you good?',0,'2020-02-26 15:36:17','2020-02-26 15:36:17',1),(2,'I wanna try this question',0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(3,'Test question 2',0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2),(4,'Test question 3',0,'2020-02-29 18:14:51','2020-02-29 18:14:51',2);
+INSERT INTO `tblAssessmentsQuestions` VALUES (1,'What is the answer?\n1 + 1 = ?',0,'2020-04-26 19:13:29','2020-04-26 19:13:29',1),(2,'What is the answer?\n2 + 1 = ?',0,'2020-04-26 19:13:29','2020-04-26 19:13:29',1),(3,'What is the answer?\n3 + 1 = ?',0,'2020-04-26 19:13:29','2020-04-26 19:13:29',1),(4,'What is the answer?\n1 + 4 = ?',0,'2020-04-26 19:13:29','2020-04-26 19:13:29',1),(5,'What is the answer?\n3 + 5 = ?',0,'2020-04-26 19:13:29','2020-04-26 19:13:29',1);
 /*!40000 ALTER TABLE `tblAssessmentsQuestions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -111,13 +111,14 @@ CREATE TABLE `tblAssessmentsResults` (
   `fldAssessmentResultId` int(11) NOT NULL AUTO_INCREMENT,
   `fldAssessmentResultScore` varchar(45) DEFAULT NULL,
   `fldAssessmentResultPercentage` varchar(45) DEFAULT NULL,
+  `fldAssessmentResultReference` varchar(45) DEFAULT NULL,
   `fldAssessmentResultDeleted` tinyint(4) DEFAULT 0,
   `fldAssessmentResultCreated` timestamp NULL DEFAULT current_timestamp(),
   `fldAssessmentResultModified` datetime DEFAULT NULL,
   `tblTeachersCourses_fldTeacherCourseId` int(11) DEFAULT NULL,
   `tblStudents_fldStudentId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldAssessmentResultId`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -126,7 +127,7 @@ CREATE TABLE `tblAssessmentsResults` (
 
 LOCK TABLES `tblAssessmentsResults` WRITE;
 /*!40000 ALTER TABLE `tblAssessmentsResults` DISABLE KEYS */;
-INSERT INTO `tblAssessmentsResults` VALUES (1,'1','100',0,'2020-03-04 16:48:28','2020-03-04 16:48:28',2,1);
+INSERT INTO `tblAssessmentsResults` VALUES (1,'4','80',NULL,0,'2020-04-26 19:19:35','2020-04-26 19:19:35',3,1),(2,'4','80',NULL,0,'2020-07-12 15:01:37','2020-07-12 15:01:37',3,3);
 /*!40000 ALTER TABLE `tblAssessmentsResults` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -147,7 +148,7 @@ CREATE TABLE `tblConcepts` (
   `fldConceptModified` datetime DEFAULT NULL,
   `tblTeachers_fldTeacherId` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`fldConceptId`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -156,7 +157,7 @@ CREATE TABLE `tblConcepts` (
 
 LOCK TABLES `tblConcepts` WRITE;
 /*!40000 ALTER TABLE `tblConcepts` DISABLE KEYS */;
-INSERT INTO `tblConcepts` VALUES (1,'My Concept','<mxGraphModel><root><mxCell id=\"0\" value=\"concept-map\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"2\" value=\"Mathematics 2\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"230\" width=\"200\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"3\" value=\"Algebra\" style=\"\" vertex=\"1\"><mxGeometry y=\"140\" width=\"200\" height=\"40\" as=\"geometry\"/><Array as=\"mxTransient\"><add value=\"id\"/><add value=\"value\"/><add value=\"parent\"/><add value=\"source\"/><add value=\"target\"/><add value=\"children\"/><add value=\"edges\"/></Array><mxCell id=\"1\" parent=\"0\" as=\"parent\"/><Array as=\"edges\"><mxCell id=\"7\" style=\"noEdgeStyle=1;orthogonal=1;\" edge=\"1\" parent=\"1\" source=\"2\" target=\"3\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"266.6666666666667\" y=\"52\"/><mxPoint x=\"100\" y=\"128\"/></Array></mxGeometry></mxCell></Array></mxCell><mxCell id=\"4\" value=\"Trigonometry\" style=\"\" vertex=\"1\"><mxGeometry x=\"230\" y=\"140\" width=\"200\" height=\"40\" as=\"geometry\"/><Array as=\"mxTransient\"><add value=\"id\"/><add value=\"value\"/><add value=\"parent\"/><add value=\"source\"/><add value=\"target\"/><add value=\"children\"/><add value=\"edges\"/></Array><mxCell id=\"1\" parent=\"0\" as=\"parent\"/><Array as=\"edges\"><mxCell id=\"8\" style=\"noEdgeStyle=1;orthogonal=1;\" edge=\"1\" parent=\"1\" source=\"2\" target=\"4\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"330\" y=\"54\"/><mxPoint x=\"330\" y=\"128\"/></Array></mxGeometry></mxCell></Array></mxCell><mxCell id=\"5\" value=\"Calculus\" style=\"\" vertex=\"1\"><mxGeometry x=\"460\" y=\"140\" width=\"200\" height=\"40\" as=\"geometry\"/><Array as=\"mxTransient\"><add value=\"id\"/><add value=\"value\"/><add value=\"parent\"/><add value=\"source\"/><add value=\"target\"/><add value=\"children\"/><add value=\"edges\"/></Array><mxCell id=\"1\" parent=\"0\" as=\"parent\"/><Array as=\"edges\"><mxCell id=\"9\" style=\"noEdgeStyle=1;orthogonal=1;\" edge=\"1\" parent=\"1\" source=\"2\" target=\"5\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"393.3333333333333\" y=\"52\"/><mxPoint x=\"560\" y=\"128\"/></Array></mxGeometry></mxCell></Array></mxCell><mxCell id=\"7\" style=\"noEdgeStyle=1;orthogonal=1;\" edge=\"1\" parent=\"1\" source=\"2\" target=\"3\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"266.6666666666667\" y=\"52\"/><mxPoint x=\"100\" y=\"128\"/></Array></mxGeometry></mxCell><mxCell id=\"8\" style=\"noEdgeStyle=1;orthogonal=1;\" edge=\"1\" parent=\"1\" source=\"2\" target=\"4\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"330\" y=\"54\"/><mxPoint x=\"330\" y=\"128\"/></Array></mxGeometry></mxCell><mxCell id=\"9\" style=\"noEdgeStyle=1;orthogonal=1;\" edge=\"1\" parent=\"1\" source=\"2\" target=\"5\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"393.3333333333333\" y=\"52\"/><mxPoint x=\"560\" y=\"128\"/></Array></mxGeometry></mxCell></root></mxGraphModel>',1,0,'2020-02-22 17:43:18','2020-02-22 17:43:18','1'),(2,'Mathematics 2','<mxGraphModel><root><mxCell id=\"0\" value=\"concept-map\"/><mxCell id=\"1\" parent=\"0\"/><Mathematics-2 title=\"Mathematics 2\" isCourse=\"true\" id=\"2\"><mxCell vertex=\"1\" parent=\"1\"><mxGeometry x=\"115\" width=\"200\" height=\"40\" as=\"geometry\"/></mxCell></Mathematics-2><mxCell id=\"e234478b-cad6-4c5c-9df1-e1aec0d1dcfd\" value=\"Algebra\" style=\"\" vertex=\"1\"><mxGeometry y=\"140\" width=\"200\" height=\"40\" as=\"geometry\"/><Array as=\"mxTransient\"><add value=\"id\"/><add value=\"value\"/><add value=\"parent\"/><add value=\"source\"/><add value=\"target\"/><add value=\"children\"/><add value=\"edges\"/></Array><mxCell id=\"1\" parent=\"0\" as=\"parent\"/><Array as=\"edges\"><mxCell id=\"3\" style=\"noEdgeStyle=1;orthogonal=1;\" edge=\"1\" parent=\"1\" source=\"2\" target=\"e234478b-cad6-4c5c-9df1-e1aec0d1dcfd\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"167.5\" y=\"52\"/><mxPoint x=\"100\" y=\"128\"/></Array></mxGeometry></mxCell></Array></mxCell><mxCell id=\"1e09c5f4-b78b-4c7d-92e4-268c19d47116\" value=\"Statistics\" style=\"\" vertex=\"1\"><mxGeometry x=\"230\" y=\"140\" width=\"200\" height=\"40\" as=\"geometry\"/><Array as=\"mxTransient\"><add value=\"id\"/><add value=\"value\"/><add value=\"parent\"/><add value=\"source\"/><add value=\"target\"/><add value=\"children\"/><add value=\"edges\"/></Array><mxCell id=\"1\" parent=\"0\" as=\"parent\"/><Array as=\"edges\"><mxCell id=\"4\" style=\"noEdgeStyle=1;orthogonal=1;\" edge=\"1\" parent=\"1\" source=\"2\" target=\"1e09c5f4-b78b-4c7d-92e4-268c19d47116\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"262.5\" y=\"52\"/><mxPoint x=\"330\" y=\"128\"/></Array></mxGeometry></mxCell></Array></mxCell><mxCell id=\"3\" style=\"noEdgeStyle=1;orthogonal=1;\" edge=\"1\" parent=\"1\" source=\"2\" target=\"e234478b-cad6-4c5c-9df1-e1aec0d1dcfd\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"167.5\" y=\"52\"/><mxPoint x=\"100\" y=\"128\"/></Array></mxGeometry></mxCell><mxCell id=\"4\" style=\"noEdgeStyle=1;orthogonal=1;\" edge=\"1\" parent=\"1\" source=\"2\" target=\"1e09c5f4-b78b-4c7d-92e4-268c19d47116\"><mxGeometry relative=\"1\" as=\"geometry\"><Array as=\"points\"><mxPoint x=\"262.5\" y=\"52\"/><mxPoint x=\"330\" y=\"128\"/></Array></mxGeometry></mxCell></root></mxGraphModel>',1,0,'2020-02-22 20:11:09','2020-02-22 20:11:09','2');
+INSERT INTO `tblConcepts` VALUES (1,'Updated','<mxGraphModel><root><mxCell id=\"0\" value=\"concept-map\"/><mxCell id=\"1\" parent=\"0\"/><Basic-Mathematics title=\"Basic Mathematics\" isCourse=\"true\" id=\"2\"><mxCell parent=\"1\" vertex=\"1\"><mxGeometry x=\"320\" y=\"50\" width=\"200\" height=\"40\" as=\"geometry\"/></mxCell></Basic-Mathematics><mxCell id=\"b42bd356-aeea-4633-8187-43d6f6012766\" value=\"Algebra\" style=\"\" parent=\"1\" vertex=\"1\"><mxGeometry x=\"319.84375\" y=\"140\" width=\"200\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"3\" parent=\"1\" source=\"2\" target=\"b42bd356-aeea-4633-8187-43d6f6012766\" edge=\"1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"15127f62-a465-48bf-ba72-b3b735159f21\" value=\"Trigonometry\" style=\"\" parent=\"1\" vertex=\"1\"><mxGeometry x=\"319.84375\" y=\"230\" width=\"200\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"4\" parent=\"1\" source=\"b42bd356-aeea-4633-8187-43d6f6012766\" target=\"15127f62-a465-48bf-ba72-b3b735159f21\" edge=\"1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"eeb48ae4-5bb4-4f4b-9c54-226ca27a7395\" value=\"Differential Calculus\" style=\"\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"319.84375\" y=\"320\" width=\"200\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"5\" parent=\"1\" source=\"15127f62-a465-48bf-ba72-b3b735159f21\" target=\"eeb48ae4-5bb4-4f4b-9c54-226ca27a7395\" edge=\"1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>',1,0,'2020-04-26 18:34:01','2020-04-26 18:36:18','1');
 /*!40000 ALTER TABLE `tblConcepts` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -186,7 +187,7 @@ CREATE TABLE `tblContents` (
 
 LOCK TABLES `tblContents` WRITE;
 /*!40000 ALTER TABLE `tblContents` DISABLE KEYS */;
-INSERT INTO `tblContents` VALUES ('197128b4-81c1-4733-b550-948fdb737c7a','QUIZ','quiz','197128b4-81c1-4733-b550-948fdb737c7a',0,'2020-02-24 17:49:03','2020-02-24 17:49:03','e234478b-cad6-4c5c-9df1-e1aec0d1dcfd'),('80be84ac-a176-4aa7-81d3-97bc5e8e34c0','WORD','word','1e3cfa9e326514cd.jpg',0,'2020-02-24 17:49:03','2020-02-24 17:49:03','e234478b-cad6-4c5c-9df1-e1aec0d1dcfd'),('9473c875-a964-4bd4-aa7e-cf37d715a3e3','PRESENTATION','presentation','36a8f2f15ac32cab.jpg',0,'2020-02-24 17:49:03','2020-02-24 17:49:03','e234478b-cad6-4c5c-9df1-e1aec0d1dcfd');
+INSERT INTO `tblContents` VALUES ('550653dd-89b2-4fa0-b6b3-71ec04b43d05','WORD','word','be271756dafca1bb.xlsx',0,'2020-04-26 19:05:58','2020-04-26 19:07:27','15127f62-a465-48bf-ba72-b3b735159f21'),('7ed1fca5-8a14-41a8-a3ad-c1d1e97ae521','WORD','word','35001f84f6eff81c.png',0,'2020-04-26 19:00:01','2020-05-02 19:59:48','b42bd356-aeea-4633-8187-43d6f6012766'),('9d7dbb8e-2010-431d-bcd6-969e24ab537e','PRESENTATION','presentation','aa34a7d1d60d0019.sql',0,'2020-04-26 19:07:27','2020-04-26 19:07:27','15127f62-a465-48bf-ba72-b3b735159f21'),('af97eab2-169b-4ca2-a83b-69ef3c79395a','FINAL','final','af97eab2-169b-4ca2-a83b-69ef3c79395a',0,'2020-04-26 19:07:27','2020-04-26 19:07:27','15127f62-a465-48bf-ba72-b3b735159f21'),('cd63c3a8-0854-4934-9c75-162b94f40547','QUIZ','quiz','cd63c3a8-0854-4934-9c75-162b94f40547',0,'2020-04-26 19:00:01','2020-05-02 19:59:48','b42bd356-aeea-4633-8187-43d6f6012766'),('d04a8e97-4ea2-4e55-b641-d3511e57c79e','QUIZ','quiz','d04a8e97-4ea2-4e55-b641-d3511e57c79e',0,'2020-04-26 19:05:58','2020-04-26 19:07:27','15127f62-a465-48bf-ba72-b3b735159f21'),('e37f1fdb-42b9-403c-829a-669c4d2fd50e','FINAL','final','e37f1fdb-42b9-403c-829a-669c4d2fd50e',0,'2020-04-26 19:00:01','2020-05-02 19:59:48','b42bd356-aeea-4633-8187-43d6f6012766');
 /*!40000 ALTER TABLE `tblContents` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -205,7 +206,7 @@ CREATE TABLE `tblCourses` (
   `fldCourseCreated` timestamp NULL DEFAULT current_timestamp(),
   `fldCourseModified` datetime DEFAULT NULL,
   PRIMARY KEY (`fldCourseId`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -214,7 +215,7 @@ CREATE TABLE `tblCourses` (
 
 LOCK TABLES `tblCourses` WRITE;
 /*!40000 ALTER TABLE `tblCourses` DISABLE KEYS */;
-INSERT INTO `tblCourses` VALUES (1,'MTH-01','Mathematics 1',0,'2020-02-17 14:48:05','2020-02-17 14:48:05'),(2,'MTH-02','Mathematics 2',0,'2020-02-17 14:48:39','2020-02-17 14:48:39');
+INSERT INTO `tblCourses` VALUES (1,'MATH-202','Mathematics',1,'2020-04-26 17:09:37','2020-04-26 17:23:56'),(2,'MATH-102','Basic Mathematics',1,'2020-04-26 17:24:25','2020-05-02 18:50:43'),(3,'MATH-103','Advanced Mathematics',0,'2020-05-02 17:12:02','2020-05-02 17:12:02'),(4,'MATH-102','Basic Mathematics',0,'2020-05-02 18:51:00','2020-05-02 18:51:00');
 /*!40000 ALTER TABLE `tblCourses` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -241,7 +242,7 @@ CREATE TABLE `tblHabits` (
 
 LOCK TABLES `tblHabits` WRITE;
 /*!40000 ALTER TABLE `tblHabits` DISABLE KEYS */;
-INSERT INTO `tblHabits` VALUES (1,0,'2020-03-02 15:56:40','2020-03-02 15:56:40',1);
+INSERT INTO `tblHabits` VALUES (1,0,'2020-04-26 19:10:12','2020-04-26 19:10:12',2);
 /*!40000 ALTER TABLE `tblHabits` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -261,7 +262,7 @@ CREATE TABLE `tblHabitsQuestions` (
   `fldHabitQuestionModified` datetime DEFAULT NULL,
   `tblHabits_fldHabitId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldHabitQuestionId`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -270,7 +271,7 @@ CREATE TABLE `tblHabitsQuestions` (
 
 LOCK TABLES `tblHabitsQuestions` WRITE;
 /*!40000 ALTER TABLE `tblHabitsQuestions` DISABLE KEYS */;
-INSERT INTO `tblHabitsQuestions` VALUES (1,'Concentrate?','concentration_and_memory',0,'2020-03-02 15:56:40','2020-03-02 15:56:40',1),(2,'Read?','reading_and_selecting_the_main_idea',0,'2020-03-02 15:56:40','2020-03-02 15:56:40',1);
+INSERT INTO `tblHabitsQuestions` VALUES (1,'How fast can you answer questions?','time_management_and_procrastination',0,'2020-04-26 19:10:12','2020-04-26 19:10:12',1),(2,'How focused are you?','concentration_and_memory',0,'2020-04-26 19:10:12','2020-04-26 19:10:12',1),(3,'How often do you jot down notes?','study_aids_and_note-taking',0,'2020-04-26 19:10:12','2020-04-26 19:10:12',1),(4,'Are you good at organizing things?','organizing_and_processing_information',0,'2020-04-26 19:10:12','2020-04-26 19:10:12',1),(5,'Reading comprehension capability?','reading_and_selecting_the_main_idea',0,'2020-04-26 19:10:12','2020-04-26 19:10:12',1);
 /*!40000 ALTER TABLE `tblHabitsQuestions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -283,14 +284,15 @@ DROP TABLE IF EXISTS `tblHabitsResults`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `tblHabitsResults` (
   `fldHabitResultId` int(11) NOT NULL AUTO_INCREMENT,
-  `fldHabitResultScore` int(11) DEFAULT NULL,
+  `fldHabitResultScore` int(11) DEFAULT 0,
   `fldHabitResultDeleted` tinyint(4) DEFAULT 0,
   `fldHabitResultCreated` timestamp NULL DEFAULT current_timestamp(),
   `fldHabitResultModified` datetime DEFAULT NULL,
   `tblHabitsQuestions_fldHabitQuestionId` int(11) DEFAULT NULL,
   `tblStudents_fldStudentId` int(11) DEFAULT NULL,
+  `fldHabitResultQuestionId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldHabitResultId`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -299,8 +301,37 @@ CREATE TABLE `tblHabitsResults` (
 
 LOCK TABLES `tblHabitsResults` WRITE;
 /*!40000 ALTER TABLE `tblHabitsResults` DISABLE KEYS */;
-INSERT INTO `tblHabitsResults` VALUES (1,3,0,'2020-03-04 14:37:32','2020-03-04 14:37:32',1,1),(2,5,0,'2020-03-04 14:37:32','2020-03-04 14:37:32',2,1);
+INSERT INTO `tblHabitsResults` VALUES (1,5,0,'2020-04-26 19:15:01','2020-04-26 19:15:01',1,1,NULL),(2,5,0,'2020-04-26 19:15:01','2020-04-26 19:15:01',2,1,NULL),(3,4,0,'2020-04-26 19:15:01','2020-04-26 19:15:01',3,1,NULL),(4,4,0,'2020-04-26 19:15:01','2020-04-26 19:15:01',4,1,NULL),(5,3,0,'2020-04-26 19:15:01','2020-04-26 19:15:01',5,1,NULL);
 /*!40000 ALTER TABLE `tblHabitsResults` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `tblLogs`
+--
+
+DROP TABLE IF EXISTS `tblLogs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `tblLogs` (
+  `fldLogId` int(11) NOT NULL AUTO_INCREMENT,
+  `fldLogType` varchar(45) DEFAULT NULL,
+  `fldLogDescription` varchar(250) DEFAULT NULL,
+  `fldLogDeleted` tinyint(4) DEFAULT 0,
+  `fldLogCreated` timestamp NULL DEFAULT current_timestamp(),
+  `fldLogModified` datetime DEFAULT NULL,
+  `tblUsers_fldUserId` int(11) DEFAULT NULL,
+  PRIMARY KEY (`fldLogId`)
+) ENGINE=InnoDB AUTO_INCREMENT=62 DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tblLogs`
+--
+
+LOCK TABLES `tblLogs` WRITE;
+/*!40000 ALTER TABLE `tblLogs` DISABLE KEYS */;
+INSERT INTO `tblLogs` VALUES (1,'authenticate','User logged in.',0,'2020-04-26 14:59:48','2020-04-26 14:59:48',1),(2,'authenticate','User logged in.',0,'2020-04-26 15:00:33','2020-04-26 15:00:33',1),(3,'authenticate','User logged in.',0,'2020-04-26 15:06:42','2020-04-26 15:06:42',1),(4,'authenticate','User logged in.',0,'2020-04-26 15:07:15','2020-04-26 15:07:15',1),(5,'authenticate','User logged in.',0,'2020-04-26 15:21:27','2020-04-26 15:21:27',1),(6,'authenticate','User logged in.',0,'2020-04-26 16:09:30','2020-04-26 16:09:30',1),(7,'authenticate','User logged in.',0,'2020-04-26 17:22:02','2020-04-26 17:22:02',1),(8,'authenticate','User logged in.',0,'2020-04-26 17:38:02','2020-04-26 17:38:02',1),(9,'authenticate','User logged in.',0,'2020-04-26 18:08:38','2020-04-26 18:08:38',2),(10,'authenticate','User logged in.',0,'2020-04-26 19:08:40','2020-04-26 19:08:40',3),(11,'authenticate','User logged in.',0,'2020-04-26 19:09:00','2020-04-26 19:09:00',1),(12,'authenticate','User logged in.',0,'2020-04-26 19:11:09','2020-04-26 19:11:09',2),(13,'authenticate','User logged in.',0,'2020-04-26 19:13:39','2020-04-26 19:13:39',3),(14,'authenticate','User logged in.',0,'2020-04-26 19:32:19','2020-04-26 19:32:19',3),(15,'authenticate','User logged in.',0,'2020-04-26 19:36:17','2020-04-26 19:36:17',2),(16,'authenticate','User logged in.',0,'2020-04-27 15:53:48','2020-04-27 15:53:48',1),(17,'authenticate','User logged in.',0,'2020-04-27 15:54:10','2020-04-27 15:54:10',1),(18,'authenticate','User logged in.',0,'2020-04-27 16:31:12','2020-04-27 16:31:12',1),(19,'authenticate','User logged in.',0,'2020-05-02 10:10:23','2020-05-02 10:10:23',1),(20,'authenticate','User logged in.',0,'2020-05-02 15:38:42','2020-05-02 15:38:42',1),(21,'authenticate','User logged in.',0,'2020-05-02 17:51:11','2020-05-02 17:51:11',1),(22,'authenticate','User logged in.',0,'2020-05-02 18:51:38','2020-05-02 18:51:38',2),(23,'authenticate','User logged in.',0,'2020-05-02 18:52:23','2020-05-02 18:52:23',3),(24,'authenticate','User logged in.',0,'2020-05-02 18:52:45','2020-05-02 18:52:45',3),(25,'authenticate','User logged in.',0,'2020-05-02 18:52:57','2020-05-02 18:52:57',1),(26,'authenticate','User logged in.',0,'2020-05-02 19:02:18','2020-05-02 19:02:18',3),(27,'authenticate','User logged in.',0,'2020-05-02 19:03:02','2020-05-02 19:03:02',2),(28,'authenticate','User logged in.',0,'2020-05-02 19:05:19','2020-05-02 19:05:19',3),(29,'authenticate','User logged in.',0,'2020-05-02 19:08:46','2020-05-02 19:08:46',2),(30,'authenticate','User logged in.',0,'2020-05-02 19:09:29','2020-05-02 19:09:29',3),(31,'authenticate','User logged in.',0,'2020-05-02 19:10:44','2020-05-02 19:10:44',2),(32,'authenticate','User logged in.',0,'2020-05-02 19:10:59','2020-05-02 19:10:59',1),(33,'authenticate','User logged in.',0,'2020-05-02 19:13:20','2020-05-02 19:13:20',2),(34,'authenticate','User logged in.',0,'2020-05-02 19:17:08','2020-05-02 19:17:08',2),(35,'authenticate','User logged in.',0,'2020-05-02 19:17:22','2020-05-02 19:17:22',3),(36,'authenticate','User logged in.',0,'2020-05-02 19:20:10','2020-05-02 19:20:10',1),(37,'authenticate','User logged in.',0,'2020-05-02 19:20:18','2020-05-02 19:20:18',2),(38,'authenticate','User logged in.',0,'2020-05-02 19:21:00','2020-05-02 19:21:00',3),(39,'authenticate','User logged in.',0,'2020-05-02 19:22:06','2020-05-02 19:22:06',2),(40,'authenticate','User logged in.',0,'2020-05-02 19:39:35','2020-05-02 19:39:35',3),(41,'authenticate','User logged in.',0,'2020-05-02 19:56:18','2020-05-02 19:56:18',2),(42,'authenticate','User logged in.',0,'2020-05-02 20:00:36','2020-05-02 20:00:36',3),(43,'authenticate','User logged in.',0,'2020-05-02 20:08:39','2020-05-02 20:08:39',2),(44,'authenticate','User logged in.',0,'2020-06-18 17:05:44','2020-06-18 17:05:44',1),(45,'authenticate','User logged in.',0,'2020-06-18 17:05:56','2020-06-18 17:05:56',3),(46,'authenticate','User logged in.',0,'2020-07-06 15:27:24','2020-07-06 15:27:24',3),(47,'authenticate','User logged in.',0,'2020-07-06 15:33:56','2020-07-06 15:33:56',1),(48,'authenticate','User logged in.',0,'2020-07-06 15:50:43','2020-07-06 15:50:43',2),(49,'authenticate','User logged in.',0,'2020-07-06 15:52:17','2020-07-06 15:52:17',1),(50,'authenticate','User logged in.',0,'2020-07-06 15:54:00','2020-07-06 15:54:00',1),(51,'authenticate','User logged in.',0,'2020-07-06 15:54:21','2020-07-06 15:54:21',6),(52,'authenticate','User logged in.',0,'2020-07-06 17:22:23','2020-07-06 17:22:23',6),(53,'authenticate','User logged in.',0,'2020-07-12 14:47:51','2020-07-12 14:47:51',3),(54,'authenticate','User logged in.',0,'2020-07-12 14:48:23','2020-07-12 14:48:23',3),(55,'authenticate','User logged in.',0,'2020-07-12 14:48:51','2020-07-12 14:48:51',3),(56,'authenticate','User logged in.',0,'2020-07-12 14:49:30','2020-07-12 14:49:30',3),(57,'authenticate','User logged in.',0,'2020-07-12 14:52:53','2020-07-12 14:52:53',3),(58,'authenticate','User logged in.',0,'2020-07-12 14:59:25','2020-07-12 14:59:25',1),(59,'authenticate','User logged in.',0,'2020-07-12 15:00:28','2020-07-12 15:00:28',7),(60,'authenticate','User logged in.',0,'2020-07-12 15:00:44','2020-07-12 15:00:44',1),(61,'authenticate','User logged in.',0,'2020-07-12 15:01:09','2020-07-12 15:01:09',7);
+/*!40000 ALTER TABLE `tblLogs` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -327,7 +358,7 @@ CREATE TABLE `tblNodes` (
 
 LOCK TABLES `tblNodes` WRITE;
 /*!40000 ALTER TABLE `tblNodes` DISABLE KEYS */;
-INSERT INTO `tblNodes` VALUES ('e234478b-cad6-4c5c-9df1-e1aec0d1dcfd','Node','<mxGraphModel><root><mxCell id=\"0\" value=\"concept-map\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"80be84ac-a176-4aa7-81d3-97bc5e8e34c0\" style=\"\" vertex=\"1\"><WORD type=\"word\" as=\"value\"/><mxGeometry x=\"161\" y=\"37\" width=\"200\" height=\"80\" as=\"geometry\"/><Array as=\"mxTransient\"><add value=\"id\"/><add value=\"value\"/><add value=\"parent\"/><add value=\"source\"/><add value=\"target\"/><add value=\"children\"/><add value=\"edges\"/></Array><Array as=\"children\"><mxCell id=\"2\" value=\"word\" style=\"identifier\" vertex=\"1\" connectable=\"0\" parent=\"80be84ac-a176-4aa7-81d3-97bc5e8e34c0\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"5\" value=\"1e3cfa9e326514cd.jpg\" style=\"image\" vertex=\"1\" connectable=\"0\" parent=\"80be84ac-a176-4aa7-81d3-97bc5e8e34c0\"><mxGeometry x=\"0.85\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell></Array><mxCell id=\"1\" parent=\"0\" as=\"parent\"/></mxCell><mxCell id=\"2\" value=\"word\" style=\"identifier\" vertex=\"1\" connectable=\"0\" parent=\"80be84ac-a176-4aa7-81d3-97bc5e8e34c0\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"5\" value=\"1e3cfa9e326514cd.jpg\" style=\"image\" vertex=\"1\" connectable=\"0\" parent=\"80be84ac-a176-4aa7-81d3-97bc5e8e34c0\"><mxGeometry x=\"0.85\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"9473c875-a964-4bd4-aa7e-cf37d715a3e3\" style=\"\" vertex=\"1\"><PRESENTATION type=\"presentation\" as=\"value\"/><mxGeometry x=\"256\" y=\"145\" width=\"200\" height=\"80\" as=\"geometry\"/><Array as=\"mxTransient\"><add value=\"id\"/><add value=\"value\"/><add value=\"parent\"/><add value=\"source\"/><add value=\"target\"/><add value=\"children\"/><add value=\"edges\"/></Array><Array as=\"children\"><mxCell id=\"3\" value=\"presentation\" style=\"identifier\" vertex=\"1\" connectable=\"0\" parent=\"9473c875-a964-4bd4-aa7e-cf37d715a3e3\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"6\" value=\"36a8f2f15ac32cab.jpg\" style=\"image\" vertex=\"1\" connectable=\"0\" parent=\"9473c875-a964-4bd4-aa7e-cf37d715a3e3\"><mxGeometry x=\"0.85\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell></Array><mxCell id=\"1\" parent=\"0\" as=\"parent\"/></mxCell><mxCell id=\"3\" value=\"presentation\" style=\"identifier\" vertex=\"1\" connectable=\"0\" parent=\"9473c875-a964-4bd4-aa7e-cf37d715a3e3\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"6\" value=\"36a8f2f15ac32cab.jpg\" style=\"image\" vertex=\"1\" connectable=\"0\" parent=\"9473c875-a964-4bd4-aa7e-cf37d715a3e3\"><mxGeometry x=\"0.85\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"197128b4-81c1-4733-b550-948fdb737c7a\" style=\"\" vertex=\"1\"><QUIZ type=\"quiz\" as=\"value\"/><mxGeometry x=\"334\" y=\"257\" width=\"200\" height=\"80\" as=\"geometry\"/><Array as=\"mxTransient\"><add value=\"id\"/><add value=\"value\"/><add value=\"parent\"/><add value=\"source\"/><add value=\"target\"/><add value=\"children\"/><add value=\"edges\"/></Array><Array as=\"children\"><mxCell id=\"4\" value=\"quiz\" style=\"identifier\" vertex=\"1\" connectable=\"0\" parent=\"197128b4-81c1-4733-b550-948fdb737c7a\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"7\" value=\"197128b4-81c1-4733-b550-948fdb737c7a\" style=\"quiz\" vertex=\"1\" connectable=\"0\" parent=\"197128b4-81c1-4733-b550-948fdb737c7a\"><mxGeometry x=\"0.03\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell></Array><mxCell id=\"1\" parent=\"0\" as=\"parent\"/></mxCell><mxCell id=\"4\" value=\"quiz\" style=\"identifier\" vertex=\"1\" connectable=\"0\" parent=\"197128b4-81c1-4733-b550-948fdb737c7a\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"7\" value=\"197128b4-81c1-4733-b550-948fdb737c7a\" style=\"quiz\" vertex=\"1\" connectable=\"0\" parent=\"197128b4-81c1-4733-b550-948fdb737c7a\"><mxGeometry x=\"0.03\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>',0,'2020-02-24 17:49:03','2020-02-24 17:49:03');
+INSERT INTO `tblNodes` VALUES ('15127f62-a465-48bf-ba72-b3b735159f21','Node','<mxGraphModel><root><mxCell id=\"0\" value=\"content\"/><mxCell id=\"1\" parent=\"0\"/><WORD type=\"word\" id=\"550653dd-89b2-4fa0-b6b3-71ec04b43d05\"><mxCell style=\"\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"319.84375\" y=\"70\" width=\"200\" height=\"80\" as=\"geometry\"/></mxCell></WORD><mxCell id=\"2\" value=\"word\" style=\"identifier\" parent=\"550653dd-89b2-4fa0-b6b3-71ec04b43d05\" vertex=\"1\" connectable=\"0\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"3\" value=\"be271756dafca1bb.xlsx\" style=\"image\" parent=\"550653dd-89b2-4fa0-b6b3-71ec04b43d05\" vertex=\"1\" connectable=\"0\"><mxGeometry x=\"0.9\" y=\"0.8\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell><QUIZ type=\"quiz\" id=\"d04a8e97-4ea2-4e55-b641-d3511e57c79e\"><mxCell style=\"\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"319.84375\" y=\"190\" width=\"200\" height=\"80\" as=\"geometry\"/></mxCell></QUIZ><mxCell id=\"4\" value=\"quiz\" style=\"identifier\" parent=\"d04a8e97-4ea2-4e55-b641-d3511e57c79e\" vertex=\"1\" connectable=\"0\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"6\" value=\"d04a8e97-4ea2-4e55-b641-d3511e57c79e\" style=\"quiz\" parent=\"d04a8e97-4ea2-4e55-b641-d3511e57c79e\" vertex=\"1\" connectable=\"0\"><mxGeometry x=\"0.03\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"5\" parent=\"1\" source=\"550653dd-89b2-4fa0-b6b3-71ec04b43d05\" target=\"d04a8e97-4ea2-4e55-b641-d3511e57c79e\" edge=\"1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"9d7dbb8e-2010-431d-bcd6-969e24ab537e\" style=\"\" vertex=\"1\"><PRESENTATION type=\"presentation\" as=\"value\"/><mxGeometry x=\"319.84375\" y=\"320\" width=\"200\" height=\"80\" as=\"geometry\"/><Array as=\"mxTransient\"><add value=\"id\"/><add value=\"value\"/><add value=\"parent\"/><add value=\"source\"/><add value=\"target\"/><add value=\"children\"/><add value=\"edges\"/></Array><Array as=\"children\"><mxCell id=\"7\" value=\"presentation\" style=\"identifier\" vertex=\"1\" connectable=\"0\" parent=\"9d7dbb8e-2010-431d-bcd6-969e24ab537e\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"9\" value=\"aa34a7d1d60d0019.sql\" style=\"image\" vertex=\"1\" connectable=\"0\" parent=\"9d7dbb8e-2010-431d-bcd6-969e24ab537e\"><mxGeometry x=\"0.9\" y=\"0.8\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell></Array><mxCell id=\"1\" parent=\"0\" as=\"parent\"/><Array as=\"edges\"><mxCell id=\"8\" edge=\"1\" parent=\"1\" source=\"d04a8e97-4ea2-4e55-b641-d3511e57c79e\" target=\"9d7dbb8e-2010-431d-bcd6-969e24ab537e\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"11\" edge=\"1\" parent=\"1\" source=\"9d7dbb8e-2010-431d-bcd6-969e24ab537e\" target=\"af97eab2-169b-4ca2-a83b-69ef3c79395a\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></Array></mxCell><mxCell id=\"7\" value=\"presentation\" style=\"identifier\" vertex=\"1\" connectable=\"0\" parent=\"9d7dbb8e-2010-431d-bcd6-969e24ab537e\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"9\" value=\"aa34a7d1d60d0019.sql\" style=\"image\" vertex=\"1\" connectable=\"0\" parent=\"9d7dbb8e-2010-431d-bcd6-969e24ab537e\"><mxGeometry x=\"0.9\" y=\"0.8\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"8\" edge=\"1\" parent=\"1\" source=\"d04a8e97-4ea2-4e55-b641-d3511e57c79e\" target=\"9d7dbb8e-2010-431d-bcd6-969e24ab537e\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"af97eab2-169b-4ca2-a83b-69ef3c79395a\" style=\"\" vertex=\"1\"><FINAL type=\"final\" as=\"value\"/><mxGeometry x=\"319.84375\" y=\"450\" width=\"200\" height=\"80\" as=\"geometry\"/><Array as=\"mxTransient\"><add value=\"id\"/><add value=\"value\"/><add value=\"parent\"/><add value=\"source\"/><add value=\"target\"/><add value=\"children\"/><add value=\"edges\"/></Array><Array as=\"children\"><mxCell id=\"10\" value=\"final\" style=\"identifier\" vertex=\"1\" connectable=\"0\" parent=\"af97eab2-169b-4ca2-a83b-69ef3c79395a\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"12\" value=\"af97eab2-169b-4ca2-a83b-69ef3c79395a\" style=\"quiz\" vertex=\"1\" connectable=\"0\" parent=\"af97eab2-169b-4ca2-a83b-69ef3c79395a\"><mxGeometry x=\"0.03\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell></Array><mxCell id=\"1\" parent=\"0\" as=\"parent\"/><Array as=\"edges\"><mxCell id=\"11\" edge=\"1\" parent=\"1\" source=\"9d7dbb8e-2010-431d-bcd6-969e24ab537e\" target=\"af97eab2-169b-4ca2-a83b-69ef3c79395a\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></Array></mxCell><mxCell id=\"10\" value=\"final\" style=\"identifier\" vertex=\"1\" connectable=\"0\" parent=\"af97eab2-169b-4ca2-a83b-69ef3c79395a\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"12\" value=\"af97eab2-169b-4ca2-a83b-69ef3c79395a\" style=\"quiz\" vertex=\"1\" connectable=\"0\" parent=\"af97eab2-169b-4ca2-a83b-69ef3c79395a\"><mxGeometry x=\"0.03\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"11\" edge=\"1\" parent=\"1\" source=\"9d7dbb8e-2010-431d-bcd6-969e24ab537e\" target=\"af97eab2-169b-4ca2-a83b-69ef3c79395a\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>',0,'2020-04-26 19:05:58','2020-04-26 19:07:27'),('b42bd356-aeea-4633-8187-43d6f6012766','Algebra','<mxGraphModel><root><mxCell id=\"0\" value=\"content\"/><mxCell id=\"1\" parent=\"0\"/><WORD type=\"word\" id=\"7ed1fca5-8a14-41a8-a3ad-c1d1e97ae521\"><mxCell style=\"\" parent=\"1\" vertex=\"1\"><mxGeometry x=\"319.84375\" y=\"70\" width=\"200\" height=\"80\" as=\"geometry\"/></mxCell></WORD><mxCell id=\"2\" value=\"word\" style=\"identifier\" parent=\"7ed1fca5-8a14-41a8-a3ad-c1d1e97ae521\" vertex=\"1\" connectable=\"0\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"11\" value=\"35001f84f6eff81c.png\" style=\"image\" parent=\"7ed1fca5-8a14-41a8-a3ad-c1d1e97ae521\" vertex=\"1\" connectable=\"0\"><mxGeometry x=\"0.9\" y=\"0.8\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell><QUIZ type=\"quiz\" id=\"cd63c3a8-0854-4934-9c75-162b94f40547\"><mxCell style=\"\" parent=\"1\" vertex=\"1\"><mxGeometry x=\"319.84375\" y=\"200\" width=\"200\" height=\"80\" as=\"geometry\"/></mxCell></QUIZ><mxCell id=\"3\" value=\"quiz\" style=\"identifier\" parent=\"cd63c3a8-0854-4934-9c75-162b94f40547\" vertex=\"1\" connectable=\"0\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"5\" value=\"cd63c3a8-0854-4934-9c75-162b94f40547\" style=\"quiz\" parent=\"cd63c3a8-0854-4934-9c75-162b94f40547\" vertex=\"1\" connectable=\"0\"><mxGeometry x=\"0.03\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell><FINAL type=\"final\" id=\"e37f1fdb-42b9-403c-829a-669c4d2fd50e\"><mxCell style=\"\" parent=\"1\" vertex=\"1\"><mxGeometry x=\"319.84375\" y=\"330\" width=\"200\" height=\"80\" as=\"geometry\"/></mxCell></FINAL><mxCell id=\"6\" value=\"final\" style=\"identifier\" parent=\"e37f1fdb-42b9-403c-829a-669c4d2fd50e\" vertex=\"1\" connectable=\"0\"><mxGeometry x=\"0.5\" y=\"1\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"9\" value=\"e37f1fdb-42b9-403c-829a-669c4d2fd50e\" style=\"quiz\" parent=\"e37f1fdb-42b9-403c-829a-669c4d2fd50e\" vertex=\"1\" connectable=\"0\"><mxGeometry x=\"0.03\" y=\"0.6\" width=\"30\" height=\"30\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"7\" parent=\"1\" source=\"7ed1fca5-8a14-41a8-a3ad-c1d1e97ae521\" target=\"cd63c3a8-0854-4934-9c75-162b94f40547\" edge=\"1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"8\" parent=\"1\" source=\"cd63c3a8-0854-4934-9c75-162b94f40547\" target=\"e37f1fdb-42b9-403c-829a-669c4d2fd50e\" edge=\"1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>',0,'2020-04-26 19:00:01','2020-05-02 19:59:48');
 /*!40000 ALTER TABLE `tblNodes` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -347,7 +378,7 @@ CREATE TABLE `tblQuizAnswers` (
   `fldQuizAnswerModified` datetime DEFAULT NULL,
   `tblQuizQuestions_fldQuizQuestionId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldQuizAnswerId`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -356,7 +387,7 @@ CREATE TABLE `tblQuizAnswers` (
 
 LOCK TABLES `tblQuizAnswers` WRITE;
 /*!40000 ALTER TABLE `tblQuizAnswers` DISABLE KEYS */;
-INSERT INTO `tblQuizAnswers` VALUES (1,'Jeremey',0,0,'2020-02-24 17:48:57','2020-02-24 17:48:57',1),(2,'Jeremy',0,0,'2020-02-24 17:48:57','2020-02-24 17:48:57',1),(3,'Jeremiah',1,0,'2020-02-24 17:48:57','2020-02-24 17:48:57',1),(4,'1',0,0,'2020-02-24 17:48:57','2020-02-24 17:48:57',2),(5,'2',1,0,'2020-02-24 17:48:57','2020-02-24 17:48:57',2);
+INSERT INTO `tblQuizAnswers` VALUES (1,'2',1,0,'2020-04-26 18:57:52','2020-04-26 18:57:52',1),(2,'3',0,0,'2020-04-26 18:57:52','2020-04-26 18:57:52',1),(3,'4',0,0,'2020-04-26 18:57:52','2020-04-26 18:57:52',1),(4,'5',0,0,'2020-04-26 18:57:52','2020-04-26 18:57:52',1),(5,'Subtraction',0,0,'2020-04-26 18:57:52','2020-04-26 18:57:52',2),(6,'Addition',1,0,'2020-04-26 18:57:52','2020-04-26 18:57:52',2),(7,'Multiplication',0,0,'2020-04-26 18:57:52','2020-04-26 18:57:52',2),(8,'Division',0,0,'2020-04-26 18:57:52','2020-04-26 18:57:52',2),(9,'2',1,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',3),(10,'3',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',3),(11,'4',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',3),(12,'5',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',3),(13,'Subtraction',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',4),(14,'Addition',1,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',4),(15,'Multiplication',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',4),(16,'Division',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',4),(17,'Subtraction',1,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',5),(18,'Addition',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',5),(19,'Multiplication',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',5),(20,'Division',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',5),(21,'Subtraction',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',6),(22,'Addition',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',6),(23,'Multiplication',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',6),(24,'Division',1,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',6),(25,'Subtraction',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',7),(26,'Addition',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',7),(27,'Multiplication',1,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',7),(28,'Division',0,0,'2020-04-26 18:59:35','2020-04-26 18:59:35',7),(29,'2',1,0,'2020-04-26 19:04:49','2020-04-26 19:04:49',8),(30,'3',0,0,'2020-04-26 19:04:49','2020-04-26 19:04:49',8),(31,'4',0,0,'2020-04-26 19:04:49','2020-04-26 19:04:49',8),(32,'5',0,0,'2020-04-26 19:04:49','2020-04-26 19:04:49',8),(33,'2',0,0,'2020-04-26 19:07:20','2020-04-26 19:07:20',9),(34,'1',1,0,'2020-04-26 19:07:20','2020-04-26 19:07:20',9),(35,'3',0,0,'2020-04-26 19:07:20','2020-04-26 19:07:20',9),(36,'4',0,0,'2020-04-26 19:07:20','2020-04-26 19:07:20',9);
 /*!40000 ALTER TABLE `tblQuizAnswers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -375,7 +406,7 @@ CREATE TABLE `tblQuizQuestions` (
   `fldQuizQuestionModified` datetime DEFAULT NULL,
   `tblContents_fldContentId` varchar(250) DEFAULT NULL,
   PRIMARY KEY (`fldQuizQuestionId`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -384,8 +415,39 @@ CREATE TABLE `tblQuizQuestions` (
 
 LOCK TABLES `tblQuizQuestions` WRITE;
 /*!40000 ALTER TABLE `tblQuizQuestions` DISABLE KEYS */;
-INSERT INTO `tblQuizQuestions` VALUES (1,'What is your name?',0,'2020-02-24 17:48:57','2020-02-24 17:48:57','197128b4-81c1-4733-b550-948fdb737c7a'),(2,'How many years old?',0,'2020-02-24 17:48:57','2020-02-24 17:48:57','197128b4-81c1-4733-b550-948fdb737c7a');
+INSERT INTO `tblQuizQuestions` VALUES (1,'Compute for the answer: \n1+1 = ?',0,'2020-04-26 18:57:52','2020-04-26 18:57:52','cd63c3a8-0854-4934-9c75-162b94f40547'),(2,'The act of adding number?',0,'2020-04-26 18:57:52','2020-04-26 18:57:52','cd63c3a8-0854-4934-9c75-162b94f40547'),(3,'Compute for the answer: \n1+1 = ?',0,'2020-04-26 18:59:35','2020-04-26 18:59:35','e37f1fdb-42b9-403c-829a-669c4d2fd50e'),(4,'The act of adding numbers?',0,'2020-04-26 18:59:35','2020-04-26 18:59:35','e37f1fdb-42b9-403c-829a-669c4d2fd50e'),(5,'The act of subtracting numbers?',0,'2020-04-26 18:59:35','2020-04-26 18:59:35','e37f1fdb-42b9-403c-829a-669c4d2fd50e'),(6,'The act of dividing numbers?',0,'2020-04-26 18:59:35','2020-04-26 18:59:35','e37f1fdb-42b9-403c-829a-669c4d2fd50e'),(7,'The act of multiplying numbers?',0,'2020-04-26 18:59:35','2020-04-26 18:59:35','e37f1fdb-42b9-403c-829a-669c4d2fd50e'),(8,'Value of x:\n1 + x = 3',0,'2020-04-26 19:04:49','2020-04-26 19:04:49','d04a8e97-4ea2-4e55-b641-d3511e57c79e'),(9,'What is the x:\nx + 2 = 3',0,'2020-04-26 19:07:20','2020-04-26 19:07:20','af97eab2-169b-4ca2-a83b-69ef3c79395a');
 /*!40000 ALTER TABLE `tblQuizQuestions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `tblQuizResults`
+--
+
+DROP TABLE IF EXISTS `tblQuizResults`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `tblQuizResults` (
+  `fldQuizResultId` int(11) NOT NULL AUTO_INCREMENT,
+  `fldQuizResultScore` varchar(45) DEFAULT NULL,
+  `fldQuizResultPercentage` varchar(45) DEFAULT NULL,
+  `fldQuizResultReference` varchar(45) DEFAULT NULL,
+  `fldQuizResultDeleted` tinyint(4) DEFAULT 0,
+  `fldQuizResultCreated` timestamp NULL DEFAULT current_timestamp(),
+  `fldQuizResultModified` datetime DEFAULT NULL,
+  `tblStudents_fldStudentId` int(11) DEFAULT NULL,
+  `tblContents_fldContentId` varchar(250) DEFAULT NULL,
+  PRIMARY KEY (`fldQuizResultId`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tblQuizResults`
+--
+
+LOCK TABLES `tblQuizResults` WRITE;
+/*!40000 ALTER TABLE `tblQuizResults` DISABLE KEYS */;
+INSERT INTO `tblQuizResults` VALUES (1,'0','0','096f579f278a8bca.png',0,'2020-04-26 19:30:52','2020-04-26 19:30:52',1,'cd63c3a8-0854-4934-9c75-162b94f40547'),(2,'2','100','b506833694381167.png',0,'2020-04-26 19:31:24','2020-04-26 19:31:24',1,'cd63c3a8-0854-4934-9c75-162b94f40547');
+/*!40000 ALTER TABLE `tblQuizResults` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -430,7 +492,7 @@ CREATE TABLE `tblSemesters` (
   `fldSemesterCreated` timestamp NULL DEFAULT current_timestamp(),
   `fldSemesterModified` datetime DEFAULT NULL,
   PRIMARY KEY (`fldSemesterId`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -439,7 +501,7 @@ CREATE TABLE `tblSemesters` (
 
 LOCK TABLES `tblSemesters` WRITE;
 /*!40000 ALTER TABLE `tblSemesters` DISABLE KEYS */;
-INSERT INTO `tblSemesters` VALUES (1,'2018 - 2019',1,0,'2020-02-25 14:21:51','2020-02-25 14:21:51');
+INSERT INTO `tblSemesters` VALUES (1,'First Semester 2019 - 2020',0,1,'2020-04-26 16:51:01','2020-04-26 17:06:59'),(2,'2019-2020 First Semester',1,0,'2020-04-26 17:07:22','2020-04-26 17:07:22');
 /*!40000 ALTER TABLE `tblSemesters` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -462,7 +524,7 @@ CREATE TABLE `tblStudents` (
   `fldStudentModified` datetime DEFAULT NULL,
   `tblUsers_fldUserId` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`fldStudentId`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -471,37 +533,36 @@ CREATE TABLE `tblStudents` (
 
 LOCK TABLES `tblStudents` WRITE;
 /*!40000 ALTER TABLE `tblStudents` DISABLE KEYS */;
-INSERT INTO `tblStudents` VALUES (1,'Student','Middlename','Sample','9167004314',1,0,'2020-02-06 15:22:37','2020-03-04 14:37:32','3'),(2,'Student 2','Middlename','Test','912121212121',0,0,'2020-02-25 06:29:31','2020-02-25 06:29:30','6'),(3,'Student 3','Middlename','Test','912121212121',0,0,'2020-02-25 06:30:56','2020-02-25 06:30:56','7'),(4,'Student 4','Middlename','Test','912121212121',0,0,'2020-02-25 06:31:15','2020-02-25 06:31:15','8'),(5,'Student 5','Middlename','Test','912121212121',0,0,'2020-02-25 06:32:29','2020-02-25 06:32:29','9'),(6,'Student 6','Middlename','Test','912121212121',0,0,'2020-02-25 06:32:29','2020-02-25 06:32:29','10');
+INSERT INTO `tblStudents` VALUES (1,'Student','Dummy','Data','123123',1,0,'2020-04-26 18:05:42','2020-04-26 19:15:01','3'),(2,'Student','Student','Student','123123123',0,0,'2020-07-06 15:53:42','2020-07-06 15:53:41','6'),(3,'Stu','Stu','Stu','123123',0,0,'2020-07-12 15:00:20','2020-07-12 15:00:19','7');
 /*!40000 ALTER TABLE `tblStudents` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
--- Table structure for table `tblStudentsAssessments`
+-- Table structure for table `tblStudentsContents`
 --
 
-DROP TABLE IF EXISTS `tblStudentsAssessments`;
+DROP TABLE IF EXISTS `tblStudentsContents`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `tblStudentsAssessments` (
-  `fldStudentAssessmentId` int(11) NOT NULL AUTO_INCREMENT,
-  `fldStudentAssessmentScore` varchar(45) DEFAULT NULL,
-  `fldStudentAssessmentPercentage` varchar(45) DEFAULT NULL,
-  `fldStudentAssessmentDeleted` tinyint(4) DEFAULT 0,
-  `fldStudentAssessmentCreated` timestamp NULL DEFAULT current_timestamp(),
-  `fldStudentAssessmentModified` datetime DEFAULT NULL,
+CREATE TABLE `tblStudentsContents` (
+  `fldStudentContentId` int(11) NOT NULL AUTO_INCREMENT,
+  `fldStudentContentDeleted` tinyint(4) DEFAULT 0,
+  `fldStudentContentCreated` timestamp NULL DEFAULT current_timestamp(),
+  `fldStudentContentModified` datetime DEFAULT NULL,
   `tblStudents_fldStudentId` int(11) DEFAULT NULL,
-  `tblAssessments_fldAssessmentId` int(11) DEFAULT NULL,
-  PRIMARY KEY (`fldStudentAssessmentId`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  `tblContents_fldContentId` varchar(250) DEFAULT NULL,
+  PRIMARY KEY (`fldStudentContentId`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `tblStudentsAssessments`
+-- Dumping data for table `tblStudentsContents`
 --
 
-LOCK TABLES `tblStudentsAssessments` WRITE;
-/*!40000 ALTER TABLE `tblStudentsAssessments` DISABLE KEYS */;
-/*!40000 ALTER TABLE `tblStudentsAssessments` ENABLE KEYS */;
+LOCK TABLES `tblStudentsContents` WRITE;
+/*!40000 ALTER TABLE `tblStudentsContents` DISABLE KEYS */;
+INSERT INTO `tblStudentsContents` VALUES (1,0,'2020-04-26 19:30:29','2020-05-02 19:21:31',1,'7ed1fca5-8a14-41a8-a3ad-c1d1e97ae521'),(2,0,'2020-04-26 19:31:24','2020-04-26 19:31:24',1,'cd63c3a8-0854-4934-9c75-162b94f40547');
+/*!40000 ALTER TABLE `tblStudentsContents` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -519,7 +580,7 @@ CREATE TABLE `tblStudentsCourses` (
   `tblStudents_fldStudentId` int(11) DEFAULT NULL,
   `tblTeachersCourses_fldTeacherCourseId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldStudentCourseId`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -528,8 +589,36 @@ CREATE TABLE `tblStudentsCourses` (
 
 LOCK TABLES `tblStudentsCourses` WRITE;
 /*!40000 ALTER TABLE `tblStudentsCourses` DISABLE KEYS */;
-INSERT INTO `tblStudentsCourses` VALUES (1,0,'2020-02-25 06:22:23','2020-03-04 16:40:39',1,2),(2,0,'2020-02-25 06:37:05','2020-02-25 06:37:05',2,2),(3,0,'2020-02-25 06:37:10','2020-02-25 06:37:10',3,2),(4,0,'2020-02-25 06:37:16','2020-02-25 06:37:16',6,2),(5,0,'2020-03-01 16:18:13','2020-03-01 16:18:13',NULL,NULL);
+INSERT INTO `tblStudentsCourses` VALUES (1,0,'2020-04-26 17:40:57','2020-04-26 17:40:57',NULL,NULL),(2,0,'2020-04-26 18:08:18','2020-05-02 19:02:11',1,3),(3,0,'2020-07-06 15:54:11','2020-07-06 15:54:11',2,4),(4,0,'2020-07-12 15:00:56','2020-07-12 15:00:59',3,3);
 /*!40000 ALTER TABLE `tblStudentsCourses` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `tblStudentsNodes`
+--
+
+DROP TABLE IF EXISTS `tblStudentsNodes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `tblStudentsNodes` (
+  `fldStudentNodeId` int(11) NOT NULL AUTO_INCREMENT,
+  `fldStudentNodeDeleted` tinyint(4) DEFAULT 0,
+  `fldStudentNodeCreated` timestamp NULL DEFAULT current_timestamp(),
+  `fldStudentNodeModified` datetime DEFAULT NULL,
+  `tblStudents_fldStudentId` int(11) DEFAULT NULL,
+  `tblNodes_fldNodeId` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`fldStudentNodeId`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tblStudentsNodes`
+--
+
+LOCK TABLES `tblStudentsNodes` WRITE;
+/*!40000 ALTER TABLE `tblStudentsNodes` DISABLE KEYS */;
+INSERT INTO `tblStudentsNodes` VALUES (1,0,'2020-04-26 19:30:29','2020-05-02 19:21:31',1,'b42bd356-aeea-4633-8187-43d6f6012766');
+/*!40000 ALTER TABLE `tblStudentsNodes` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -558,7 +647,7 @@ CREATE TABLE `tblTeachers` (
 
 LOCK TABLES `tblTeachers` WRITE;
 /*!40000 ALTER TABLE `tblTeachers` DISABLE KEYS */;
-INSERT INTO `tblTeachers` VALUES (1,'Teacher','Test','9167004314',0,'2020-02-06 15:22:37','2020-02-16 16:16:12','4'),(2,'Teacher','Test','1234',0,'2020-02-16 16:39:36','2020-02-16 16:39:35','5');
+INSERT INTO `tblTeachers` VALUES (1,'Dummy','Teacher','123123123',0,'2020-04-26 17:54:32','2020-04-26 17:54:31','2'),(2,'Sample','Teacher','9123123123',0,'2020-05-02 18:39:18','2020-05-02 18:39:18','5');
 /*!40000 ALTER TABLE `tblTeachers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -578,7 +667,7 @@ CREATE TABLE `tblTeachersCourses` (
   `tblCourses_fldCourseId` int(11) DEFAULT NULL,
   `tblSemesters_fldSemesterId` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`fldTeacherCourseId`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -587,7 +676,7 @@ CREATE TABLE `tblTeachersCourses` (
 
 LOCK TABLES `tblTeachersCourses` WRITE;
 /*!40000 ALTER TABLE `tblTeachersCourses` DISABLE KEYS */;
-INSERT INTO `tblTeachersCourses` VALUES (1,0,'2020-02-18 16:37:02','2020-02-18 16:38:29',1,1,'1'),(2,0,'2020-02-18 16:39:06','2020-02-26 11:48:10',2,2,'1');
+INSERT INTO `tblTeachersCourses` VALUES (1,1,'2020-04-26 18:07:46','2020-05-02 18:51:11',1,4,'2'),(2,1,'2020-05-02 18:38:44','2020-05-02 18:51:11',1,4,'2'),(3,0,'2020-05-02 18:49:17','2020-05-02 18:51:11',1,4,'2'),(4,0,'2020-05-02 18:50:15','2020-05-02 18:50:15',2,3,'2');
 /*!40000 ALTER TABLE `tblTeachersCourses` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -608,7 +697,7 @@ CREATE TABLE `tblUsers` (
   `fldUserDeleted` tinyint(4) DEFAULT 0,
   `tblRoles_fldRoleId` int(11) DEFAULT NULL,
   PRIMARY KEY (`fldUserId`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -617,7 +706,7 @@ CREATE TABLE `tblUsers` (
 
 LOCK TABLES `tblUsers` WRITE;
 /*!40000 ALTER TABLE `tblUsers` DISABLE KEYS */;
-INSERT INTO `tblUsers` VALUES (1,'admin','$2a$12$ypcl1RwEmUG5lal9dmaBnO0P78P.qrH2ZaOTpcCxy3kt7ybEujhYW',1,'2020-02-06 15:22:37','2020-02-06 15:22:37',0,1),(2,'jptiposo','$2a$12$xnupgn/yvq.wwcqcLpQ17.CoFPj0G9lFvbr4naOi1hreY7lz0z9mS',1,'2020-02-06 15:22:37','2020-02-13 14:01:56',0,1),(3,'student1','$2a$12$lPEXGG5PifGemLk0pe6dM.gyaQ3x2vPswOUS3PDbRp4o5LQZYM5SO',1,'2020-02-06 15:22:37','2020-02-16 16:12:30',0,3),(4,'teacher1','$2a$12$OSyW/5I59NSsj/qj/x2P1OtA/pc/vo4q69TdBX7bHwhrinAJ5EKRi',1,'2020-02-06 15:22:37','2020-02-16 16:16:12',0,2),(5,'teacher2','$2a$12$38N5miXXga8JJGXCvcrd9.1CLoSOBZ/wuiblTBoBe2mT6ApfHUweO',1,'2020-02-06 15:22:37','2020-02-16 16:39:35',0,2),(6,'student2','$2a$12$5/As/g5tLFkCGR8WeFqdP.D0FrUw2rwZm/vzOBHyXVH3A/Eb1vTPa',1,'2020-02-25 06:29:31','2020-02-25 06:29:30',0,3),(7,'student3','$2a$12$Ws9tu8gYzUZnZY3aPfIEhuzPtspKHecktCiS8bgJmw6GAvcAS.eTG',1,'2020-02-25 06:30:56','2020-02-25 06:30:56',0,3),(8,'student4','$2a$12$lvwcLV9kgk35Yt6bboFXvuNI0hpDIDdIqtWtpxwVnNLiUcUMoTsk.',1,'2020-02-25 06:31:15','2020-02-25 06:31:15',0,3),(9,'student5','$2a$12$s3CdlZHz/0X/rQLwJftFN.IA16Z30Ih/K1u2Z/7Nsb591MLI77JC.',1,'2020-02-25 06:32:29','2020-02-25 06:32:29',0,3),(10,'student6','$2a$12$WDRgnnHBadRD9pQRG2q9wOtA/Qgw6ZD6RpgQ9MYQFx8DA5YdR9tSC',1,'2020-02-25 06:32:47','2020-02-25 06:32:47',0,3);
+INSERT INTO `tblUsers` VALUES (1,'admin','$2a$12$ypcl1RwEmUG5lal9dmaBnO0P78P.qrH2ZaOTpcCxy3kt7ybEujhYW',1,'2020-02-06 15:22:37','2020-02-06 15:22:37',0,1),(2,'teacher1','$2a$12$ngMSaTGw0Wg0JavVRxlYkuOvFlRPgl1DN7aAfB/SY/wacMEutNm5.',1,'2020-04-26 17:54:32','2020-04-26 17:54:31',0,2),(3,'student1','$2a$12$Da.WNAC0PitB78lJkeOrJ.LR3KoBoR9q1kk6piZR0DPSTtxhIfiLW',1,'2020-04-26 18:05:42','2020-04-26 18:05:41',0,3),(4,'sample','$2a$12$zCXIWKyEvuMgrn27N6cf7uL9nhBWVM.akFkzT7oAyZuBCwGI8QQya',0,'2020-05-02 17:03:04','2020-05-02 17:03:29',1,1),(5,'teacher2','$2a$12$6hDUbg/wh84qd6ILLngijOUXUIoZiol3r53d6s4eHY.mWF7YC7Z0K',1,'2020-05-02 18:39:18','2020-05-02 18:39:18',0,2),(6,'student3','$2a$12$//rIrpu8CUmaXypdFd8FHuxehdSma0XimtxlVa5LCH8NTFZpfA8Aq',1,'2020-07-06 15:53:42','2020-07-06 15:53:41',0,3),(7,'student4','$2a$12$DVdhDVncgNCEaGIC3WQr2.sRKgo4JCrAAkBC5wcEUK41ovst.H7WG',1,'2020-07-12 15:00:20','2020-07-12 15:00:19',0,3);
 /*!40000 ALTER TABLE `tblUsers` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -630,4 +719,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2020-03-30 20:54:22
+-- Dump completed on 2020-07-27 17:09:13

@@ -1,10 +1,6 @@
 import { INavData } from '@coreui/angular';
 
-export const navItems: INavData[] = [{
-  name: 'Dashboard',
-  url: '/dashboard',
-  icon: 'icon-speedometer'
-},
+export const navItems: INavData[] = [
 {
   title: true,
   name: 'Academics'

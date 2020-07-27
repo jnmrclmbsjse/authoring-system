@@ -4,7 +4,7 @@ import { navItems as navTeacher } from '@app/navs/_nav.teacher';
 import { navItems as navStudent } from '@app/navs/_nav.student';
 import { LocalStorageHelper } from '@app/helpers/localstorage.service';
 import { TokenRepository } from '@repository/token';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
@@ -19,7 +19,8 @@ export class DefaultLayoutComponent implements OnInit {
   constructor(
     private storage: LocalStorageHelper,
     private tokenRepository: TokenRepository,
-    private router: Router
+    private router: Router,
+    private activatedRoute: ActivatedRoute
   ) { 
     this.token = this.storage.retrieve('a-ext-token');
   }
@@ -47,6 +48,10 @@ export class DefaultLayoutComponent implements OnInit {
         const assessed = extra.assessed;
         if (!assessed) {
           this.router.navigate(['/habits/t']);
+        }
+
+        if (this.activatedRoute.snapshot.data.title === "Dashboard") {
+          this.router.navigate(['/interims']);
         }
       }
     } catch (e) {

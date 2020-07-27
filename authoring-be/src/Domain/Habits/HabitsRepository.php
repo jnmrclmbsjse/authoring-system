@@ -81,7 +81,8 @@ class HabitsRepository
             'fldHabitResultScore' => $score,
             'fldHabitResultModified' => $now->format('Y-m-d H:i:s'),
             'tblStudents_fldStudentId' => $studentId,
-            'tblHabitsQuestions_fldHabitQuestionId' => $questionId,
+            'tblHabitsQuestions_fldHabitQuestionId' => 0,
+            'fldHabitResultQuestionId' => $questionId,
         ];
 
         $this->connection->insert('tblHabitsResults', $row);

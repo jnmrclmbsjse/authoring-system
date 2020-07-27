@@ -43,7 +43,7 @@ final class HabitsService
         if (!$semesterId) {
             return "undefined";
         }
-        
+
         $habitId = $this->repository->insert($semesterId);
 
         $items = $habits['items'];

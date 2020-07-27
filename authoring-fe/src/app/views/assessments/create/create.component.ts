@@ -29,7 +29,7 @@ export class AssessmentsCreateComponent implements OnInit {
         this.addAssessments();
 
         const result = await this.assessmentsRepository.getQuestionnaire(course);
-        if (!result) {
+        if (result) {
             Swal.fire("Sorry", "You already have created an assessmment for this course", "info").then(result => {
                 this.router.navigate(['/concepts']);
             });
