@@ -1,53 +1,22 @@
-// Angular
-import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgModule } from '@angular/core';
-
-// Collapse Component
-import { CollapseModule } from 'ngx-bootstrap/collapse';
-// import { CollapsesComponent } from './collapses.component';
-
-// Dropdowns Component
+import { FormsModule } from '@angular/forms';
+import { ChartsModule } from 'ng2-charts';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { ButtonsModule } from 'ngx-bootstrap/buttons';
+import { CommonModule } from '@angular/common';
 
-// Pagination Component
-import { PaginationModule } from 'ngx-bootstrap/pagination';
-// import { PopoversComponent } from './popovers.component';
-
-// Popover Component
-import { PopoverModule } from 'ngx-bootstrap/popover';
-// import { PaginationsComponent } from './paginations.component';
-
-// Tooltip Component
-import { TooltipModule } from 'ngx-bootstrap/tooltip';
-// import { TooltipsComponent } from './tooltips.component';
-
-// Components Routing
-import { InterimsRoutingModule } from '@views/interims/interims-routing.module';
-
-// Components
-import { GraphsService } from '@app/helpers/graph.service';
-import { InterimsShowComponent } from '@views/interims/show/show.component';
-// import { ConceptsBaseComponent } from '@views/concepts/base.component';
+import { InterimsComponent } from './interims.component';
+import { InterimsRoutingModule } from './interims-routing.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    ReactiveFormsModule,
     InterimsRoutingModule,
-    BsDropdownModule.forRoot(),
-    CollapseModule.forRoot(),
-    PaginationModule.forRoot(),
-    PopoverModule.forRoot(),
-    TooltipModule.forRoot(),
+    ChartsModule,
+    BsDropdownModule,
+    ButtonsModule.forRoot()
   ],
-  providers: [
-      GraphsService
-  ],
-  declarations: [
-    InterimsShowComponent,
-    // ConceptsBaseComponent,
-  ]
+  declarations: [ InterimsComponent ]
 })
 export class InterimsModule { }

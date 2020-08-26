@@ -6,17 +6,17 @@ export const navItems: INavData[] = [
   name: 'Academics'
 },
 {
-  name: 'Interim Report',
+  name: 'Interim report',
   url: '/interims',
+  icon: 'icon-speedometer'
+},
+{
+  name: 'Concept map',
+  url: '/map',
   icon: 'icon-speedometer'
 },
 {
   name: 'Grade Book',
   url: '/results',
   icon: 'icon-speedometer'
-},
-{
-  name: 'Achievements',
-  url: '/achievements',
-  icon: 'icon-speedometer'
-}];
+},];

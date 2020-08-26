@@ -49,7 +49,9 @@ export class TokenService {
       if (details.role.toLowerCase() === "students") {
         extra = {
           studentId: info.studentId,
-          assessed: info.assessed
+          assessed: info.assessed,
+          firstname: info.firstname,
+          lastname: info.lastname,
         };
         this.storage.store("course", info.teacherCourseId);
       }

@@ -51,6 +51,7 @@ use App\Application\Actions\Assessments\AssessmentsCreateAction;
 use App\Application\Actions\Assessments\AssessmentsDetailsAction;
 use App\Application\Actions\Assessments\AssessmentsResultsAction;
 use App\Application\Actions\Assessments\AssessmentsEvaluateAction;
+use App\Application\Actions\Logs\LogsStudentsAction;
 
 return function (App $app) {
     $app->options('/{routes:.+}', function ($request, $response, $args) {
@@ -73,6 +74,7 @@ return function (App $app) {
             $group->post('/{id}/courses', CoursesAssignStudentAction::class);
             $group->post('/{studentId}/nodes/{nodeId}', NodesDoneAction::class);
             $group->get('/{studentId}/nodes', NodesViewedListAction::class);
+            $group->get('/{studentId}/logs', LogsStudentsAction::class);
             $group->get('/{studentId}/quizzes', QuizzesStudentAction::class);
             $group->get('/{studentId}/contents/{contentId}', ContentsViewedAction::class);
             $group->post('/{studentId}/assessments/{teacherCourseId}', AssessmentsEvaluateAction::class);

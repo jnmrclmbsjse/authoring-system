@@ -13,4 +13,14 @@ export class LogsRepository {
     const { data: { logs } } = data;
     return logs;
   }
+
+  async getLogsByType(studentId, type) {
+    const { data } = await this.client.get(`/students/${studentId}/logs`, {
+      params: {
+        type,
+      }
+    });
+    const { data: { logs } } = data;
+    return logs;
+  }
 }

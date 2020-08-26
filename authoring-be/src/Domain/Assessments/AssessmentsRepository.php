@@ -67,7 +67,7 @@ class AssessmentsRepository
     }
 
     public function findAssessmentResultByCourseAndStudentId($teacherCourseId, $studentId) {
-       $sql = 'SELECT tblAssessmentsResults.fldAssessmentResultScore AS score, tblAssessmentsResults.fldAssessmentResultPercentage AS percentage FROM tblAssessmentsResults WHERE tblAssessmentsResults.tblTeachersCourses_fldTeacherCourseId = ? AND tblAssessmentsResults.tblStudents_fldStudentId = ?';
+       $sql = 'SELECT tblAssessmentsResults.fldAssessmentResultScore AS score, tblAssessmentsResults.fldAssessmentResultPercentage AS percentage, tblAssessmentsResults.fldAssessmentResultCreated AS date FROM tblAssessmentsResults WHERE tblAssessmentsResults.tblTeachersCourses_fldTeacherCourseId = ? AND tblAssessmentsResults.tblStudents_fldStudentId = ?';
        
        $results = $this->connection->row($sql, $teacherCourseId, $studentId);
 
