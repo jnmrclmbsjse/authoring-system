@@ -18,7 +18,7 @@ import Swal from "sweetalert2";
 @Component({
   templateUrl: 'show.component.html'
 })
-export class InterimsShowComponent implements AfterViewInit, OnInit {
+export class MapShowComponent implements AfterViewInit, OnInit {
     @ViewChild('diagram') diagram: ElementRef;
     @ViewChild('toolbar') toolbar: ElementRef;
     private token = null;

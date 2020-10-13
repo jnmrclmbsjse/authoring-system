@@ -10,7 +10,7 @@ import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { ModalModule } from 'ngx-bootstrap/modal';
 
 // Components Routing
-import { ContentsRoutingModule } from '@views/interims/contents/contents-routing.module';
+import { ContentsRoutingModule } from '@app/views/map/contents/contents-routing.module';
 
 // Servives
 import { GraphsService } from '@app/helpers/graph.service';

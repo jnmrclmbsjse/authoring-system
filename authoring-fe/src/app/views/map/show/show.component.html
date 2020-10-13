@@ -14,13 +14,6 @@
           Statistics
         </div>
         <div class="card-body" *ngIf="results">
-          <strong>Assessment results</strong>
-          <br>
-          <span>Score: {{ results.score }}</span>
-          <br>
-          <span>Percentage: {{ results.percentage }}</span>
-          <br>
-          <br>
           <strong>Recommended topics</strong>
           <ul>
             <li *ngFor="let recommendation of recommendations">{{ recommendation }}</li>

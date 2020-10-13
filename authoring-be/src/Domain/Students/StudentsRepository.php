@@ -53,4 +53,28 @@ class StudentsRepository
             'fldStudentAssessed' => 1
         ]);
     }
+
+    /**
+     * Insert answers row.
+     *
+     * @param $answer The answer
+     * @param $questionId The questionId
+     *
+     * @return int The new ID
+     */
+    public function findUserByStudentId($studentId): int
+    {
+        $sql = "SELECT tblUsers.fldUserId AS id FROM tblUsers LEFT JOIN tblStudents ON tblUsers.fldUserId = tblStudents.tblUsers_fldUserId WHERE tblStudents.fldStudentId = ?";
+
+        try {
+            $logs = $this->connection->cell($sql, $studentId);
+            if ($logs) {
+                return $logs;
+            } else {
+                return [];
+            }    
+        } catch (Exception $e) {
+            return [];
+        }
+    }
 }

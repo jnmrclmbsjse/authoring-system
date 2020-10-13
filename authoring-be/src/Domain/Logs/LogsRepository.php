@@ -71,4 +71,25 @@ class LogsRepository
             return [];
         }
     }
+
+    /**
+     * Find all logs
+     *
+     * @return array Logs list
+     */
+    public function findLogsByUserId($userId, $type): array
+    {
+        $sql = "SELECT tblLogs.fldLogId AS id, tblLogs.fldLogType AS type, tblLogs.fldLogDescription AS description, tblLogs.fldLogCreated AS created, tblUsers.fldUserUsername AS username FROM tblLogs LEFT JOIN tblUsers ON tblUsers.fldUserId = tblLogs.tblUsers_fldUserId WHERE tblLogs.fldLogId != 1 AND tblUsers.fldUserId = ? AND tblLogs.fldLogType = ? ORDER BY tblLogs.fldLogCreated DESC";
+
+        try {
+            $logs = $this->connection->run($sql, $userId, $type);
+            if ($logs) {
+                return $logs;
+            } else {
+                return [];
+            }    
+        } catch (Exception $e) {
+            return [];
+        }
+    }
 }

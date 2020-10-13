@@ -73,6 +73,8 @@ class UsersRepository
                 'fldStudentMiddlename' => $details['middlename'],
                 'fldStudentLastname' => $details['lastname'],
                 'fldStudentMobile' => $details['mobile'],
+                'fldStudentAddress' => $details['address'],
+                'fldStudentBirthday' => $details['birthday'],
                 'fldStudentModified' => $now->format('Y-m-d H:i:s'),
                 'tblUsers_fldUserId' => $id,
             ];
@@ -129,7 +131,7 @@ class UsersRepository
             }
 
             if ($account['role'] === 'Students') {
-                $sql = "SELECT tblStudents.fldStudentId AS studentId, tblStudents.fldStudentFirstname AS firstname, tblStudents.fldStudentMiddlename AS middlename, tblStudents.fldStudentLastname AS lastname, tblStudents.fldStudentMobile AS mobile, tblTeachersCourses.fldTeacherCourseId AS teacherCourseId, tblCourses.fldCourseTitle AS courseTitle, tblStudents.fldStudentAssessed AS assessed FROM tblStudents LEFT JOIN tblStudentsCourses ON tblStudentsCourses.tblStudents_fldStudentId = tblStudents.fldStudentId AND tblStudentsCourses.fldStudentCourseDeleted != 1 LEFT JOIN tblTeachersCourses ON tblTeachersCourses.fldTeacherCourseId = tblStudentsCourses.tblTeachersCourses_fldTeacherCourseId LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId WHERE tblStudents.tblUsers_fldUserId = ?;";
+                $sql = "SELECT tblStudents.fldStudentId AS studentId, tblStudents.fldStudentFirstname AS firstname, tblStudents.fldStudentMiddlename AS middlename, tblStudents.fldStudentLastname AS lastname, tblStudents.fldStudentMobile AS mobile, tblStudents.fldStudentAddress AS address, tblStudents.fldStudentBirthday AS birthday, tblTeachersCourses.fldTeacherCourseId AS teacherCourseId, tblCourses.fldCourseTitle AS courseTitle, tblStudents.fldStudentAssessed AS assessed FROM tblStudents LEFT JOIN tblStudentsCourses ON tblStudentsCourses.tblStudents_fldStudentId = tblStudents.fldStudentId AND tblStudentsCourses.fldStudentCourseDeleted != 1 LEFT JOIN tblTeachersCourses ON tblTeachersCourses.fldTeacherCourseId = tblStudentsCourses.tblTeachersCourses_fldTeacherCourseId LEFT JOIN tblCourses ON tblCourses.fldCourseId = tblTeachersCourses.tblCourses_fldCourseId WHERE tblStudents.tblUsers_fldUserId = ?;";
             }
 
             if ($sql) {
